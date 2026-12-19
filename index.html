@@ -377,7 +377,18 @@
 
             <!-- 瀑布流 / 图文卡片网格 -->
             <div id="factory-feed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                <!-- 由 JS 对接 /events 与 /images API 动态渲染 -->
+                <!-- 由 JS 对接 /events API 动态渲染 -->
+            </div>
+
+            <!-- 工厂实景相册 (对接：图片 API /api/public/group-activities/{id}/images) -->
+            <div id="factory-gallery-card" class="mt-10 md:mt-12">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5">
+                    <h3 class="font-serif text-xl font-bold text-brand-dark" data-i18n="gallery.title">工厂实景图集</h3>
+                    <span class="text-xs text-gray-500" data-i18n="gallery.hint">点击图片可放大查看</span>
+                </div>
+                <div id="factory-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- 由 JS 对接 /images API 动态渲染 -->
+                </div>
             </div>
 
             <!-- 档案下载条 (对接：文档 API) -->
@@ -656,6 +667,8 @@
                 'feed.desc': '拒绝“小作坊勾兑”，直连厂区质检日报、高山基地长势与合作餐厅真实应用，每一帧都带时间戳可追溯。',
                 'feed.empty': '当前暂无实时图文数据',
                 'feed.error': '无法连接到厂区实时图文接口，请检查网络或接口权限设置',
+                'gallery.title': '工厂实景图集',
+                'gallery.hint': '点击图片可放大查看',
                 'docs.title': '档案',
                 'docs.hint': '点击即可下载原件留档',
                 'docs.download': '下载',
@@ -741,6 +754,8 @@
                 'feed.desc': '品質検査日報、高原農場の生育状況、導入飲食店の活用事例までタイムスタンプ付きで毎日公開。',
                 'feed.empty': '現在、現場レポートはありません',
                 'feed.error': '現場レポートAPIに接続できませんでした',
+                'gallery.title': '工場写真ギャラリー',
+                'gallery.hint': 'クリックで拡大表示',
                 'docs.title': 'アーカイブ',
                 'docs.hint': 'クリックして原本をダウンロード',
                 'docs.download': 'ダウンロード',
@@ -826,6 +841,8 @@
                 'feed.desc': 'Direct from our QC lab, highland farms, and partner restaurants—every update is timestamped and traceable.',
                 'feed.empty': 'No live feed items available',
                 'feed.error': 'Unable to connect to live feed API',
+                'gallery.title': 'Factory Photo Gallery',
+                'gallery.hint': 'Click any photo to enlarge',
                 'docs.title': 'Archives',
                 'docs.hint': 'Click to download original files',
                 'docs.download': 'Download',
@@ -1542,8 +1559,37 @@
             }).join('');
         }
 
+        let currentGalleryImages = [];
+
+        function renderFactoryGallery() {
+            const card = document.getElementById('factory-gallery-card');
+            const grid = document.getElementById('factory-gallery-grid');
+            if (!card || !grid) return;
+
+            if (!currentGalleryImages.length) {
+                card.classList.add('hidden');
+                return;
+            }
+            card.classList.remove('hidden');
+
+            grid.innerHTML = currentGalleryImages.map((img, idx) => `
+                <div data-gallery-idx="${idx}" class="gallery-item group relative aspect-[4/3] rounded-2xl overflow-hidden bg-brand-dark border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(img.title)}" loading="lazy"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="text-xs text-white font-medium truncate">${escapeHtml(img.title)}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            grid.querySelectorAll('.gallery-item').forEach((item, i) => {
+                item.addEventListener('click', () => openLightbox(currentGalleryImages[i]));
+            });
+        }
+
         function renderFeedLoading() {
             const grid = document.getElementById('factory-feed-grid');
+            const gallery = document.getElementById('factory-gallery-grid');
             const docs = document.getElementById('factory-documents-list');
             if (grid) {
                 grid.innerHTML = [1, 2, 3].map(() => `
@@ -1555,6 +1601,11 @@
                             <div class="h-3.5 w-2/3 bg-brand-sand/50 rounded"></div>
                         </div>
                     </div>
+                `).join('');
+            }
+            if (gallery) {
+                gallery.innerHTML = [1, 2, 3, 4].map(() => `
+                    <div class="aspect-[4/3] rounded-2xl bg-brand-sand/60 animate-pulse"></div>
                 `).join('');
             }
             if (docs) {
@@ -1591,7 +1642,39 @@
                 }
             })();
 
-            // 2) 加载公开文档 API (/documents)
+            // 2) 加载工厂图片 API (/images)
+            let hasImages = false;
+            const imagesPromise = (async () => {
+                try {
+                    const imgData = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/images`);
+                    const rawImgs = Array.isArray(imgData) ? imgData : (imgData.images || imgData.items || []);
+                    currentGalleryImages = rawImgs.map((item, idx) => {
+                        const imgId = item.apiId || item.id;
+                        const path = item.imageUrl || item.publicUrl || item.url || (imgId ? `/api/public/group-activities/${API_CONFIG.activityId}/images/${imgId}` : '');
+                        return {
+                            id: imgId ?? idx,
+                            categoryLabel: t('gallery.title'),
+                            title: item.originalName || item.title || `工厂实景 #${imgId ?? idx + 1}`,
+                            date: '',
+                            time: '',
+                            location: '',
+                            person: '',
+                            notes: '',
+                            imageUrl: resolveApiUrl(path)
+                        };
+                    }).filter(img => img.imageUrl);
+                    hasImages = currentGalleryImages.length > 0;
+                    if (hasImages) {
+                        setStatusBadge('feed-api-status', 'live');
+                    }
+                    renderFactoryGallery();
+                } catch {
+                    currentGalleryImages = [];
+                    document.getElementById('factory-gallery-card')?.classList.add('hidden');
+                }
+            })();
+
+            // 3) 加载公开文档 API (/documents)
             let hasDocs = false;
             const docsPromise = (async () => {
                 try {
@@ -1616,8 +1699,8 @@
                 }
             })();
 
-            await Promise.allSettled([eventsPromise, docsPromise]);
-            if (!hasEvents && !hasDocs) {
+            await Promise.allSettled([eventsPromise, imagesPromise, docsPromise]);
+            if (!hasEvents && !hasImages && !hasDocs) {
                 document.getElementById('factory-feed')?.classList.add('hidden');
             }
         }
