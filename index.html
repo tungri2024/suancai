@@ -79,23 +79,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-amber selection:text-white pb-16 md:pb-0">
-
-    <!-- 页面初始加载动画遮罩 -->
-    <div id="page-loader" class="fixed inset-0 z-[100] bg-brand-dark flex flex-col items-center justify-center transition-opacity duration-500">
-        <div class="relative flex items-center justify-center w-20 h-20 mb-5">
-            <div class="absolute inset-0 rounded-full border-2 border-brand-amber/20"></div>
-            <div class="absolute inset-0 rounded-full border-2 border-transparent border-t-brand-amber animate-spin"></div>
-            <div class="w-12 h-12 rounded-2xl bg-brand-amber flex items-center justify-center shadow-lg">
-                <span class="font-serif font-bold text-white text-2xl">岁</span>
-            </div>
-        </div>
-        <div class="font-serif text-white text-lg tracking-widest" data-i18n="brand.name">岁丰酸菜</div>
-        <div class="mt-2 flex items-center gap-2 text-xs text-gray-300 tracking-wider">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-amber animate-ping"></span>
-            <span data-i18n="loader.text">正在同步工厂实时日历与鲜酿实况...</span>
-        </div>
-    </div>
+<body class="antialiased selection:bg-brand-amber selection:text-white">
 
     <!-- 顶部导航栏 (含固定实时通知广播条) -->
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white">
@@ -397,7 +381,7 @@
             </div>
 
             <!-- 档案下载条 (对接：文档 API) -->
-            <div class="mt-10 md:mt-12 p-6 sm:p-8 rounded-3xl bg-brand-cream border border-brand-sand fade-in-up">
+            <div id="factory-documents-card" class="mt-10 md:mt-12 p-6 sm:p-8 rounded-3xl bg-brand-cream border border-brand-sand fade-in-up">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <h3 class="font-serif text-xl font-bold text-brand-dark" data-i18n="docs.title">档案</h3>
                     <span class="text-xs text-gray-500" data-i18n="docs.hint">点击即可下载原件留档</span>
@@ -533,24 +517,8 @@
         </div>
     </footer>
 
-    <!-- 手机端底部固定快捷操作栏 -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-brand-sand px-4 py-2.5 flex items-center gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-        <a href="tel:4008881996" class="flex-1 flex items-center justify-center space-x-2 py-2.5 rounded-xl bg-brand-cream border border-brand-sand text-brand-dark text-sm font-medium active:scale-95 transition-transform">
-            <svg class="w-4 h-4 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-            </svg>
-            <span data-i18n="mobile.call">电话咨询</span>
-        </a>
-        <a href="#contact" class="flex-1 flex items-center justify-center space-x-2 py-2.5 rounded-xl bg-brand-amber text-white text-sm font-medium shadow-sm active:scale-95 transition-transform">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-            </svg>
-            <span data-i18n="mobile.sample">免费试样</span>
-        </a>
-    </div>
-
     <!-- 自定义消息提示框 (Toast，替代 alert) -->
-    <div id="toast" class="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-dark text-white px-5 py-4 rounded-2xl shadow-2xl border border-white/10 flex items-center space-x-3 md:max-w-sm">
+    <div id="toast" class="fixed bottom-6 left-4 right-4 md:left-auto md:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-dark text-white px-5 py-4 rounded-2xl shadow-2xl border border-white/10 flex items-center space-x-3 md:max-w-sm">
         <div class="w-8 h-8 rounded-full bg-brand-amber/20 text-brand-amber flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -1007,7 +975,7 @@
         const API_CONFIG = {
             baseUrl: (urlParams.get('apiBase') || 'https://fujimirv.jptungri.shop').replace(/\/$/, ''),
             activityId: urlParams.get('activityId') || '43',
-            timeoutMs: 8000
+            timeoutMs: 2500
         };
 
         function resolveApiUrl(path) {
@@ -1155,10 +1123,20 @@
                 const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/notice`);
                 const parsed = normalizeNotices(data);
                 lastNoticesError = false;
-                renderNotices(parsed, t('notice.empty'));
+                if (!parsed.length) {
+                    document.getElementById('live-notice-bar')?.classList.add('hidden');
+                    const homeEl = document.getElementById('home');
+                    homeEl?.classList.remove('pt-32', 'md:pt-40', 'lg:pt-52');
+                    homeEl?.classList.add('pt-24', 'md:pt-32', 'lg:pt-44');
+                } else {
+                    renderNotices(parsed, t('notice.empty'));
+                }
             } catch (err) {
                 lastNoticesError = true;
-                renderNotices([], t('notice.error'));
+                document.getElementById('live-notice-bar')?.classList.add('hidden');
+                const homeEl = document.getElementById('home');
+                homeEl?.classList.remove('pt-32', 'md:pt-40', 'lg:pt-52');
+                homeEl?.classList.add('pt-24', 'md:pt-32', 'lg:pt-44');
             }
         }
 
@@ -1400,15 +1378,14 @@
                     const firstActive = Object.keys(calState.monthMap).sort()[0];
                     calState.selectedDate = firstActive || `${monthStr}-01`;
                 }
-                setStatusBadge('calendar-api-status', 'live', '实时 API 已同步');
+                document.getElementById('calendar')?.classList.remove('hidden');
+                setStatusBadge('calendar-api-status', 'live');
             } catch {
                 calState.isLive = false;
                 calState.monthMap = {};
                 calState.calendarDaysMeta = {};
-                if (!calState.selectedDate || !calState.selectedDate.startsWith(monthStr)) {
-                    calState.selectedDate = monthStr === TODAY_STR.slice(0, 7) ? TODAY_STR : `${monthStr}-01`;
-                }
-                setStatusBadge('calendar-api-status', 'error', '日历接口连接失败');
+                document.getElementById('calendar')?.classList.add('hidden');
+                return;
             }
 
             renderUpcomingUnsealCards(calState.monthMap);
@@ -1595,21 +1572,27 @@
             renderFeedLoading();
 
             // 1) 加载事件图文 API (/events)
+            let hasEvents = false;
             const eventsPromise = (async () => {
                 try {
                     const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/events`);
                     const rawList = Array.isArray(data) ? data : (data.events || data.items || []);
                     currentFeedEvents = rawList.map(normalizeEvent);
-                    setStatusBadge('feed-api-status', 'live');
-                    renderFactoryFeed();
+                    hasEvents = currentFeedEvents.length > 0;
+                    if (hasEvents) {
+                        setStatusBadge('feed-api-status', 'live');
+                        renderFactoryFeed();
+                    } else {
+                        document.getElementById('factory-feed-grid')?.classList.add('hidden');
+                    }
                 } catch {
                     currentFeedEvents = [];
-                    setStatusBadge('feed-api-status', 'error');
-                    renderFactoryFeed(t('feed.error'));
+                    document.getElementById('factory-feed-grid')?.classList.add('hidden');
                 }
             })();
 
             // 2) 加载公开文档 API (/documents)
+            let hasDocs = false;
             const docsPromise = (async () => {
                 try {
                     const docData = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/documents`);
@@ -1621,34 +1604,28 @@
                         fileUrl: d.fileUrl || null
                     }));
                     lastDocsError = false;
-                    renderDocuments(docs);
+                    hasDocs = docs.length > 0;
+                    if (hasDocs) {
+                        renderDocuments(docs);
+                    } else {
+                        document.getElementById('factory-documents-card')?.classList.add('hidden');
+                    }
                 } catch {
                     lastDocsError = true;
-                    renderDocuments([], t('docs.error'));
+                    document.getElementById('factory-documents-card')?.classList.add('hidden');
                 }
             })();
 
             await Promise.allSettled([eventsPromise, docsPromise]);
+            if (!hasEvents && !hasDocs) {
+                document.getElementById('factory-feed')?.classList.add('hidden');
+            }
         }
 
-        function hidePageLoader() {
-            const loader = document.getElementById('page-loader');
-            if (!loader || loader.dataset.dismissed) return;
-            loader.dataset.dismissed = '1';
-            loader.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => loader.remove(), 500);
-        }
-
-        // 启动三大信任武器模块，并在接口首批响应或超时后平滑隐藏加载动画
-        const loaderMaxTimer = setTimeout(hidePageLoader, 2500);
-        Promise.allSettled([
-            initNoticeBar(),
-            initCalendar(),
-            initFactoryFeed()
-        ]).finally(() => {
-            clearTimeout(loaderMaxTimer);
-            hidePageLoader();
-        });
+        // 启动三大信任武器模块
+        initNoticeBar();
+        initCalendar();
+        initFactoryFeed();
     </script>
 </body>
 </html>
