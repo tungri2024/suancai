@@ -64,6 +64,19 @@
             opacity: 1;
             transform: translateY(0);
         }
+        /* 顶部实时广播条滚动动画 */
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker-scroll 36s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-amber selection:text-white pb-16 md:pb-0">
@@ -84,11 +97,13 @@
                 </a>
 
                 <!-- 桌面端导航链接 -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
                     <a href="#home" class="hover:text-brand-amber transition-colors">首页</a>
                     <a href="#features" class="hover:text-brand-amber transition-colors">品牌实力</a>
                     <a href="#products" class="hover:text-brand-amber transition-colors">产品中心</a>
+                    <a href="#factory-feed" class="hover:text-brand-amber transition-colors">鲜酿图文</a>
                     <a href="#process" class="hover:text-brand-amber transition-colors">酿造工艺</a>
+                    <a href="#calendar" class="hover:text-brand-amber transition-colors">发酵日历</a>
                     <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm">
                         合作咨询
                     </a>
@@ -108,7 +123,9 @@
             <a href="#home" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">首页</a>
             <a href="#features" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">品牌实力</a>
             <a href="#products" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">产品中心</a>
+            <a href="#factory-feed" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">鲜酿图文</a>
             <a href="#process" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">酿造工艺</a>
+            <a href="#calendar" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">发酵日历</a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2">免费获取试样</a>
         </div>
     </header>
@@ -187,6 +204,36 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- 顶部实时广播条 (对接：通知 API) -->
+    <section id="live-notice-bar" aria-label="工厂实时动态广播" class="relative z-20 bg-[#0E1D16] text-white border-y border-brand-amber/30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3 sm:gap-4">
+            <!-- 实时动态徽章 -->
+            <div class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-amber/15 border border-brand-amber/40 text-brand-amber text-xs font-bold tracking-wide">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-amber opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-amber"></span>
+                </span>
+                <span>实时动态</span>
+            </div>
+
+            <!-- 滚动播报内容区 -->
+            <div class="flex-1 overflow-hidden relative cursor-pointer" id="notice-ticker-wrapper" title="点击查看全部实时通知">
+                <div id="notice-ticker-track" class="ticker-track items-center gap-10 text-xs sm:text-sm text-gray-100 whitespace-nowrap">
+                    <!-- 由 JS 动态注入通知 API 数据 -->
+                    <span class="inline-flex items-center gap-2">正在同步工厂最新动态...</span>
+                </div>
+            </div>
+
+            <!-- 查看全部按钮 -->
+            <button id="open-notice-modal-btn" type="button" class="shrink-0 text-xs text-brand-amber hover:text-amber-300 font-medium flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-white/5 transition-colors">
+                <span class="hidden sm:inline">全部快讯</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
         </div>
     </section>
 
@@ -376,6 +423,51 @@
         </div>
     </section>
 
+    <!-- 工厂实况 · 鲜酿图文志 (对接：事件/图文 API & 图片/文档 API) -->
+    <section id="factory-feed" class="py-16 md:py-20 lg:py-28 bg-white border-t border-brand-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-12 gap-5 fade-in-up">
+                <div>
+                    <div class="inline-flex items-center gap-2">
+                        <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Factory Live</span>
+                        <span id="feed-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500">同步中...</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2">工厂实况 · 鲜酿图文志</h2>
+                    <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl">
+                        拒绝“小作坊勾兑”，直连厂区质检日报、高山基地长势与合作餐厅真实应用，每一帧都带时间戳可追溯。
+                    </p>
+                </div>
+
+                <!-- 图文分类筛选 -->
+                <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" id="feed-filters">
+                    <button data-feed-filter="all" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-dark text-white transition-colors">全部实况</button>
+                    <button data-feed-filter="workshop" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-cream border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors">车间实拍</button>
+                    <button data-feed-filter="base" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-cream border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors">基地长势</button>
+                    <button data-feed-filter="catering" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-cream border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors">餐饮应用</button>
+                </div>
+            </div>
+
+            <!-- 瀑布流 / 图文卡片网格 -->
+            <div id="factory-feed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- 由 JS 对接 /events 与 /images API 动态渲染 -->
+            </div>
+
+            <!-- 公开质检报告与文档下载条 (对接：文档 API) -->
+            <div class="mt-10 md:mt-12 p-6 sm:p-8 rounded-3xl bg-brand-cream border border-brand-sand fade-in-up">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-brand-amber">Quality &amp; Compliance</span>
+                        <h3 class="font-serif text-xl font-bold text-brand-dark mt-1">厂区公开质检报告与资质档案</h3>
+                    </div>
+                    <span class="text-xs text-gray-500">点击即可下载原件 PDF / 检测报告留档</span>
+                </div>
+                <div id="factory-documents-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- 由 JS 对接 /documents API 动态渲染 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 酿造工艺流程 -->
     <section id="process" class="py-16 md:py-20 lg:py-28 bg-brand-dark text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -415,6 +507,93 @@
                     <div class="font-serif text-3xl font-bold text-brand-amber mb-2">06</div>
                     <h3 class="font-bold text-base mb-1">无菌锁鲜</h3>
                     <p class="text-xs text-gray-400">多道质检合格后，真空灌装直发</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 岁丰节气 · 发酵日历 (对接：日历 API & 单日预约枠 API) -->
+    <section id="calendar" class="py-16 md:py-20 lg:py-28 bg-brand-cream border-b border-brand-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 标题区 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-12 gap-4 fade-in-up">
+                <div>
+                    <div class="inline-flex items-center gap-2">
+                        <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Fermentation Calendar</span>
+                        <span id="calendar-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-brand-sand text-gray-500">同步中...</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2">岁丰节气 · 发酵日历</h2>
+                    <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl">
+                        酸菜是靠时间和节气说话的。实时查看入坛封存、180天开坛发货、排产计划及工厂开放日预约名额。
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-600 bg-white px-4 py-2 rounded-full border border-brand-sand self-start md:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
+                    <span>点击日期即可查看当日排产与参观名额</span>
+                </div>
+            </div>
+
+            <!-- 本周开坛预告倒计时卡片 -->
+            <div id="upcoming-unseal-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10 fade-in-up">
+                <!-- 由 JS 动态渲染本周开坛预告 -->
+            </div>
+
+            <!-- 日历主体 + 当日预约枠详情 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start fade-in-up">
+                <!-- 左侧：月度发酵日历 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-sand shadow-sm p-5 sm:p-7">
+                    <!-- 月份切换栏 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-brand-sand">
+                        <div class="flex items-center gap-3">
+                            <button id="cal-prev-month" type="button" aria-label="上一月" class="w-9 h-9 rounded-xl border border-brand-sand hover:bg-brand-cream flex items-center justify-center text-brand-dark transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                </svg>
+                            </button>
+                            <h3 id="cal-month-label" class="font-serif text-lg sm:text-xl font-bold text-brand-dark min-w-[120px] text-center">2026年12月</h3>
+                            <button id="cal-next-month" type="button" aria-label="下一月" class="w-9 h-9 rounded-xl border border-brand-sand hover:bg-brand-cream flex items-center justify-center text-brand-dark transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <button id="cal-today-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-brand-cream border border-brand-sand text-brand-green hover:bg-brand-sand/50 transition-colors">
+                            回到本月
+                        </button>
+                    </div>
+
+                    <!-- 图例 -->
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 py-3.5 text-xs text-gray-600">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>开坛发货</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>入坛封坛</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>工厂开放日 / 展会</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-stone-500"></span>排产计划</span>
+                    </div>
+
+                    <!-- 星期表头 -->
+                    <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-gray-400 pb-2">
+                        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+                    </div>
+
+                    <!-- 日期网格 -->
+                    <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                        <!-- 由 JS 动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 右侧：当日预约枠与排产详情 -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-sand shadow-sm p-5 sm:p-7">
+                    <div class="flex items-center justify-between pb-4 border-b border-brand-sand">
+                        <div>
+                            <span class="text-xs text-brand-amber font-bold uppercase tracking-wider">Daily Schedule</span>
+                            <h3 id="cal-selected-date-label" class="font-serif text-xl font-bold text-brand-dark mt-0.5">2026年12月19日</h3>
+                        </div>
+                        <span id="cal-selected-badge" class="text-xs px-3 py-1 rounded-full bg-brand-cream border border-brand-sand text-brand-green font-medium">查看中</span>
+                    </div>
+
+                    <div id="cal-daily-slots" class="mt-5 space-y-4">
+                        <!-- 由 JS 动态注入单日预约枠 / 发酵动态 -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -529,6 +708,50 @@
         </div>
     </div>
 
+    <!-- 全部实时快讯弹窗 -->
+    <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[80vh] overflow-hidden shadow-2xl border border-brand-sand flex flex-col">
+            <div class="px-6 py-4 bg-brand-dark text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-amber animate-pulse"></span>
+                    <h3 class="font-serif text-lg font-bold">岁丰工厂 · 实时动态与公告</h3>
+                </div>
+                <button id="close-notice-modal" type="button" aria-label="关闭弹窗" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="notice-modal-body" class="p-6 overflow-y-auto space-y-4">
+                <!-- 由 JS 动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 鲜酿图文志大图预览弹窗 (Lightbox) -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-brand-sand">
+            <div class="relative bg-brand-dark aspect-[16/10] flex items-center justify-center overflow-hidden">
+                <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover">
+                <button id="close-lightbox-modal" type="button" aria-label="关闭预览" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 text-white hover:bg-black/75 flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
+                    <span id="lightbox-category" class="px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-brand-green font-medium"></span>
+                    <span id="lightbox-date"></span>
+                    <span id="lightbox-location"></span>
+                </div>
+                <h3 id="lightbox-title" class="font-serif text-xl font-bold text-brand-dark"></h3>
+                <p id="lightbox-desc" class="text-sm text-gray-600 mt-2 leading-relaxed"></p>
+                <div id="lightbox-person" class="mt-4 pt-3 border-t border-brand-sand text-xs text-gray-500"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- 交互脚本 -->
     <script>
         // 1. 导航栏滚动变色效果
@@ -617,6 +840,707 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // =========================================================================
+        // 6. 信任武器 API 集成模块（通知 API + 日历/预约枠 API + 图文/图片/文档 API）
+        // =========================================================================
+        const urlParams = new URLSearchParams(window.location.search);
+        const API_CONFIG = {
+            // 可通过 ?apiBase=https://your-domain.com&activityId=38 动态覆盖，默认对接本地 8080
+            baseUrl: (urlParams.get('apiBase') || (window.location.protocol.startsWith('http') && window.location.port === '8080' ? window.location.origin : 'http://localhost:8080')).replace(/\/$/, ''),
+            activityId: urlParams.get('activityId') || '38',
+            timeoutMs: 3500
+        };
+
+        function resolveApiUrl(path) {
+            if (!path) return '';
+            if (/^https?:\/\//i.test(path)) return path;
+            return `${API_CONFIG.baseUrl}${path.startsWith('/') ? '' : '/'}${path}`;
+        }
+
+        async function fetchApiJson(path) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs);
+            try {
+                const res = await fetch(resolveApiUrl(path), {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    signal: controller.signal
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const text = await res.text();
+                try {
+                    return JSON.parse(text);
+                } catch {
+                    return text;
+                }
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function setStatusBadge(elId, isLive) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            if (isLive) {
+                el.textContent = '实时 API 已连接';
+                el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium';
+            } else {
+                el.textContent = '演示数据 · 待连后端';
+                el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-medium';
+            }
+        }
+
+        function bookToContact(summaryText) {
+            const contactSection = document.getElementById('contact');
+            const textarea = contactSection?.querySelector('textarea');
+            if (textarea) {
+                textarea.value = summaryText;
+            }
+            contactSection?.scrollIntoView({ behavior: 'smooth' });
+            showToast('已为您带入预约信息', '请补充称呼与联系电话后提交即可。');
+        }
+
+        // -------------------------------------------------------------------------
+        // 6.1 顶部实时广播条（对接：GET /api/public/group-activities/{id}/notice）
+        // -------------------------------------------------------------------------
+        const DEMO_NOTICES = [
+            { tag: '出坛快讯', text: '2026年秋收第3批高山芥菜已发酵满180天，今日正式开坛发货！', time: '今日 08:30' },
+            { tag: '物流通知', text: '受华北降雪影响，北方冷链专线时效预计顺延1天，请餐饮客户提前备货。', time: '今日 09:15' },
+            { tag: '试样活动', text: '本月申请酸菜鱼专用装试样，免顺丰冷链运费。', time: '本月有效' }
+        ];
+
+        function normalizeNotices(data) {
+            if (!data) return [];
+            if (typeof data === 'string') {
+                return data.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(line => ({ tag: '工厂公告', text: line, time: '最新' }));
+            }
+            if (Array.isArray(data)) {
+                return data.map(item => typeof item === 'string'
+                    ? { tag: '工厂公告', text: item, time: '最新' }
+                    : { tag: item.tag || item.type || '工厂公告', text: item.content || item.notice || item.message || item.title || '', time: item.updatedAt || item.date || '最新' }
+                ).filter(n => n.text);
+            }
+            const raw = data.notices || data.items;
+            if (Array.isArray(raw)) return normalizeNotices(raw);
+            const singleText = data.notice || data.content || data.message || data.title;
+            if (singleText) {
+                return String(singleText).split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(line => ({
+                    tag: data.tag || '工厂公告',
+                    text: line,
+                    time: data.updatedAt ? String(data.updatedAt).slice(0, 16).replace('T', ' ') : '实时更新'
+                }));
+            }
+            return [];
+        }
+
+        function renderNotices(notices) {
+            const track = document.getElementById('notice-ticker-track');
+            const modalBody = document.getElementById('notice-modal-body');
+            if (!track || !modalBody) return;
+
+            const itemsHtml = notices.map(n => `
+                <span class="inline-flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-brand-amber/20 text-brand-amber font-bold text-[11px]">【${escapeHtml(n.tag)}】</span>
+                    <span>${escapeHtml(n.text)}</span>
+                </span>
+            `).join('<span class="text-white/25">•</span>');
+
+            // 复制两份实现无缝滚动
+            track.innerHTML = `${itemsHtml}<span class="text-white/25">•</span>${itemsHtml}`;
+
+            modalBody.innerHTML = notices.map(n => `
+                <div class="p-4 rounded-2xl bg-brand-cream border border-brand-sand">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-brand-amber/15 text-brand-amber font-bold">【${escapeHtml(n.tag)}】</span>
+                        <span class="text-gray-400">${escapeHtml(n.time)}</span>
+                    </div>
+                    <p class="text-sm text-brand-dark leading-relaxed">${escapeHtml(n.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        async function initNoticeBar() {
+            const modal = document.getElementById('notice-modal');
+            document.getElementById('notice-ticker-wrapper')?.addEventListener('click', () => modal?.classList.remove('hidden'));
+            document.getElementById('open-notice-modal-btn')?.addEventListener('click', () => modal?.classList.remove('hidden'));
+            document.getElementById('close-notice-modal')?.addEventListener('click', () => modal?.classList.add('hidden'));
+            modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+            try {
+                const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/notice`);
+                const parsed = normalizeNotices(data);
+                renderNotices(parsed.length ? parsed : DEMO_NOTICES);
+            } catch {
+                renderNotices(DEMO_NOTICES);
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // 6.2 岁丰节气 · 发酵日历（对接：/calendar & /daily-slots API）
+        // -------------------------------------------------------------------------
+        const DEMO_CALENDAR_SLOTS = {
+            '2026-12-19': [
+                { type: 'open', title: '工厂开放日 · 冬至前老坛品鉴专场', time: '14:00 - 16:30', location: '3号恒温陶坛库区', capacity: '余 6 席', notes: '现场开坛试吃180天老坛酸菜，免费领取餐饮试样礼盒。', bookable: true },
+                { type: 'schedule', title: '华东冷链专车排产装车', time: '09:00 - 12:00', location: '自动化真空包装车间', capacity: '12吨', notes: '老坛酸菜鱼专用装 2.5kg/袋 批次出库。', bookable: false }
+            ],
+            '2026-12-22': [
+                { type: 'unseal', title: '冬至大吉 · 10吨装特级老坛正式开坛', time: '08:30 - 11:30', location: '1号古法发酵区', capacity: '可锁定 3.2 吨', notes: '2026年夏收首批高山厚帮芥菜发酵满180天，酸香醇厚、脆度达标。', bookable: true }
+            ],
+            '2026-12-24': [
+                { type: 'injar', title: '高山晚秋芥菜第4批入坛封存', time: '08:00 - 17:00', location: '2号陶坛发酵车间', capacity: '预计入坛 18 吨', notes: '山泉三重清洗 + 日晒萎凋完成，搭配海盐与老母水封坛。', bookable: false }
+            ],
+            '2026-12-26': [
+                { type: 'unseal', title: '餐饮连锁专供批次开坛质检发货', time: '09:30 - 15:00', location: '无菌锁鲜灌装线', capacity: '可锁定 5 吨', notes: '酸度 1.4g/100g，亚硝酸盐未检出，支持切丝/整棵定制。', bookable: true },
+                { type: 'open', title: '周末采购商考察预约日', time: '10:00 - 12:00', location: '岁丰生态食品工业园', capacity: '余 4 组', notes: '一对一参观清洗、发酵、巴氏杀菌全流程。', bookable: true }
+            ],
+            '2026-12-29': [
+                { type: 'schedule', title: '元旦前商超零售装集中排产', time: '08:30 - 18:00', location: '智能包装车间', capacity: '3万袋', notes: '500g 家用古法整棵酸菜 & 280g 香辣酸菜丁。', bookable: false }
+            ]
+        };
+
+        const calState = {
+            year: 2026,
+            month: 12,
+            selectedDate: '2026-12-19',
+            monthMap: {},
+            isLive: false
+        };
+
+        const TYPE_META = {
+            unseal: { label: '开坛发货', dot: 'bg-brand-amber', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+            injar: { label: '入坛封坛', dot: 'bg-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+            open: { label: '开放日/展会', dot: 'bg-sky-600', badge: 'bg-sky-50 text-sky-800 border-sky-200' },
+            schedule: { label: '排产计划', dot: 'bg-stone-500', badge: 'bg-stone-100 text-stone-700 border-stone-200' }
+        };
+
+        function inferSlotType(slot) {
+            const text = `${slot.type || ''} ${slot.title || ''} ${slot.name || ''} ${slot.notes || ''}`;
+            if (/开坛|出坛|unseal/i.test(text)) return 'unseal';
+            if (/入坛|封坛|腌/i.test(text)) return 'injar';
+            if (/开放|参观|展会|品鉴|open|visit/i.test(text)) return 'open';
+            return 'schedule';
+        }
+
+        function normalizeSlot(raw) {
+            const type = TYPE_META[raw.type] ? raw.type : inferSlotType(raw);
+            const time = raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || '全天');
+            const remaining = raw.remainingSpots ?? raw.availableCount ?? raw.capacity;
+            return {
+                type,
+                title: raw.title || raw.name || raw.activityName || '发酵排产预约枠',
+                time,
+                location: raw.location || raw.place || '岁丰生态发酵园区',
+                capacity: remaining !== undefined && remaining !== null ? String(remaining) : '开放预约',
+                notes: raw.notes || raw.description || raw.remark || '全程可追溯，欢迎餐饮及商超采购客户预约对接。',
+                bookable: raw.bookable !== undefined ? raw.bookable : (type === 'open' || type === 'unseal')
+            };
+        }
+
+        function normalizeCalendarResponse(data, fallbackMonthStr) {
+            const map = {};
+            if (!data || typeof data !== 'object') return map;
+
+            const directMap = data.dateMap || data.slotsByDate || data.calendarMap || data.dailyMap;
+            if (directMap && typeof directMap === 'object' && !Array.isArray(directMap)) {
+                Object.entries(directMap).forEach(([dateKey, list]) => {
+                    if (Array.isArray(list) && list.length) {
+                        map[dateKey] = list.map(normalizeSlot);
+                    }
+                });
+            }
+
+            const daysArr = data.days || data.calendarDays || (Array.isArray(data) ? data : null);
+            if (Array.isArray(daysArr)) {
+                daysArr.forEach(d => {
+                    const dateKey = d.date || d.dayDate || (d.day ? `${fallbackMonthStr}-${String(d.day).padStart(2, '0')}` : null);
+                    const slots = d.slots || d.items || d.events || (d.title ? [d] : []);
+                    if (dateKey && Array.isArray(slots) && slots.length) {
+                        map[dateKey] = slots.map(normalizeSlot);
+                    }
+                });
+            }
+
+            if (Array.isArray(data.dailySlots) && data.selectedDate) {
+                map[data.selectedDate] = data.dailySlots.map(normalizeSlot);
+            }
+            return map;
+        }
+
+        function renderUpcomingUnsealCards(monthMap) {
+            const container = document.getElementById('upcoming-unseal-cards');
+            if (!container) return;
+
+            const today = new Date('2026-12-19T00:00:00');
+            const upcoming = [];
+            Object.entries(monthMap).sort(([a], [b]) => a.localeCompare(b)).forEach(([dateStr, slots]) => {
+                slots.forEach(s => {
+                    if (s.type === 'unseal' || s.type === 'open') {
+                        upcoming.push({ dateStr, ...s });
+                    }
+                });
+            });
+
+            const cards = upcoming.slice(0, 3);
+            if (!cards.length) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = cards.map(item => {
+                const target = new Date(`${item.dateStr}T00:00:00`);
+                const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+                const countdownText = diffDays > 0 ? `距今 ${diffDays} 天` : (diffDays === 0 ? '今日进行中' : '近期批次');
+                const meta = TYPE_META[item.type] || TYPE_META.unseal;
+                const [, m, d] = item.dateStr.split('-');
+
+                return `
+                    <div class="bg-white rounded-2xl border border-brand-sand p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${meta.badge}">${meta.label}</span>
+                                <span class="text-xs font-bold text-brand-amber bg-brand-amber/10 px-2.5 py-1 rounded-full">${countdownText}</span>
+                            </div>
+                            <div class="flex items-baseline gap-2 mb-1.5">
+                                <span class="font-serif text-2xl font-bold text-brand-dark">${Number(m)}月${Number(d)}日</span>
+                                <span class="text-xs text-gray-400">${item.time}</span>
+                            </div>
+                            <h4 class="font-bold text-brand-dark text-base leading-snug">${escapeHtml(item.title)}</h4>
+                            <p class="text-xs text-gray-600 mt-1.5 line-clamp-2">${escapeHtml(item.notes)}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs">
+                            <span class="text-brand-green font-medium">${escapeHtml(item.capacity)}</span>
+                            <button type="button" onclick="bookToContact('预约 ${escapeHtml(item.dateStr)} · ${escapeHtml(item.title)}')" class="text-brand-amber font-bold hover:underline">
+                                立即预约/锁定 &rarr;
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDailySlots(dateStr, slots) {
+            const label = document.getElementById('cal-selected-date-label');
+            const badge = document.getElementById('cal-selected-badge');
+            const container = document.getElementById('cal-daily-slots');
+            if (!label || !container) return;
+
+            const [y, m, d] = dateStr.split('-');
+            label.textContent = `${y}年${Number(m)}月${Number(d)}日`;
+            badge.textContent = slots.length ? `共 ${slots.length} 项安排` : '常规发酵养护';
+
+            if (!slots.length) {
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand text-center">
+                        <div class="text-sm font-bold text-brand-dark mb-1">当日陶坛静置恒温发酵中</div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4">当日暂无公开预约枠或大宗开坛计划，您仍可预约其他开放日实地考察。</p>
+                        <button type="button" onclick="bookToContact('咨询 ${escapeHtml(dateStr)} 工厂参观或定制排产')" class="px-4 py-2 rounded-xl bg-brand-green text-white text-xs font-medium hover:bg-brand-dark transition-colors">
+                            咨询当日排产/参观
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = slots.map(slot => {
+                const meta = TYPE_META[slot.type] || TYPE_META.schedule;
+                return `
+                    <div class="p-4 rounded-2xl bg-brand-cream/70 border border-brand-sand hover:border-brand-amber/60 transition-colors">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${meta.badge}">${meta.label}</span>
+                            <span class="text-xs font-medium text-brand-green">${escapeHtml(slot.capacity)}</span>
+                        </div>
+                        <h4 class="font-bold text-brand-dark text-base">${escapeHtml(slot.title)}</h4>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 mt-1.5">
+                            <span>时间：${escapeHtml(slot.time)}</span>
+                            <span>地点：${escapeHtml(slot.location)}</span>
+                        </div>
+                        <p class="text-xs text-gray-600 mt-2 leading-relaxed">${escapeHtml(slot.notes)}</p>
+                        ${slot.bookable ? `
+                            <div class="mt-3 pt-2.5 border-t border-brand-sand/80 flex justify-end">
+                                <button type="button" onclick="bookToContact('预约 ${escapeHtml(dateStr)} ${escapeHtml(slot.time)} · ${escapeHtml(slot.title)}')" class="px-3.5 py-1.5 rounded-lg bg-brand-amber text-white text-xs font-medium hover:bg-amber-600 transition-colors">
+                                    预约参观 / 锁定批次
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCalendarGrid() {
+            const monthLabel = document.getElementById('cal-month-label');
+            const grid = document.getElementById('cal-days-grid');
+            if (!monthLabel || !grid) return;
+
+            const { year, month, selectedDate, monthMap } = calState;
+            monthLabel.textContent = `${year}年${month}月`;
+
+            const firstDayOfWeek = new Date(year, month - 1, 1).getDay();
+            const daysInMonth = new Date(year, month, 0).getDate();
+            let html = '';
+
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                html += `<div class="h-12 sm:h-14 rounded-xl bg-brand-cream/40"></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const slots = monthMap[dateStr] || [];
+                const isSelected = dateStr === selectedDate;
+                const dotsHtml = slots.slice(0, 3).map(s => {
+                    const dotClass = (TYPE_META[s.type] || TYPE_META.schedule).dot;
+                    return `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>`;
+                }).join('');
+
+                html += `
+                    <button type="button" data-date="${dateStr}"
+                        class="cal-day-btn h-12 sm:h-14 rounded-xl border text-sm flex flex-col items-center justify-center gap-1 transition-all ${
+                            isSelected
+                                ? 'bg-brand-dark text-white border-brand-dark shadow-md font-bold'
+                                : slots.length
+                                    ? 'bg-brand-cream/80 border-brand-sand text-brand-dark hover:border-brand-amber font-medium'
+                                    : 'bg-white border-transparent text-gray-600 hover:bg-brand-cream/60'
+                        }">
+                        <span>${day}</span>
+                        <span class="flex items-center gap-1 h-2">${dotsHtml}</span>
+                    </button>
+                `;
+            }
+
+            grid.innerHTML = html;
+            grid.querySelectorAll('.cal-day-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const dateStr = btn.getAttribute('data-date');
+                    calState.selectedDate = dateStr;
+                    renderCalendarGrid();
+                    await selectCalendarDate(dateStr);
+                });
+            });
+        }
+
+        async function selectCalendarDate(dateStr) {
+            const cached = calState.monthMap[dateStr] || [];
+            renderDailySlots(dateStr, cached);
+
+            if (calState.isLive) {
+                try {
+                    const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/daily-slots?date=${encodeURIComponent(dateStr)}`);
+                    const list = Array.isArray(data) ? data : (data.slots || data.dailySlots || data.items || []);
+                    if (Array.isArray(list)) {
+                        const normalized = list.map(normalizeSlot);
+                        calState.monthMap[dateStr] = normalized;
+                        renderDailySlots(dateStr, normalized);
+                    }
+                } catch {
+                    // 保留已缓存数据
+                }
+            }
+        }
+
+        async function loadCalendarMonth(year, month) {
+            calState.year = year;
+            calState.month = month;
+            const monthStr = `${year}-${String(month).padStart(2, '0')}`;
+            if (!calState.selectedDate.startsWith(monthStr)) {
+                calState.selectedDate = `${monthStr}-01`;
+            }
+
+            try {
+                const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/calendar?month=${encodeURIComponent(monthStr)}&date=${encodeURIComponent(calState.selectedDate)}`);
+                calState.isLive = true;
+                calState.monthMap = normalizeCalendarResponse(data, monthStr);
+                setStatusBadge('calendar-api-status', true);
+            } catch {
+                calState.isLive = false;
+                calState.monthMap = year === 2026 && month === 12 ? { ...DEMO_CALENDAR_SLOTS } : {};
+                setStatusBadge('calendar-api-status', false);
+            }
+
+            renderUpcomingUnsealCards(calState.monthMap);
+            renderCalendarGrid();
+            renderDailySlots(calState.selectedDate, calState.monthMap[calState.selectedDate] || []);
+        }
+
+        function initCalendar() {
+            document.getElementById('cal-prev-month')?.addEventListener('click', () => {
+                let y = calState.year, m = calState.month - 1;
+                if (m < 1) { m = 12; y -= 1; }
+                loadCalendarMonth(y, m);
+            });
+            document.getElementById('cal-next-month')?.addEventListener('click', () => {
+                let y = calState.year, m = calState.month + 1;
+                if (m > 12) { m = 1; y += 1; }
+                loadCalendarMonth(y, m);
+            });
+            document.getElementById('cal-today-btn')?.addEventListener('click', () => {
+                calState.selectedDate = '2026-12-19';
+                loadCalendarMonth(2026, 12);
+            });
+
+            loadCalendarMonth(2026, 12);
+        }
+
+        // -------------------------------------------------------------------------
+        // 6.3 工厂实况 · 鲜酿图文志（对接：/events, /images/{id}, /documents）
+        // -------------------------------------------------------------------------
+        const DEMO_EVENTS = [
+            {
+                id: 101,
+                category: 'workshop',
+                categoryLabel: '车间实拍',
+                title: '180天老坛出坛抽检：亚硝酸盐未检出',
+                date: '2026-12-19',
+                time: '08:30 - 09:40',
+                location: '3号无菌质检实验室',
+                person: '质检主管 · 林工',
+                notes: '今日开坛第3批特级老坛酸菜，实测总酸 1.42g/100g，亚硝酸盐未检出（<0.5mg/kg），乳酸菌活性饱满，可直接装袋冷链直发。',
+                imageUrl: 'https://placehold.co/800x560/14261E/D49A3A?text=%E8%BD%A6%E9%97%B4%E5%AE%9E%E6%8B%8D+%C2%B7+%E8%B4%A8%E6%A3%80%E6%8A%A5%E5%91%8A%E5%8D%95'
+            },
+            {
+                id: 102,
+                category: 'base',
+                categoryLabel: '基地长势',
+                title: '北纬35°高山芥菜今晨初霜 · 菜帮厚实脆嫩',
+                date: '2026-12-18',
+                time: '06:50 - 08:15',
+                location: '1号高山生态种植基地',
+                person: '基地农艺师 · 陈师傅',
+                notes: '海拔900米种植区今晨迎来轻霜，经霜打后的大芥菜淀粉转化为天然糖分，实测菜帮厚度达 1.8cm，即将分批采收入坛。',
+                imageUrl: 'https://placehold.co/800x560/1F3F31/FAF8F4?text=%E5%9F%BA%E5%9C%B0%E9%95%BF%E5%8A%BF+%C2%B7+%E9%AB%98%E5%B1%B1%E9%9C%9C%E6%89%93%E8%8A%A5%E8%8F%9C'
+            },
+            {
+                id: 103,
+                category: 'catering',
+                categoryLabel: '餐饮应用',
+                title: '合作连锁酸菜鱼品牌“金汤老坛鱼”单店日销300份',
+                date: '2026-12-17',
+                time: '11:30 - 13:30',
+                location: '杭州合作门店后厨实拍',
+                person: '餐饮研发顾问 · 周厨',
+                notes: '采用岁丰 2.5kg 老坛酸菜鱼专用装，无需二次漂洗切配，出汤金黄透亮、久煮依然爽脆，帮助门店出餐效率提升 20%。',
+                imageUrl: 'https://placehold.co/800x560/EFE5CE/14261E?text=%E9%A4%90%E9%A5%AE%E5%BA%94%E7%94%A8+%C2%B7+%E7%88%86%E6%AC%BE%E9%87%91%E6%B1%A4%E9%85%B8%E8%8F%9C%E9%B1%BC'
+            },
+            {
+                id: 104,
+                category: 'workshop',
+                categoryLabel: '车间实拍',
+                title: '山泉三重气泡涡流清洗 · 泥沙零残留',
+                date: '2026-12-16',
+                time: '14:00 - 16:00',
+                location: '预处理自动化清洗线',
+                person: '车间班长 · 王师傅',
+                notes: '每棵鲜芥菜经过山泉水三重高压气泡翻滚清洗，再经自然晾晒萎凋去水，随后人工层层压实入坛。',
+                imageUrl: 'https://placehold.co/800x560/E6EFE9/1F3F31?text=%E8%BD%A6%E9%97%B4%E5%AE%9E%E6%8B%8D+%C2%B7+%E5%B1%B1%E6%B3%89%E6%B8%85%E6%B4%97%E5%85%A5%E5%9D%9B'
+            },
+            {
+                id: 105,
+                category: 'catering',
+                categoryLabel: '餐饮应用',
+                title: '北方饺子连锁试菜：手切酸菜丝拌馅出汁率测试',
+                date: '2026-12-15',
+                time: '15:00 - 17:00',
+                location: '岁丰餐饮应用品鉴厨房',
+                person: '产品经理 · 赵经理',
+                notes: '针对北方水饺连锁客户定制低盐脆口酸菜丝，脱水率稳定可控，包馅不破皮、口感脆爽鲜香。',
+                imageUrl: 'https://placehold.co/800x560/F5ECD7/8B5E12?text=%E9%A4%90%E9%A5%AE%E5%BA%94%E7%94%A8+%C2%B7+%E9%85%B8%E8%8F%9C%E6%B0%B4%E9%A5%BA%E5%AE%9E%E6%B5%8B'
+            },
+            {
+                id: 106,
+                category: 'base',
+                categoryLabel: '基地长势',
+                title: '土壤与灌溉水源季度农残重金属检测合格',
+                date: '2026-12-12',
+                time: '10:00 - 11:20',
+                location: '高山基地蓄水山泉站',
+                person: '第三方检测专员',
+                notes: '第三方机构现场取样检测，灌溉山泉水及土壤各项指标均符合绿色食品种植标准。',
+                imageUrl: 'https://placehold.co/800x560/EAE6DF/14261E?text=%E5%9F%BA%E5%9C%B0%E9%95%BF%E5%8A%BF+%C2%B7+%E6%B0%B4%E6%BA%90%E5%9C%9F%E5%A3%A4%E6%A3%80%E6%B5%8B'
+            }
+        ];
+
+        const DEMO_DOCUMENTS = [
+            { id: 'demo-1', name: '2026年12月第3批老坛酸菜出厂质检报告（含亚硝酸盐检测）.pdf', size: '1.2 MB', isDemo: true },
+            { id: 'demo-2', name: 'ISO22000 & HACCP 食品安全管理体系认证证书.pdf', size: '860 KB', isDemo: true },
+            { id: 'demo-3', name: '餐饮连锁大客户冷链供货及定制规格手册.pdf', size: '2.4 MB', isDemo: true }
+        ];
+
+        let currentFeedEvents = [];
+        let activeFeedFilter = 'all';
+
+        function inferEventCategory(ev) {
+            const text = `${ev.category || ''} ${ev.title || ''} ${ev.location || ''} ${ev.notes || ''}`;
+            if (/基地|高山|芥菜|下霜|采收|土壤|水源/i.test(text)) return { category: 'base', categoryLabel: '基地长势' };
+            if (/餐厅|餐饮|酸菜鱼|水饺|门店|菜品|后厨/i.test(text)) return { category: 'catering', categoryLabel: '餐饮应用' };
+            return { category: 'workshop', categoryLabel: '车间实拍' };
+        }
+
+        function normalizeEvent(raw, idx) {
+            const inferred = inferEventCategory(raw);
+            const imgPath = raw.imageUrl || (raw.imageId ? `/api/public/group-activities/${API_CONFIG.activityId}/images/${raw.imageId}` : '');
+            return {
+                id: raw.id ?? idx,
+                category: raw.category || inferred.category,
+                categoryLabel: raw.categoryLabel || inferred.categoryLabel,
+                title: raw.title || raw.name || '厂区实时动态记录',
+                date: raw.date || raw.eventDate || '近期',
+                time: raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || ''),
+                location: raw.location || '岁丰生态工厂',
+                person: raw.person || raw.organizer || '厂区品控团队',
+                notes: raw.notes || raw.description || '带时间戳真实记录，全程可追溯。',
+                imageUrl: imgPath ? resolveApiUrl(imgPath) : 'https://placehold.co/800x560/14261E/D49A3A?text=%E5%B2%81%E4%B8%B0%E5%B7%A5%E5%8E%82%E5%AE%9E%E6%8B%8D'
+            };
+        }
+
+        function openLightbox(ev) {
+            const modal = document.getElementById('lightbox-modal');
+            if (!modal) return;
+            document.getElementById('lightbox-img').src = ev.imageUrl;
+            document.getElementById('lightbox-img').alt = ev.title;
+            document.getElementById('lightbox-category').textContent = ev.categoryLabel;
+            document.getElementById('lightbox-date').textContent = `${ev.date} ${ev.time}`.trim();
+            document.getElementById('lightbox-location').textContent = `· ${ev.location}`;
+            document.getElementById('lightbox-title').textContent = ev.title;
+            document.getElementById('lightbox-desc').textContent = ev.notes;
+            document.getElementById('lightbox-person').textContent = `记录/负责人：${ev.person}`;
+            modal.classList.remove('hidden');
+        }
+
+        function renderFactoryFeed(filter = 'all') {
+            const grid = document.getElementById('factory-feed-grid');
+            if (!grid) return;
+
+            const filtered = filter === 'all' ? currentFeedEvents : currentFeedEvents.filter(e => e.category === filter);
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-gray-500">该分类暂无实况图文记录</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((ev, idx) => `
+                <article data-event-idx="${idx}" class="feed-card group bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+                    <div class="relative aspect-[16/11] bg-brand-dark overflow-hidden">
+                        <img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(ev.title)}" loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-dark/85 backdrop-blur-sm text-brand-amber text-xs font-bold">
+                            ${escapeHtml(ev.categoryLabel)}
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-sm text-white text-[11px] font-mono">
+                            ${escapeHtml(ev.date)}${ev.time ? ' ' + escapeHtml(ev.time.split('-')[0].trim()) : ''}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-brand-dark leading-snug group-hover:text-brand-green transition-colors">
+                                ${escapeHtml(ev.title)}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-2.5 leading-relaxed line-clamp-3">
+                                ${escapeHtml(ev.notes)}
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3.5 border-t border-brand-sand flex items-center justify-between text-xs text-gray-500">
+                            <span class="truncate max-w-[60%]">地点：${escapeHtml(ev.location)}</span>
+                            <span class="text-brand-amber font-medium shrink-0">${escapeHtml(ev.person)}</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            grid.querySelectorAll('.feed-card').forEach((card, i) => {
+                card.addEventListener('click', () => openLightbox(filtered[i]));
+            });
+        }
+
+        function renderDocuments(docs) {
+            const container = document.getElementById('factory-documents-list');
+            if (!container) return;
+
+            container.innerHTML = docs.map(doc => {
+                const fileUrl = doc.isDemo ? '#contact' : resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${doc.id}/file`);
+                const attrs = doc.isDemo
+                    ? `onclick="event.preventDefault(); bookToContact('申请获取文件：${escapeHtml(doc.name)}');"`
+                    : `target="_blank" rel="noopener" download`;
+
+                return `
+                    <a href="${escapeHtml(fileUrl)}" ${attrs}
+                        class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-brand-sand hover:border-brand-amber hover:shadow-sm transition-all group">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-sm font-medium text-brand-dark truncate group-hover:text-brand-amber transition-colors">${escapeHtml(doc.name)}</div>
+                                <div class="text-xs text-gray-400 mt-0.5">${escapeHtml(doc.size || 'PDF 公开档案')}</div>
+                            </div>
+                        </div>
+                        <span class="shrink-0 text-xs font-medium text-brand-green group-hover:text-brand-amber">
+                            ${doc.isDemo ? '索取原件' : '下载'}
+                        </span>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        async function initFactoryFeed() {
+            const lightbox = document.getElementById('lightbox-modal');
+            document.getElementById('close-lightbox-modal')?.addEventListener('click', () => lightbox?.classList.add('hidden'));
+            lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
+
+            document.querySelectorAll('.feed-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFeedFilter = btn.getAttribute('data-feed-filter') || 'all';
+                    document.querySelectorAll('.feed-filter-btn').forEach(b => {
+                        b.classList.remove('bg-brand-dark', 'text-white');
+                        b.classList.add('bg-brand-cream', 'border', 'border-brand-sand', 'text-gray-700');
+                    });
+                    btn.classList.remove('bg-brand-cream', 'border', 'border-brand-sand', 'text-gray-700');
+                    btn.classList.add('bg-brand-dark', 'text-white');
+                    renderFactoryFeed(activeFeedFilter);
+                });
+            });
+
+            // 1) 加载事件图文 API (/events)
+            try {
+                const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/events`);
+                const rawList = Array.isArray(data) ? data : (data.events || data.items || []);
+                currentFeedEvents = rawList.length ? rawList.map(normalizeEvent) : DEMO_EVENTS;
+                setStatusBadge('feed-api-status', rawList.length > 0);
+            } catch {
+                currentFeedEvents = DEMO_EVENTS;
+                setStatusBadge('feed-api-status', false);
+            }
+            renderFactoryFeed(activeFeedFilter);
+
+            // 2) 加载公开文档 API (/documents)
+            try {
+                const docData = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/documents`);
+                const rawDocs = Array.isArray(docData) ? docData : (docData.documents || docData.items || []);
+                const docs = rawDocs.map(d => ({
+                    id: d.id,
+                    name: d.originalName || d.fileName || d.name || d.title || `质检档案 #${d.id}`,
+                    size: d.fileSize ? `${(d.fileSize / 1024).toFixed(0)} KB` : '点击下载原件',
+                    isDemo: false
+                }));
+                renderDocuments(docs.length ? docs : DEMO_DOCUMENTS);
+            } catch {
+                renderDocuments(DEMO_DOCUMENTS);
+            }
+        }
+
+        // 启动三大信任武器模块
+        initNoticeBar();
+        initCalendar();
+        initFactoryFeed();
     </script>
 </body>
 </html>
