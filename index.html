@@ -90,10 +90,10 @@
                 <span class="font-serif font-bold text-white text-2xl">岁</span>
             </div>
         </div>
-        <div class="font-serif text-white text-lg tracking-widest">岁丰酸菜</div>
+        <div class="font-serif text-white text-lg tracking-widest" data-i18n="brand.name">岁丰酸菜</div>
         <div class="mt-2 flex items-center gap-2 text-xs text-gray-300 tracking-wider">
             <span class="w-1.5 h-1.5 rounded-full bg-brand-amber animate-ping"></span>
-            <span>正在同步工厂实时日历与鲜酿实况...</span>
+            <span data-i18n="loader.text">正在同步工厂实时日历与鲜酿实况...</span>
         </div>
     </div>
 
@@ -108,19 +108,19 @@
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-amber opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-amber"></span>
                     </span>
-                    <span>实时动态</span>
+                    <span data-i18n="notice.badge">实时动态</span>
                 </div>
 
                 <!-- 滚动播报内容区 -->
                 <div class="flex-1 overflow-hidden relative cursor-pointer" id="notice-ticker-wrapper" title="点击查看全部实时通知">
                     <div id="notice-ticker-track" class="ticker-track items-center gap-10 text-xs sm:text-sm text-gray-100 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-2">正在从工厂 API 同步最新公告...</span>
+                        <span class="inline-flex items-center gap-2" data-i18n="notice.loading">正在从工厂 API 同步最新公告...</span>
                     </div>
                 </div>
 
                 <!-- 查看全部按钮 -->
                 <button id="open-notice-modal-btn" type="button" class="shrink-0 text-xs text-brand-amber hover:text-amber-300 font-medium flex items-center gap-1 px-2 py-0.5 rounded-lg hover:bg-white/5 transition-colors">
-                    <span class="hidden sm:inline">全部快讯</span>
+                    <span class="hidden sm:inline" data-i18n="notice.all">全部快讯</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
@@ -136,34 +136,43 @@
                         <span class="font-serif font-bold text-white text-lg md:text-xl">岁</span>
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none">岁丰酸菜</span>
+                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none" data-i18n="brand.name">岁丰酸菜</span>
                         <span class="text-[10px] tracking-widest opacity-80 mt-0.5">SINCE 1996</span>
                     </div>
                 </a>
 
-                <!-- 桌面端导航链接 -->
-                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
-                    <a href="#home" class="hover:text-brand-amber transition-colors">首页</a>
-                    <a href="about.html" class="hover:text-brand-amber transition-colors">公司简介</a>
-                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm">
-                        合作咨询
-                    </a>
-                </nav>
+                <div class="flex items-center gap-3 md:gap-6">
+                    <!-- 桌面端导航链接 -->
+                    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                        <a href="#home" class="hover:text-brand-amber transition-colors" data-i18n="nav.home">首页</a>
+                        <a href="about.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.about">公司简介</a>
+                        <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm" data-i18n="nav.contact">
+                            合作咨询
+                        </a>
+                    </nav>
 
-                <!-- 手机端汉堡菜单按钮 -->
-                <button id="mobile-menu-btn" aria-label="打开菜单" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
+                    <!-- Header 语言切换器 -->
+                    <div class="inline-flex items-center rounded-full bg-white/10 border border-white/20 p-0.5 text-[11px] sm:text-xs" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="zh" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white">中文</button>
+                        <button type="button" data-lang="ja" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">日本語</button>
+                        <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">EN</button>
+                    </div>
+
+                    <!-- 手机端汉堡菜单按钮 -->
+                    <button id="mobile-menu-btn" aria-label="打开菜单" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- 手机端下拉菜单 -->
         <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-t border-white/10 px-4 py-4 space-y-2 shadow-xl">
-            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">首页</a>
-            <a href="about.html" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">公司简介</a>
-            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2">免费获取试样</a>
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.home">首页</a>
+            <a href="about.html" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.about">公司简介</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2" data-i18n="nav.sample">免费获取试样</a>
         </div>
     </header>
 
@@ -179,20 +188,20 @@
                 <div class="lg:col-span-7 space-y-5 md:space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] sm:text-sm tracking-wide">
                         <span class="w-2 h-2 rounded-full bg-brand-amber animate-pulse"></span>
-                        <span>始于 1996 · 专注生态自然发酵 30 年</span>
+                        <span data-i18n="hero.badge">始于 1996 · 专注生态自然发酵 30 年</span>
                     </div>
-                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-snug sm:leading-tight">
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-snug sm:leading-tight" data-i18n-html="hero.title">
                         承古法老坛韵味<br>
                         <span class="text-brand-amber">酿现代健康好酸菜</span>
                     </h1>
-                    <p class="text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light px-1 sm:px-0">
+                    <p class="text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light px-1 sm:px-0" data-i18n="hero.desc">
                         严选北纬 35° 高山生态芥菜，历经 180 天陶坛自然厌氧发酵。酸香脆嫩、汤色清亮、零防腐剂添加，为全国 3000+ 餐饮连锁及千万家庭提供安心美味的佐餐佳品。
                     </p>
                     <div class="pt-2 md:pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
-                        <a href="#factory-feed" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-amber text-white text-sm sm:text-base font-medium hover:bg-amber-600 transition-all shadow-lg hover:shadow-amber-600/30 active:scale-95">
+                        <a href="#factory-feed" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-amber text-white text-sm sm:text-base font-medium hover:bg-amber-600 transition-all shadow-lg hover:shadow-amber-600/30 active:scale-95" data-i18n="hero.cta1">
                             查看鲜酿实况
                         </a>
-                        <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-transparent border border-white/40 text-white text-sm sm:text-base font-medium hover:bg-white/10 transition-all active:scale-95">
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-transparent border border-white/40 text-white text-sm sm:text-base font-medium hover:bg-white/10 transition-all active:scale-95" data-i18n="hero.cta2">
                             获取餐饮试样
                         </a>
                     </div>
@@ -202,8 +211,8 @@
                 <div class="lg:col-span-5 flex justify-center">
                     <div class="relative w-full max-w-xs sm:max-w-md aspect-[4/4.3] sm:aspect-[4/5] rounded-3xl bg-gradient-to-br from-brand-green to-brand-dark border border-white/15 p-6 sm:p-8 shadow-2xl flex flex-col justify-between overflow-hidden">
                         <div class="flex justify-between items-start">
-                            <span class="font-serif text-sm tracking-widest text-brand-amber">匠心直供</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-white/10">SC 认证</span>
+                            <span class="font-serif text-sm tracking-widest text-brand-amber" data-i18n="hero.cardTag">匠心直供</span>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-white/10" data-i18n="hero.cardCert">SC 认证</span>
                         </div>
                         
                         <!-- 精致 SVG 发酵陶坛视觉 -->
@@ -221,21 +230,21 @@
                                 <path d="M60 112Q100 124 140 112" stroke="currentColor" stroke-width="2" opacity="0.6"/>
                                 <text x="100" y="142" text-anchor="middle" fill="#FAF8F4" font-family="serif" font-size="22" font-weight="bold" letter-spacing="4">古坛</text>
                             </svg>
-                            <p class="mt-4 font-serif text-base sm:text-lg text-white/90 tracking-widest">180天自然乳酸发酵</p>
+                            <p class="mt-4 font-serif text-base sm:text-lg text-white/90 tracking-widest" data-i18n="hero.jarCaption">180天自然乳酸发酵</p>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-center">
                             <div>
-                                <div class="text-lg sm:text-xl font-bold text-brand-amber">30年</div>
-                                <div class="text-[10px] sm:text-xs text-gray-300">工艺传承</div>
+                                <div class="text-lg sm:text-xl font-bold text-brand-amber" data-i18n="hero.stat1Val">30年</div>
+                                <div class="text-[10px] sm:text-xs text-gray-300" data-i18n="hero.stat1Label">工艺传承</div>
                             </div>
                             <div>
-                                <div class="text-lg sm:text-xl font-bold text-brand-amber">0添加</div>
-                                <div class="text-[10px] sm:text-xs text-gray-300">无防腐剂</div>
+                                <div class="text-lg sm:text-xl font-bold text-brand-amber" data-i18n="hero.stat2Val">0添加</div>
+                                <div class="text-[10px] sm:text-xs text-gray-300" data-i18n="hero.stat2Label">无防腐剂</div>
                             </div>
                             <div>
-                                <div class="text-lg sm:text-xl font-bold text-brand-amber">12万m²</div>
-                                <div class="text-[10px] sm:text-xs text-gray-300">智慧工厂</div>
+                                <div class="text-lg sm:text-xl font-bold text-brand-amber" data-i18n="hero.stat3Val">12万m²</div>
+                                <div class="text-[10px] sm:text-xs text-gray-300" data-i18n="hero.stat3Label">智慧工厂</div>
                             </div>
                         </div>
                     </div>
@@ -254,14 +263,14 @@
                         <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Fermentation Calendar</span>
                         <span id="calendar-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-brand-sand text-gray-500">同步中...</span>
                     </div>
-                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2">岁丰节气 · 发酵日历</h2>
-                    <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl">
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2" data-i18n="cal.title">岁丰节气 · 发酵日历</h2>
+                    <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="cal.desc">
                         酸菜是靠时间和节气说话的。实时查看入坛封存、180天开坛发货、排产计划及工厂开放日预约名额。
                     </p>
                 </div>
                 <div class="flex items-center gap-2 text-xs text-gray-600 bg-white px-4 py-2 rounded-full border border-brand-sand self-start md:self-auto">
                     <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
-                    <span>点击日期即可查看当日排产与参观名额</span>
+                    <span data-i18n="cal.hint">点击日期即可查看当日排产与参观名额</span>
                 </div>
             </div>
 
@@ -270,60 +279,42 @@
                 <!-- 由 JS 动态渲染本周开坛预告 -->
             </div>
 
-            <!-- 日历主体 + 当日预约枠详情 -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start fade-in-up">
-                <!-- 左侧：月度发酵日历 -->
-                <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-sand shadow-sm p-5 sm:p-7">
-                    <!-- 月份切换栏 -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-brand-sand">
-                        <div class="flex items-center gap-3">
-                            <button id="cal-prev-month" type="button" aria-label="上一月" class="w-9 h-9 rounded-xl border border-brand-sand hover:bg-brand-cream flex items-center justify-center text-brand-dark transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                            </button>
-                            <h3 id="cal-month-label" class="font-serif text-lg sm:text-xl font-bold text-brand-dark min-w-[120px] text-center">2026年12月</h3>
-                            <button id="cal-next-month" type="button" aria-label="下一月" class="w-9 h-9 rounded-xl border border-brand-sand hover:bg-brand-cream flex items-center justify-center text-brand-dark transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </button>
-                        </div>
-                        <button id="cal-today-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-brand-cream border border-brand-sand text-brand-green hover:bg-brand-sand/50 transition-colors">
-                            回到本月
+            <!-- 月度发酵日历（全宽完整展示） -->
+            <div class="bg-white rounded-3xl border border-brand-sand shadow-sm p-5 sm:p-8 fade-in-up">
+                <!-- 月份切换栏 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-brand-sand">
+                    <div class="flex items-center gap-3">
+                        <button id="cal-prev-month" type="button" aria-label="上一月" class="w-9 h-9 rounded-xl border border-brand-sand hover:bg-brand-cream flex items-center justify-center text-brand-dark transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <h3 id="cal-month-label" class="font-serif text-lg sm:text-xl font-bold text-brand-dark min-w-[120px] text-center">2026年12月</h3>
+                        <button id="cal-next-month" type="button" aria-label="下一月" class="w-9 h-9 rounded-xl border border-brand-sand hover:bg-brand-cream flex items-center justify-center text-brand-dark transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
                         </button>
                     </div>
-
-                    <!-- 图例 -->
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 py-3.5 text-xs text-gray-600">
-                        <span class="inline-flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-brand-amber/15 text-brand-amber font-bold text-[10px]">今日</span>当天日期</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>有预约安排</span>
-                    </div>
-
-                    <!-- 星期表头 -->
-                    <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-gray-400 pb-2">
-                        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
-                    </div>
-
-                    <!-- 日期网格 -->
-                    <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
-                        <!-- 由 JS 动态生成 -->
-                    </div>
+                    <button id="cal-today-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-brand-cream border border-brand-sand text-brand-green hover:bg-brand-sand/50 transition-colors" data-i18n="cal.backToday">
+                        回到本月
+                    </button>
                 </div>
 
-                <!-- 右侧：当日预约枠与排产详情 -->
-                <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-sand shadow-sm p-5 sm:p-7">
-                    <div class="flex items-center justify-between pb-4 border-b border-brand-sand">
-                        <div>
-                            <span class="text-xs text-brand-amber font-bold uppercase tracking-wider">Daily Schedule</span>
-                            <h3 id="cal-selected-date-label" class="font-serif text-xl font-bold text-brand-dark mt-0.5">2026年12月19日</h3>
-                        </div>
-                        <span id="cal-selected-badge" class="text-xs px-3 py-1 rounded-full bg-brand-cream border border-brand-sand text-brand-green font-medium">查看中</span>
-                    </div>
+                <!-- 图例 -->
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 py-3.5 text-xs text-gray-600">
+                    <span class="inline-flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-brand-amber/15 text-brand-amber font-bold text-[10px]" data-i18n="cal.todayTag">今日</span><span data-i18n="cal.todayDesc">当天日期</span></span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span><span data-i18n="cal.slotDesc">有预约安排（点击日期可直接预约）</span></span>
+                </div>
 
-                    <div id="cal-daily-slots" class="mt-5 space-y-4">
-                        <!-- 由 JS 动态注入单日预约枠 / 发酵动态 -->
-                    </div>
+                <!-- 星期表头 -->
+                <div id="cal-weekdays" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 text-center text-xs font-medium text-gray-400 pb-2">
+                    <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+                </div>
+
+                <!-- 日期网格 -->
+                <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
+                    <!-- 由 JS 动态生成 -->
                 </div>
             </div>
         </div>
@@ -334,8 +325,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16 fade-in-up">
                 <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Why Choose Us</span>
-                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2">四大核心优势 · 成就金字招牌</h2>
-                <p class="text-gray-600 mt-3 text-sm sm:text-base">从源头生态基地到无菌自动化车间，每一口酸菜都经得起严苛检验。</p>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2" data-i18n="feat.title">四大核心优势 · 成就金字招牌</h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base" data-i18n="feat.desc">从源头生态基地到无菌自动化车间，每一口酸菜都经得起严苛检验。</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8">
@@ -346,8 +337,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                     </div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">高山生态基地</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">自建 8000 亩高山种植基地，昼夜温差大，芥菜帮厚叶嫩、纤维细腻，从源头锁定清脆口感。</p>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="feat.c1Title">高山生态基地</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed" data-i18n="feat.c1Desc">自建 8000 亩高山种植基地，昼夜温差大，芥菜帮厚叶嫩、纤维细腻，从源头锁定清脆口感。</p>
                 </div>
 
                 <!-- 优势卡片 2 -->
@@ -357,8 +348,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                     </div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">180天陶坛发酵</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">摒弃化学速成腌制，坚持传统土陶大坛恒温厌氧发酵，乳酸菌充分滋养，酸味醇厚不呛喉。</p>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="feat.c2Title">180天陶坛发酵</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed" data-i18n="feat.c2Desc">摒弃化学速成腌制，坚持传统土陶大坛恒温厌氧发酵，乳酸菌充分滋养，酸味醇厚不呛喉。</p>
                 </div>
 
                 <!-- 优势卡片 3 -->
@@ -368,8 +359,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                         </svg>
                     </div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">无菌智造保障</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">通过 ISO22000 与 HACCP 双重认证，全自动巴氏杀菌与真空锁鲜灌装，配料表干净更安心。</p>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="feat.c3Title">无菌智造保障</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed" data-i18n="feat.c3Desc">通过 ISO22000 与 HACCP 双重认证，全自动巴氏杀菌与真空锁鲜灌装，配料表干净更安心。</p>
                 </div>
 
                 <!-- 优势卡片 4 -->
@@ -379,8 +370,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                         </svg>
                     </div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">餐饮柔性定制</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">支持酸度、咸度、切丝/整棵及包装规格定制，全国 7 大冷链仓直发，稳定保障连锁门店供应。</p>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="feat.c4Title">餐饮柔性定制</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed" data-i18n="feat.c4Desc">支持酸度、咸度、切丝/整棵及包装规格定制，全国 7 大冷链仓直发，稳定保障连锁门店供应。</p>
                 </div>
             </div>
         </div>
@@ -394,8 +385,8 @@
                     <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Factory Live</span>
                     <span id="feed-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500">同步中...</span>
                 </div>
-                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2">工厂实况 · 鲜酿图文志</h2>
-                <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl">
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2" data-i18n="feed.title">工厂实况 · 鲜酿图文志</h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="feed.desc">
                     拒绝“小作坊勾兑”，直连厂区质检日报、高山基地长势与合作餐厅真实应用，每一帧都带时间戳可追溯。
                 </p>
             </div>
@@ -408,8 +399,8 @@
             <!-- 档案下载条 (对接：文档 API) -->
             <div class="mt-10 md:mt-12 p-6 sm:p-8 rounded-3xl bg-brand-cream border border-brand-sand fade-in-up">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-                    <h3 class="font-serif text-xl font-bold text-brand-dark">档案</h3>
-                    <span class="text-xs text-gray-500">点击即可下载原件留档</span>
+                    <h3 class="font-serif text-xl font-bold text-brand-dark" data-i18n="docs.title">档案</h3>
+                    <span class="text-xs text-gray-500" data-i18n="docs.hint">点击即可下载原件留档</span>
                 </div>
                 <div id="factory-documents-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <!-- 由 JS 对接 /documents API 动态渲染 -->
@@ -423,40 +414,40 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16 fade-in-up">
                 <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Craftsmanship</span>
-                <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-2">六道古法工序 · 慢酿自然之味</h2>
-                <p class="text-gray-300 mt-3 text-sm sm:text-base">时间是最好的调味师，每一步我们都不愿妥协。</p>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-2" data-i18n="proc.title">六道古法工序 · 慢酿自然之味</h2>
+                <p class="text-gray-300 mt-3 text-sm sm:text-base" data-i18n="proc.desc">时间是最好的调味师，每一步我们都不愿妥协。</p>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
                 <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center fade-in-up">
                     <div class="font-serif text-3xl font-bold text-brand-amber mb-2">01</div>
-                    <h3 class="font-bold text-base mb-1">高山采收</h3>
-                    <p class="text-xs text-gray-400">霜降后手工甄选当季鲜嫩大芥菜</p>
+                    <h3 class="font-bold text-base mb-1" data-i18n="proc.s1Title">高山采收</h3>
+                    <p class="text-xs text-gray-400" data-i18n="proc.s1Desc">霜降后手工甄选当季鲜嫩大芥菜</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center fade-in-up">
                     <div class="font-serif text-3xl font-bold text-brand-amber mb-2">02</div>
-                    <h3 class="font-bold text-base mb-1">山泉清洗</h3>
-                    <p class="text-xs text-gray-400">三重气泡涡流清洗，洁净无泥沙</p>
+                    <h3 class="font-bold text-base mb-1" data-i18n="proc.s2Title">山泉清洗</h3>
+                    <p class="text-xs text-gray-400" data-i18n="proc.s2Desc">三重气泡涡流清洗，洁净无泥沙</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center fade-in-up">
                     <div class="font-serif text-3xl font-bold text-brand-amber mb-2">03</div>
-                    <h3 class="font-bold text-base mb-1">日晒萎凋</h3>
-                    <p class="text-xs text-gray-400">自然晾晒脱去多余水分，肉质更脆</p>
+                    <h3 class="font-bold text-base mb-1" data-i18n="proc.s3Title">日晒萎凋</h3>
+                    <p class="text-xs text-gray-400" data-i18n="proc.s3Desc">自然晾晒脱去多余水分，肉质更脆</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center fade-in-up">
                     <div class="font-serif text-3xl font-bold text-brand-amber mb-2">04</div>
-                    <h3 class="font-bold text-base mb-1">古坛入腌</h3>
-                    <p class="text-xs text-gray-400">搭配海盐与老母水，层层压实封坛</p>
+                    <h3 class="font-bold text-base mb-1" data-i18n="proc.s4Title">古坛入腌</h3>
+                    <p class="text-xs text-gray-400" data-i18n="proc.s4Desc">搭配海盐与老母水，层层压实封坛</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center fade-in-up">
                     <div class="font-serif text-3xl font-bold text-brand-amber mb-2">05</div>
-                    <h3 class="font-bold text-base mb-1">恒温发酵</h3>
-                    <p class="text-xs text-gray-400">180天自然厌氧发酵，乳酸菌富集</p>
+                    <h3 class="font-bold text-base mb-1" data-i18n="proc.s5Title">恒温发酵</h3>
+                    <p class="text-xs text-gray-400" data-i18n="proc.s5Desc">180天自然厌氧发酵，乳酸菌富集</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center fade-in-up">
                     <div class="font-serif text-3xl font-bold text-brand-amber mb-2">06</div>
-                    <h3 class="font-bold text-base mb-1">无菌锁鲜</h3>
-                    <p class="text-xs text-gray-400">多道质检合格后，真空灌装直发</p>
+                    <h3 class="font-bold text-base mb-1" data-i18n="proc.s6Title">无菌锁鲜</h3>
+                    <p class="text-xs text-gray-400" data-i18n="proc.s6Desc">多道质检合格后，真空灌装直发</p>
                 </div>
             </div>
         </div>
@@ -469,26 +460,26 @@
             <div class="lg:col-span-5 bg-brand-green text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
                 <div>
                     <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Contact Us</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 mb-4">开启合作 · 免费试样</h2>
-                    <p class="text-gray-200 text-sm leading-relaxed mb-8">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 mb-4" data-i18n="contact.title">开启合作 · 免费试样</h2>
+                    <p class="text-gray-200 text-sm leading-relaxed mb-8" data-i18n="contact.desc">
                         无论您是连锁餐饮品牌、商超采购、食品经销商还是企业团购客户，欢迎留下您的需求，我们的专属客户经理将在 2 小时内与您联系。
                     </p>
                     <div class="space-y-4 text-sm">
                         <div class="flex items-start space-x-3">
-                            <span class="text-brand-amber font-bold">电话：</span>
-                            <span>400-888-1996（工作日 8:30-18:00）</span>
+                            <span class="text-brand-amber font-bold" data-i18n="contact.phoneLabel">电话：</span>
+                            <span data-i18n="contact.phoneVal">400-888-1996（工作日 8:30-18:00）</span>
                         </div>
                         <div class="flex items-start space-x-3">
-                            <span class="text-brand-amber font-bold">邮箱：</span>
+                            <span class="text-brand-amber font-bold" data-i18n="contact.emailLabel">邮箱：</span>
                             <span>business@suifengfoods.com</span>
                         </div>
                         <div class="flex items-start space-x-3">
-                            <span class="text-brand-amber font-bold">地址：</span>
-                            <span>中国 · 生态食品工业园岁丰路 88 号</span>
+                            <span class="text-brand-amber font-bold" data-i18n="contact.addrLabel">地址：</span>
+                            <span data-i18n="contact.addrVal">中国 · 生态食品工业园岁丰路 88 号</span>
                         </div>
                     </div>
                 </div>
-                <div class="mt-10 pt-6 border-t border-white/15 text-xs text-gray-300">
+                <div class="mt-10 pt-6 border-t border-white/15 text-xs text-gray-300" data-i18n="contact.privacy">
                     * 承诺严格保密您的联系方式，绝不用于第三方商业用途。
                 </div>
             </div>
@@ -498,28 +489,28 @@
                 <form id="contact-form" class="space-y-5">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">您的称呼 *</label>
-                            <input type="text" required placeholder="例如：张经理" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-amber focus:bg-white transition-all text-sm">
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5" data-i18n="form.nameLabel">您的称呼 *</label>
+                            <input type="text" required placeholder="例如：张经理" data-i18n-placeholder="form.namePh" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-amber focus:bg-white transition-all text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">联系电话 *</label>
-                            <input type="tel" required placeholder="请输入手机号或座机" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-amber focus:bg-white transition-all text-sm">
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5" data-i18n="form.phoneLabel">联系电话 *</label>
+                            <input type="tel" required placeholder="请输入手机号或座机" data-i18n-placeholder="form.phonePh" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-amber focus:bg-white transition-all text-sm">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5">合作类型</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" data-i18n="form.typeLabel">合作类型</label>
                         <select class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-amber focus:bg-white transition-all text-sm">
-                            <option value="catering">餐饮连锁直供 / 试样申请</option>
-                            <option value="distributor">区域经销代理加盟</option>
-                            <option value="oem">OEM / ODM 贴牌定制</option>
-                            <option value="gift">企业年货礼盒团购</option>
+                            <option value="catering" data-i18n="form.opt1">餐饮连锁直供 / 试样申请</option>
+                            <option value="distributor" data-i18n="form.opt2">区域经销代理加盟</option>
+                            <option value="oem" data-i18n="form.opt3">OEM / ODM 贴牌定制</option>
+                            <option value="gift" data-i18n="form.opt4">企业年货礼盒团购</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5">需求留言</label>
-                        <textarea rows="4" placeholder="请简单描述您的预估采购量、口味偏好或所在城市..." class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-amber focus:bg-white transition-all text-sm resize-none"></textarea>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" data-i18n="form.msgLabel">需求留言</label>
+                        <textarea rows="4" placeholder="请简单描述您的预估采购量、口味偏好或所在城市..." data-i18n-placeholder="form.msgPh" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-amber focus:bg-white transition-all text-sm resize-none"></textarea>
                     </div>
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-amber text-white font-medium hover:bg-amber-600 transition-all shadow-md active:scale-[0.99]">
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-amber text-white font-medium hover:bg-amber-600 transition-all shadow-md active:scale-[0.99]" data-i18n="form.submit">
                         提交合作申请
                     </button>
                 </form>
@@ -531,13 +522,13 @@
     <footer class="bg-brand-dark text-gray-400 py-10 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div class="flex items-center space-x-2">
-                <span class="font-serif font-bold text-white text-base">岁丰酸菜</span>
-                <span>© 2026 岁丰食品有限公司 版权所有</span>
+                <span class="font-serif font-bold text-white text-base" data-i18n="brand.name">岁丰酸菜</span>
+                <span data-i18n="footer.copy">© 2026 岁丰食品有限公司 版权所有</span>
             </div>
             <div class="flex space-x-6">
-                <a href="#home" class="hover:text-brand-amber transition-colors">返回顶部</a>
-                <a href="#factory-feed" class="hover:text-brand-amber transition-colors">鲜酿实况</a>
-                <a href="#contact" class="hover:text-brand-amber transition-colors">联系我们</a>
+                <a href="#home" class="hover:text-brand-amber transition-colors" data-i18n="footer.top">返回顶部</a>
+                <a href="#factory-feed" class="hover:text-brand-amber transition-colors" data-i18n="footer.feed">鲜酿实况</a>
+                <a href="#contact" class="hover:text-brand-amber transition-colors" data-i18n="footer.contact">联系我们</a>
             </div>
         </div>
     </footer>
@@ -548,13 +539,13 @@
             <svg class="w-4 h-4 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
             </svg>
-            <span>电话咨询</span>
+            <span data-i18n="mobile.call">电话咨询</span>
         </a>
         <a href="#contact" class="flex-1 flex items-center justify-center space-x-2 py-2.5 rounded-xl bg-brand-amber text-white text-sm font-medium shadow-sm active:scale-95 transition-transform">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
             </svg>
-            <span>免费试样</span>
+            <span data-i18n="mobile.sample">免费试样</span>
         </a>
     </div>
 
@@ -577,7 +568,7 @@
             <div class="px-6 py-4 bg-brand-dark text-white flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-brand-amber animate-pulse"></span>
-                    <h3 class="font-serif text-lg font-bold">岁丰工厂 · 实时动态与公告</h3>
+                    <h3 class="font-serif text-lg font-bold" data-i18n="notice.modalTitle">岁丰工厂 · 实时动态与公告</h3>
                 </div>
                 <button id="close-notice-modal" type="button" aria-label="关闭弹窗" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -644,7 +635,339 @@
             });
         });
 
-        // 3. 表单提交与自定义 Toast 提示
+        // 3. 多语言国际化 (中文 / 日语 / 英语)
+        const I18N = {
+            zh: {
+                'page.title': '岁丰酸菜 - 生态自然发酵 · 匠心传承30年',
+                'brand.name': '岁丰酸菜',
+                'loader.text': '正在同步工厂实时日历与鲜酿实况...',
+                'notice.badge': '实时动态',
+                'notice.loading': '正在从工厂 API 同步最新公告...',
+                'notice.all': '全部快讯',
+                'notice.modalTitle': '岁丰工厂 · 实时动态与公告',
+                'notice.empty': '当前暂无公开公告',
+                'notice.error': '实时公告接口连接失败，请稍后刷新重试',
+                'nav.home': '首页',
+                'nav.about': '公司简介',
+                'nav.contact': '合作咨询',
+                'nav.sample': '免费获取试样',
+                'hero.badge': '始于 1996 · 专注生态自然发酵 30 年',
+                'hero.title': '承古法老坛韵味<br><span class="text-brand-amber">酿现代健康好酸菜</span>',
+                'hero.desc': '严选北纬 35° 高山生态芥菜，历经 180 天陶坛自然厌氧发酵。酸香脆嫩、汤色清亮、零防腐剂添加，为全国 3000+ 餐饮连锁及千万家庭提供安心美味的佐餐佳品。',
+                'hero.cta1': '查看鲜酿实况',
+                'hero.cta2': '获取餐饮试样',
+                'hero.cardTag': '匠心直供',
+                'hero.cardCert': 'SC 认证',
+                'hero.jarCaption': '180天自然乳酸发酵',
+                'hero.stat1Val': '30年', 'hero.stat1Label': '工艺传承',
+                'hero.stat2Val': '0添加', 'hero.stat2Label': '无防腐剂',
+                'hero.stat3Val': '12万m²', 'hero.stat3Label': '智慧工厂',
+                'cal.title': '岁丰节气 · 发酵日历',
+                'cal.desc': '酸菜是靠时间和节气说话的。实时查看入坛封存、180天开坛发货、排产计划及工厂开放日预约名额。',
+                'cal.hint': '点击日期即可查看当日排产与参观名额',
+                'cal.backToday': '回到本月',
+                'cal.todayTag': '今日',
+                'cal.todayDesc': '当天日期',
+                'cal.slotDesc': '有预约安排（点击日期可直接预约）',
+                'cal.weekdays': ['日', '一', '二', '三', '四', '五', '六'],
+                'cal.statusBookable': '可预约',
+                'cal.statusFull': '已约满',
+                'cal.statusPast': '已结束',
+                'cal.bookOnline': '在线预约 →',
+                'cal.bookContact': '留言咨询',
+                'cal.daysLater': '距今 {n} 天',
+                'cal.todayOpen': '今日开放',
+                'cal.pastDate': '已过日期',
+                'feat.title': '四大核心优势 · 成就金字招牌',
+                'feat.desc': '从源头生态基地到无菌自动化车间，每一口酸菜都经得起严苛检验。',
+                'feat.c1Title': '高山生态基地', 'feat.c1Desc': '自建 8000 亩高山种植基地，昼夜温差大，芥菜帮厚叶嫩、纤维细腻，从源头锁定清脆口感。',
+                'feat.c2Title': '180天陶坛发酵', 'feat.c2Desc': '摒弃化学速成腌制，坚持传统土陶大坛恒温厌氧发酵，乳酸菌充分滋养，酸味醇厚不呛喉。',
+                'feat.c3Title': '无菌智造保障', 'feat.c3Desc': '通过 ISO22000 与 HACCP 双重认证，全自动巴氏杀菌与真空锁鲜灌装，配料表干净更安心。',
+                'feat.c4Title': '餐饮柔性定制', 'feat.c4Desc': '支持酸度、咸度、切丝/整棵及包装规格定制，全国 7 大冷链仓直发，稳定保障连锁门店供应。',
+                'feed.title': '工厂实况 · 鲜酿图文志',
+                'feed.desc': '拒绝“小作坊勾兑”，直连厂区质检日报、高山基地长势与合作餐厅真实应用，每一帧都带时间戳可追溯。',
+                'feed.empty': '当前暂无实时图文数据',
+                'feed.error': '无法连接到厂区实时图文接口，请检查网络或接口权限设置',
+                'docs.title': '档案',
+                'docs.hint': '点击即可下载原件留档',
+                'docs.download': '下载',
+                'docs.empty': '当前暂无公开档案',
+                'docs.error': '公开文档接口连接失败，请稍后重试',
+                'proc.title': '六道古法工序 · 慢酿自然之味',
+                'proc.desc': '时间是最好的调味师，每一步我们都不愿妥协。',
+                'proc.s1Title': '高山采收', 'proc.s1Desc': '霜降后手工甄选当季鲜嫩大芥菜',
+                'proc.s2Title': '山泉清洗', 'proc.s2Desc': '三重气泡涡流清洗，洁净无泥沙',
+                'proc.s3Title': '日晒萎凋', 'proc.s3Desc': '自然晾晒脱去多余水分，肉质更脆',
+                'proc.s4Title': '古坛入腌', 'proc.s4Desc': '搭配海盐与老母水，层层压实封坛',
+                'proc.s5Title': '恒温发酵', 'proc.s5Desc': '180天自然厌氧发酵，乳酸菌富集',
+                'proc.s6Title': '无菌锁鲜', 'proc.s6Desc': '多道质检合格后，真空灌装直发',
+                'contact.title': '开启合作 · 免费试样',
+                'contact.desc': '无论您是连锁餐饮品牌、商超采购、食品经销商还是企业团购客户，欢迎留下您的需求，我们的专属客户经理将在 2 小时内与您联系。',
+                'contact.phoneLabel': '电话：', 'contact.phoneVal': '400-888-1996（工作日 8:30-18:00）',
+                'contact.emailLabel': '邮箱：', 'contact.addrLabel': '地址：', 'contact.addrVal': '中国 · 生态食品工业园岁丰路 88 号',
+                'contact.privacy': '* 承诺严格保密您的联系方式，绝不用于第三方商业用途。',
+                'form.nameLabel': '您的称呼 *', 'form.namePh': '例如：张经理',
+                'form.phoneLabel': '联系电话 *', 'form.phonePh': '请输入手机号或座机',
+                'form.typeLabel': '合作类型',
+                'form.opt1': '餐饮连锁直供 / 试样申请',
+                'form.opt2': '区域经销代理加盟',
+                'form.opt3': 'OEM / ODM 贴牌定制',
+                'form.opt4': '企业年货礼盒团购',
+                'form.msgLabel': '需求留言', 'form.msgPh': '请简单描述您的预估采购量、口味偏好或所在城市...',
+                'form.submit': '提交合作申请',
+                'footer.copy': '© 2026 岁丰食品有限公司 版权所有',
+                'footer.top': '返回顶部', 'footer.feed': '鲜酿实况', 'footer.contact': '联系我们',
+                'mobile.call': '电话咨询', 'mobile.sample': '免费试样',
+                'api.loading': '同步中...', 'api.live': '实时 API 已同步', 'api.error': '接口连接失败',
+                'toast.submitTitle': '申请已提交', 'toast.submitMsg': '感谢您的信任！专属客户经理将在 2 小时内联系您。',
+                'toast.bookTitle': '已为您带入预约信息', 'toast.bookMsg': '请补充称呼与联系电话后提交即可。'
+            },
+            ja: {
+                'page.title': '歳豊酸菜 - 自然発酵 · 匠の技30年',
+                'brand.name': '歳豊酸菜',
+                'loader.text': '工場の最新カレンダーと現場レポートを同期中...',
+                'notice.badge': '最新情報',
+                'notice.loading': '工場APIから最新のお知らせを取得中...',
+                'notice.all': '一覧を見る',
+                'notice.modalTitle': '歳豊工場 · リアルタイムお知らせ',
+                'notice.empty': '現在公開中のお知らせはありません',
+                'notice.error': 'お知らせAPIに接続できませんでした',
+                'nav.home': 'ホーム',
+                'nav.about': '会社概要',
+                'nav.contact': 'お問い合わせ',
+                'nav.sample': '無料サンプル請求',
+                'hero.badge': '1996年創業 · 自然発酵ひとすじ30年',
+                'hero.title': '伝統の甕仕込みの味わい<br><span class="text-brand-amber">現代に届ける健やかな酸菜</span>',
+                'hero.desc': '北緯35°の高原で育ったからし菜を厳選し、180日間の自然乳酸発酵。保存料無添加・爽やかな酸味と歯ごたえで、全国3,000店以上の飲食店とご家庭に安心をお届けします。',
+                'hero.cta1': '工場の今を見る',
+                'hero.cta2': '業務用サンプル請求',
+                'hero.cardTag': '産地直送',
+                'hero.cardCert': 'SC認証',
+                'hero.jarCaption': '180日間 自然乳酸発酵',
+                'hero.stat1Val': '30年', 'hero.stat1Label': '伝統製法',
+                'hero.stat2Val': '無添加', 'hero.stat2Label': '保存料不使用',
+                'hero.stat3Val': '12万m²', 'hero.stat3Label': 'スマート工場',
+                'cal.title': '歳豊節気 · 発酵カレンダー',
+                'cal.desc': '酸菜づくりは季節と時間が命です。仕込み・開甕出荷・生産予定・工場見学の予約枠をリアルタイムで確認できます。',
+                'cal.hint': '日付をクリックして予約・相談が可能です',
+                'cal.backToday': '今月へ戻る',
+                'cal.todayTag': '今日',
+                'cal.todayDesc': '本日の日付',
+                'cal.slotDesc': '予約枠あり（クリックで予約入力）',
+                'cal.weekdays': ['日', '月', '火', '水', '木', '金', '土'],
+                'cal.statusBookable': '予約可',
+                'cal.statusFull': '満員',
+                'cal.statusPast': '終了',
+                'cal.bookOnline': 'オンライン予約 →',
+                'cal.bookContact': 'お問い合わせ',
+                'cal.daysLater': 'あと {n} 日',
+                'cal.todayOpen': '本日開催',
+                'cal.pastDate': '過去の日付',
+                'feat.title': '4つの強み · 選ばれる理由',
+                'feat.desc': '契約高原農場から無菌自動化ラインまで、すべての工程で厳格な品質管理を徹底しています。',
+                'feat.c1Title': '高原エコ契約農場', 'feat.c1Desc': '8,000ムーの自社高原農場で寒暖差を活かして栽培。肉厚でシャキシャキした食感を実現。',
+                'feat.c2Title': '180日間の甕発酵', 'feat.c2Desc': '化学的な促成漬けを行わず、伝統の陶甕でじっくり嫌気発酵。まろやかで深い旨味を引き出します。',
+                'feat.c3Title': '無菌スマート製造', 'feat.c3Desc': 'ISO22000・HACCP認証取得。自動低温殺菌と真空パックでフレッシュな風味を閉じ込めます。',
+                'feat.c4Title': '飲食店向けカスタム', 'feat.c4Desc': '酸味・塩分・カット形状・包装規格のカスタマイズに対応。全国7拠点の冷蔵倉庫から安定供給。',
+                'feed.title': '工場ライブ · 現場レポート',
+                'feed.desc': '品質検査日報、高原農場の生育状況、導入飲食店の活用事例までタイムスタンプ付きで毎日公開。',
+                'feed.empty': '現在、現場レポートはありません',
+                'feed.error': '現場レポートAPIに接続できませんでした',
+                'docs.title': 'アーカイブ',
+                'docs.hint': 'クリックして原本をダウンロード',
+                'docs.download': 'ダウンロード',
+                'docs.empty': '現在公開中のアーカイブはありません',
+                'docs.error': 'アーカイブAPIに接続できませんでした',
+                'proc.title': '伝統の6工程 · 自然の恵みを醸す',
+                'proc.desc': '時間が最高の調味料。どの工程も妥協しません。',
+                'proc.s1Title': '高原収穫', 'proc.s1Desc': '霜降り後の肉厚なからし菜を手摘み収穫',
+                'proc.s2Title': '湧水洗浄', 'proc.s2Desc': '3段階バブル洗浄で泥や不純物を徹底除去',
+                'proc.s3Title': '天日萎凋', 'proc.s3Desc': '自然乾燥で余分な水分を抜き食感を向上',
+                'proc.s4Title': '古甕仕込み', 'proc.s4Desc': '海塩と伝統の種水で丁寧に密封仕込み',
+                'proc.s5Title': '定温発酵', 'proc.s5Desc': '180日間の自然発酵で乳酸菌をじっくり育成',
+                'proc.s6Title': '無菌充填', 'proc.s6Desc': '厳格な検査を経て真空パックで直送',
+                'contact.title': 'お取引・無料サンプル請求',
+                'contact.desc': '外食チェーン、スーパー、卸売業者、法人ギフトなど、ご要望をお送りください。2時間以内に担当者よりご連絡いたします。',
+                'contact.phoneLabel': '電話：', 'contact.phoneVal': '400-888-1996（平日 8:30-18:00）',
+                'contact.emailLabel': 'メール：', 'contact.addrLabel': '所在地：', 'contact.addrVal': '中国 · エコ食品工業園 歳豊路 88号',
+                'contact.privacy': '* お客様の連絡先は厳重に管理し、第三者への提供は一切行いません。',
+                'form.nameLabel': 'お名前 *', 'form.namePh': '例：田中様',
+                'form.phoneLabel': '電話番号 *', 'form.phonePh': '携帯または固定電話番号',
+                'form.typeLabel': 'お問い合わせ種別',
+                'form.opt1': '飲食店向け直送 / サンプル請求',
+                'form.opt2': '地域代理店・卸売のご相談',
+                'form.opt3': 'OEM / ODM 受託製造',
+                'form.opt4': '法人向けギフトのご注文',
+                'form.msgLabel': 'ご要望・メッセージ', 'form.msgPh': '想定数量、お好みの味、配送先地域などをご記入ください...',
+                'form.submit': '送信する',
+                'footer.copy': '© 2026 歳豊食品有限公司 All Rights Reserved.',
+                'footer.top': 'トップへ', 'footer.feed': '工場ライブ', 'footer.contact': 'お問い合わせ',
+                'mobile.call': '電話相談', 'mobile.sample': '無料サンプル',
+                'api.loading': '同期中...', 'api.live': 'API 同期済み', 'api.error': 'API 接続エラー',
+                'toast.submitTitle': '送信完了', 'toast.submitMsg': 'お問い合わせありがとうございます。2時間以内にご連絡いたします。',
+                'toast.bookTitle': '予約情報を入力欄に反映しました', 'toast.bookMsg': 'お名前と電話番号をご入力の上、送信してください。'
+            },
+            en: {
+                'page.title': 'Suifeng Pickled Mustard - Natural Fermentation · 30 Years of Craft',
+                'brand.name': 'Suifeng Foods',
+                'loader.text': 'Syncing live factory calendar and updates...',
+                'notice.badge': 'LIVE',
+                'notice.loading': 'Syncing latest factory notices from API...',
+                'notice.all': 'All Notices',
+                'notice.modalTitle': 'Suifeng Factory · Live Notices',
+                'notice.empty': 'No public notices at the moment',
+                'notice.error': 'Failed to connect to live notice API',
+                'nav.home': 'Home',
+                'nav.about': 'About Us',
+                'nav.contact': 'Contact',
+                'nav.sample': 'Free Sample',
+                'hero.badge': 'Since 1996 · 30 Years of Natural Fermentation',
+                'hero.title': 'Heritage Clay-Jar Craft<br><span class="text-brand-amber">Healthy Naturally Pickled Mustard</span>',
+                'hero.desc': 'Selected highland mustard greens fermented naturally for 180 days in clay jars. Crisp, aromatic, zero preservatives—trusted by 3,000+ restaurant chains and millions of families.',
+                'hero.cta1': 'View Factory Live',
+                'hero.cta2': 'Request Sample',
+                'hero.cardTag': 'Direct Supply',
+                'hero.cardCert': 'SC Certified',
+                'hero.jarCaption': '180-Day Natural Lactic Fermentation',
+                'hero.stat1Val': '30 Yrs', 'hero.stat1Label': 'Heritage Craft',
+                'hero.stat2Val': '0 Added', 'hero.stat2Label': 'No Preservatives',
+                'hero.stat3Val': '120k m²', 'hero.stat3Label': 'Smart Factory',
+                'cal.title': 'Fermentation Calendar',
+                'cal.desc': 'Great pickled greens rely on time and seasons. Track batch unsealing, production schedules, and factory open-day booking slots in real time.',
+                'cal.hint': 'Click any highlighted date to book',
+                'cal.backToday': 'This Month',
+                'cal.todayTag': 'Today',
+                'cal.todayDesc': 'Current date',
+                'cal.slotDesc': 'Available slots (click to book)',
+                'cal.weekdays': ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                'cal.statusBookable': 'Available',
+                'cal.statusFull': 'Full',
+                'cal.statusPast': 'Ended',
+                'cal.bookOnline': 'Book Online →',
+                'cal.bookContact': 'Inquire',
+                'cal.daysLater': 'In {n} days',
+                'cal.todayOpen': 'Open Today',
+                'cal.pastDate': 'Past Date',
+                'feat.title': 'Four Core Advantages',
+                'feat.desc': 'From highland eco-farms to sterile automated lines, every batch meets strict quality standards.',
+                'feat.c1Title': 'Highland Eco-Farms', 'feat.c1Desc': '8,000 mu of self-operated highland farms with crisp stems and tender leaves.',
+                'feat.c2Title': '180-Day Clay-Jar Fermentation', 'feat.c2Desc': 'No chemical shortcuts—slow anaerobic fermentation in traditional clay jars for rich aroma.',
+                'feat.c3Title': 'Sterile Smart Packaging', 'feat.c3Desc': 'ISO22000 & HACCP certified with automated pasteurization and vacuum sealing.',
+                'feat.c4Title': 'Flexible B2B Customization', 'feat.c4Desc': 'Custom acidity, saltiness, cut styles, and packaging with 7 regional cold-chain hubs.',
+                'feed.title': 'Factory Live · Photo Feed',
+                'feed.desc': 'Direct from our QC lab, highland farms, and partner restaurants—every update is timestamped and traceable.',
+                'feed.empty': 'No live feed items available',
+                'feed.error': 'Unable to connect to live feed API',
+                'docs.title': 'Archives',
+                'docs.hint': 'Click to download original files',
+                'docs.download': 'Download',
+                'docs.empty': 'No public archives available',
+                'docs.error': 'Failed to connect to archives API',
+                'proc.title': 'Six Traditional Steps',
+                'proc.desc': 'Time is the finest seasoning—we never compromise on any step.',
+                'proc.s1Title': 'Highland Harvest', 'proc.s1Desc': 'Hand-picked fresh mustard greens after frost',
+                'proc.s2Title': 'Spring Washing', 'proc.s2Desc': 'Triple bubble-vortex wash for zero residue',
+                'proc.s3Title': 'Sun Wilting', 'proc.s3Desc': 'Natural drying to lock in crisp texture',
+                'proc.s4Title': 'Jar Sealing', 'proc.s4Desc': 'Layered with sea salt and heirloom brine',
+                'proc.s5Title': 'Slow Fermentation', 'proc.s5Desc': '180-day anaerobic fermentation',
+                'proc.s6Title': 'Vacuum Lock', 'proc.s6Desc': 'Multi-stage QC and sterile vacuum packing',
+                'contact.title': 'Partner With Us · Free Sample',
+                'contact.desc': 'Whether you are a restaurant chain, supermarket buyer, or distributor, leave your request and our manager will reply within 2 hours.',
+                'contact.phoneLabel': 'Phone: ', 'contact.phoneVal': '400-888-1996 (Mon-Fri 8:30-18:00)',
+                'contact.emailLabel': 'Email: ', 'contact.addrLabel': 'Address: ', 'contact.addrVal': 'No. 88 Suifeng Rd, Eco Food Industrial Park, China',
+                'contact.privacy': '* Your contact details are kept strictly confidential.',
+                'form.nameLabel': 'Your Name *', 'form.namePh': 'e.g. Alex Zhang',
+                'form.phoneLabel': 'Phone Number *', 'form.phonePh': 'Enter mobile or landline',
+                'form.typeLabel': 'Inquiry Type',
+                'form.opt1': 'Restaurant Chain Supply / Free Sample',
+                'form.opt2': 'Regional Distribution Partnership',
+                'form.opt3': 'OEM / ODM Custom Manufacturing',
+                'form.opt4': 'Corporate Gift Box Order',
+                'form.msgLabel': 'Message', 'form.msgPh': 'Tell us your estimated volume, flavor preference, or city...',
+                'form.submit': 'Submit Inquiry',
+                'footer.copy': '© 2026 Suifeng Foods Co., Ltd. All rights reserved.',
+                'footer.top': 'Top', 'footer.feed': 'Factory Live', 'footer.contact': 'Contact',
+                'mobile.call': 'Call Us', 'mobile.sample': 'Free Sample',
+                'api.loading': 'Syncing...', 'api.live': 'Live API Synced', 'api.error': 'API Error',
+                'toast.submitTitle': 'Inquiry Submitted', 'toast.submitMsg': 'Thank you! Our account manager will contact you within 2 hours.',
+                'toast.bookTitle': 'Booking Info Added', 'toast.bookMsg': 'Please fill in your name and phone number to submit.'
+            }
+        };
+
+        let currentLang = localStorage.getItem('suifeng_lang') || 'zh';
+        if (!I18N[currentLang]) currentLang = 'zh';
+
+        function t(key, vars = {}) {
+            let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || key;
+            Object.entries(vars).forEach(([k, v]) => {
+                str = str.replace(`{${k}}`, v);
+            });
+            return str;
+        }
+
+        function formatMonthTitle(year, month) {
+            if (currentLang === 'en') {
+                const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                return `${names[month - 1]} ${year}`;
+            }
+            return `${year}年${month}月`;
+        }
+
+        function formatShortDate(m, d) {
+            if (currentLang === 'en') {
+                const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                return `${names[Number(m) - 1]} ${Number(d)}`;
+            }
+            return `${Number(m)}月${Number(d)}日`;
+        }
+
+        function applyStaticTranslations() {
+            document.documentElement.lang = currentLang === 'ja' ? 'ja' : (currentLang === 'en' ? 'en' : 'zh-CN');
+            document.title = t('page.title');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = t(el.getAttribute('data-i18n'));
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                el.innerHTML = t(el.getAttribute('data-i18n-html'));
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+            });
+
+            const weekdaysEl = document.getElementById('cal-weekdays');
+            if (weekdaysEl) {
+                weekdaysEl.innerHTML = t('cal.weekdays').map(w => `<div>${w}</div>`).join('');
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const active = btn.getAttribute('data-lang') === currentLang;
+                btn.className = active
+                    ? 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white'
+                    : 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white';
+            });
+        }
+
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('suifeng_lang', lang);
+            applyStaticTranslations();
+            if (typeof renderUpcomingUnsealCards === 'function' && calState) {
+                renderUpcomingUnsealCards(calState.monthMap);
+                renderCalendarGrid();
+            }
+            if (typeof renderFactoryFeed === 'function') renderFactoryFeed();
+            if (typeof lastNotices !== 'undefined') renderNotices(lastNotices, lastNoticesError ? t('notice.error') : t('notice.empty'));
+            if (typeof lastDocs !== 'undefined') renderDocuments(lastDocs, lastDocsError ? t('docs.error') : '');
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+        });
+        applyStaticTranslations();
+
+        // 4. 表单提交与自定义 Toast 提示
         const contactForm = document.getElementById('contact-form');
         const toast = document.getElementById('toast');
 
@@ -662,7 +985,7 @@
 
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            showToast('申请已提交', '感谢您的信任！专属客户经理将在 2 小时内联系您。');
+            showToast(t('toast.submitTitle'), t('toast.submitMsg'));
             contactForm.reset();
         });
 
@@ -723,17 +1046,17 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function setStatusBadge(elId, state, label) {
+        function setStatusBadge(elId, state) {
             const el = document.getElementById(elId);
             if (!el) return;
             if (state === 'live') {
-                el.textContent = label || '实时 API 已同步';
+                el.textContent = t('api.live');
                 el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium';
             } else if (state === 'error') {
-                el.textContent = label || '接口请求失败';
+                el.textContent = t('api.error');
                 el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 font-medium';
             } else {
-                el.textContent = label || '同步中...';
+                el.textContent = t('api.loading');
                 el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500';
             }
         }
@@ -745,8 +1068,13 @@
                 textarea.value = summaryText;
             }
             contactSection?.scrollIntoView({ behavior: 'smooth' });
-            showToast('已为您带入预约信息', '请补充称呼与联系电话后提交即可。');
+            showToast(t('toast.bookTitle'), t('toast.bookMsg'));
         }
+
+        let lastNotices = [];
+        let lastNoticesError = false;
+        let lastDocs = [];
+        let lastDocsError = false;
 
         // -------------------------------------------------------------------------
         // 6.1 顶部实时广播条（对接：GET /api/public/group-activities/{id}/notice）
@@ -783,12 +1111,13 @@
         }
 
         function renderNotices(notices, emptyMessage) {
+            lastNotices = notices;
             const track = document.getElementById('notice-ticker-track');
             const modalBody = document.getElementById('notice-modal-body');
             if (!track || !modalBody) return;
 
             if (!notices.length) {
-                const msg = emptyMessage || '当前暂无工厂公告';
+                const msg = emptyMessage || t('notice.empty');
                 track.innerHTML = `<span class="text-gray-300">${escapeHtml(msg)}</span>`;
                 modalBody.innerHTML = `<div class="p-6 text-center text-sm text-gray-500">${escapeHtml(msg)}</div>`;
                 return;
@@ -825,16 +1154,17 @@
             try {
                 const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/notice`);
                 const parsed = normalizeNotices(data);
-                renderNotices(parsed, '当前暂无公开公告');
+                lastNoticesError = false;
+                renderNotices(parsed, t('notice.empty'));
             } catch (err) {
-                renderNotices([], '实时公告接口连接失败，请稍后刷新重试');
+                lastNoticesError = true;
+                renderNotices([], t('notice.error'));
             }
         }
 
         // -------------------------------------------------------------------------
         // 6.2 岁丰节气 · 发酵日历（对接：/calendar & /daily-slots API）
         // -------------------------------------------------------------------------
-        const now = new Date();
         const now = new Date();
         const TODAY_STR = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         const calState = {
@@ -935,88 +1265,33 @@
             container.innerHTML = cards.map(item => {
                 const target = new Date(`${item.dateStr}T00:00:00`);
                 const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-                const countdownText = diffDays > 0 ? `距今 ${diffDays} 天` : (diffDays === 0 ? '今日开放' : '已过日期');
+                const countdownText = diffDays > 0 ? t('cal.daysLater', { n: diffDays }) : (diffDays === 0 ? t('cal.todayOpen') : t('cal.pastDate'));
                 const [, m, d] = item.dateStr.split('-');
+                const statusText = item.statusLabel === '已结束' ? t('cal.statusPast') : (item.statusLabel === '已约满' ? t('cal.statusFull') : t('cal.statusBookable'));
 
                 return `
                     <div class="bg-white rounded-2xl border border-brand-sand p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${item.badgeClass}">${item.statusLabel}</span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${item.badgeClass}">${statusText}</span>
                                 <span class="text-xs font-bold text-brand-amber bg-brand-amber/10 px-2.5 py-1 rounded-full">${countdownText}</span>
                             </div>
                             <div class="flex items-baseline gap-2 mb-1.5">
-                                <span class="font-serif text-2xl font-bold text-brand-dark">${Number(m)}月${Number(d)}日</span>
+                                <span class="font-serif text-2xl font-bold text-brand-dark">${formatShortDate(m, d)}</span>
                                 <span class="text-xs text-gray-400">${escapeHtml(item.time)}</span>
                             </div>
                             <h4 class="font-bold text-brand-dark text-base leading-snug">${escapeHtml(item.title)}</h4>
-                            <p class="text-xs text-gray-500 mt-1.5">地点：${escapeHtml(item.location)}</p>
+                            <p class="text-xs text-gray-500 mt-1.5">${escapeHtml(item.location)}</p>
                         </div>
                         <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs gap-2">
                             <span class="text-brand-green font-medium">${escapeHtml(item.capacity)}</span>
                             <div class="flex items-center gap-3">
-                                ${item.bookingUrl ? `<a href="${escapeHtml(item.bookingUrl)}" target="_blank" rel="noopener" class="text-brand-amber font-bold hover:underline">在线预约 &rarr;</a>` : ''}
-                                <button type="button" onclick="bookToContact('预约 ${escapeHtml(item.dateStr)} ${escapeHtml(item.time)} · ${escapeHtml(item.title)}')" class="text-brand-green font-medium hover:underline">
-                                    留言咨询
+                                ${item.bookingUrl ? `<a href="${escapeHtml(item.bookingUrl)}" target="_blank" rel="noopener" class="text-brand-amber font-bold hover:underline">${t('cal.bookOnline')}</a>` : ''}
+                                <button type="button" onclick="bookToContact('${escapeHtml(item.dateStr)} ${escapeHtml(item.time)} · ${escapeHtml(item.title)}')" class="text-brand-green font-medium hover:underline">
+                                    ${t('cal.bookContact')}
                                 </button>
                             </div>
                         </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderDailySlots(dateStr, slots) {
-            const label = document.getElementById('cal-selected-date-label');
-            const badge = document.getElementById('cal-selected-badge');
-            const container = document.getElementById('cal-daily-slots');
-            if (!label || !container) return;
-
-            if (!dateStr || !dateStr.includes('-')) {
-                dateStr = TODAY_STR;
-            }
-            const [y, m, d] = dateStr.split('-');
-            label.textContent = `${y}年${Number(m)}月${Number(d)}日${dateStr === TODAY_STR ? '（今日）' : ''}`;
-            badge.textContent = slots.length ? `共 ${slots.length} 个预约枠` : '当日无预约枠';
-
-            if (!slots.length) {
-                container.innerHTML = `
-                    <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand text-center">
-                        <div class="text-sm font-bold text-brand-dark mb-1">当日暂无开放预约枠</div>
-                        <p class="text-xs text-gray-500 leading-relaxed mb-4">请选择日历上带有标记的日期查看可预约时段，或直接留言咨询定制排产。</p>
-                        <button type="button" onclick="bookToContact('咨询 ${escapeHtml(dateStr)} 工厂参观或定制排产')" class="px-4 py-2 rounded-xl bg-brand-green text-white text-xs font-medium hover:bg-brand-dark transition-colors">
-                            咨询当日排产/参观
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = slots.map(slot => {
-                return `
-                    <div class="p-4 rounded-2xl bg-brand-cream/70 border border-brand-sand hover:border-brand-amber/60 transition-colors">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${slot.badgeClass}">${slot.statusLabel}</span>
-                            <span class="text-xs font-medium text-brand-green">${escapeHtml(slot.capacity)}</span>
-                        </div>
-                        <h4 class="font-bold text-brand-dark text-base">${escapeHtml(slot.title)}</h4>
-                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 mt-1.5">
-                            <span>时间：${escapeHtml(slot.time)}</span>
-                            <span>地点：${escapeHtml(slot.location)}</span>
-                        </div>
-                        ${slot.notes ? `<p class="text-xs text-gray-600 mt-2 leading-relaxed">${escapeHtml(slot.notes)}</p>` : ''}
-                        ${slot.bookable ? `
-                            <div class="mt-3 pt-2.5 border-t border-brand-sand/80 flex flex-wrap items-center justify-end gap-2">
-                                ${slot.bookingUrl ? `
-                                    <a href="${escapeHtml(slot.bookingUrl)}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-brand-amber text-white text-xs font-medium hover:bg-amber-600 transition-colors">
-                                        前往在线预约
-                                    </a>
-                                ` : ''}
-                                <button type="button" onclick="bookToContact('预约 ${escapeHtml(dateStr)} ${escapeHtml(slot.time)} · ${escapeHtml(slot.title)}')" class="px-3.5 py-1.5 rounded-lg bg-brand-green text-white text-xs font-medium hover:bg-brand-dark transition-colors">
-                                    站内快速登记
-                                </button>
-                            </div>
-                        ` : ''}
                     </div>
                 `;
             }).join('');
@@ -1028,14 +1303,14 @@
             if (!monthLabel || !grid) return;
 
             const { year, month, selectedDate, monthMap, calendarDaysMeta } = calState;
-            monthLabel.textContent = `${year}年${month}月`;
+            monthLabel.textContent = formatMonthTitle(year, month);
 
             const firstDayOfWeek = new Date(year, month - 1, 1).getDay();
             const daysInMonth = new Date(year, month, 0).getDate();
             let html = '';
 
             for (let i = 0; i < firstDayOfWeek; i++) {
-                html += `<div class="h-14 sm:h-16 rounded-xl bg-brand-cream/40"></div>`;
+                html += `<div class="h-16 sm:h-20 rounded-xl bg-brand-cream/40"></div>`;
             }
 
             for (let day = 1; day <= daysInMonth; day++) {
@@ -1045,13 +1320,11 @@
                 const hasActivity = slots.length > 0 || (dayMeta && dayMeta.slotsCount > 0);
                 const isSelected = dateStr === selectedDate;
                 const isToday = dateStr === TODAY_STR;
-                const dotsHtml = hasActivity
-                    ? `<span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span>`
-                    : '';
+                const firstSlot = slots[0];
 
                 html += `
                     <button type="button" data-date="${dateStr}"
-                        class="cal-day-btn relative h-14 sm:h-16 rounded-xl border text-sm flex flex-col items-center justify-center pt-1 transition-all ${
+                        class="cal-day-btn relative h-16 sm:h-20 rounded-xl border text-sm flex flex-col items-center justify-center px-1 transition-all ${
                             isSelected
                                 ? 'bg-brand-dark text-white border-brand-dark shadow-md font-bold'
                                 : isToday
@@ -1060,47 +1333,36 @@
                                         ? 'bg-brand-cream/80 border-brand-sand text-brand-dark hover:border-brand-amber font-medium'
                                         : 'bg-white border-transparent text-gray-600 hover:bg-brand-cream/60'
                         }">
-                        ${isToday ? `<span class="absolute top-1 left-1/2 -translate-x-1/2 text-[9px] leading-none font-bold text-brand-amber whitespace-nowrap">今日</span>` : ''}
+                        ${isToday ? `<span class="absolute top-1 left-1/2 -translate-x-1/2 text-[9px] leading-none font-bold text-brand-amber whitespace-nowrap">${t('cal.todayTag')}</span>` : ''}
                         <span class="leading-none">${day}</span>
-                        <span class="flex items-center justify-center gap-1 h-2 mt-1">${dotsHtml}</span>
+                        ${hasActivity ? `
+                            <span class="mt-1.5 flex items-center justify-center gap-1 max-w-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-amber shrink-0"></span>
+                                ${firstSlot ? `<span class="hidden sm:inline truncate text-[10px] leading-none ${isSelected ? 'text-amber-200' : 'text-brand-green'}">${escapeHtml(firstSlot.title)}</span>` : ''}
+                            </span>
+                        ` : `<span class="h-3 mt-1"></span>`}
                     </button>
                 `;
             }
 
             grid.innerHTML = html;
             grid.querySelectorAll('.cal-day-btn').forEach(btn => {
-                btn.addEventListener('click', async () => {
+                btn.addEventListener('click', () => {
                     const dateStr = btn.getAttribute('data-date');
                     calState.selectedDate = dateStr;
                     renderCalendarGrid();
-                    await selectCalendarDate(dateStr);
+                    const slots = calState.monthMap[dateStr] || [];
+                    if (slots.length) {
+                        const first = slots[0];
+                        bookToContact(`预约 ${dateStr} ${first.time} · ${first.title}`);
+                    }
                 });
             });
-        }
-
-        async function selectCalendarDate(dateStr) {
-            const cached = calState.monthMap[dateStr] || [];
-            renderDailySlots(dateStr, cached);
-
-            if (calState.isLive) {
-                try {
-                    const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/daily-slots?date=${encodeURIComponent(dateStr)}`);
-                    const list = Array.isArray(data) ? data : (data.slots || data.dailySlots || data.items || []);
-                    if (Array.isArray(list)) {
-                        const normalized = list.map(normalizeSlot);
-                        calState.monthMap[dateStr] = normalized;
-                        renderDailySlots(dateStr, normalized);
-                    }
-                } catch {
-                    // 保留已缓存数据
-                }
-            }
         }
 
         function renderCalendarLoading() {
             const upcoming = document.getElementById('upcoming-unseal-cards');
             const grid = document.getElementById('cal-days-grid');
-            const daily = document.getElementById('cal-daily-slots');
             if (upcoming) {
                 upcoming.innerHTML = [1, 2, 3].map(() => `
                     <div class="bg-white rounded-2xl border border-brand-sand p-5 animate-pulse space-y-3">
@@ -1112,16 +1374,7 @@
                 `).join('');
             }
             if (grid) {
-                grid.innerHTML = Array.from({ length: 35 }, () => `<div class="h-12 sm:h-14 rounded-xl bg-brand-cream/70 animate-pulse"></div>`).join('');
-            }
-            if (daily) {
-                daily.innerHTML = [1, 2].map(() => `
-                    <div class="p-4 rounded-2xl bg-brand-cream/70 border border-brand-sand animate-pulse space-y-2.5">
-                        <div class="flex justify-between"><div class="h-4 w-20 bg-brand-sand/80 rounded-full"></div><div class="h-4 w-16 bg-brand-sand/60 rounded"></div></div>
-                        <div class="h-5 w-2/3 bg-brand-sand/80 rounded"></div>
-                        <div class="h-3 w-1/2 bg-brand-sand/60 rounded"></div>
-                    </div>
-                `).join('');
+                grid.innerHTML = Array.from({ length: 35 }, () => `<div class="h-16 sm:h-20 rounded-xl bg-brand-cream/70 animate-pulse"></div>`).join('');
             }
         }
 
@@ -1160,7 +1413,6 @@
 
             renderUpcomingUnsealCards(calState.monthMap);
             renderCalendarGrid();
-            renderDailySlots(calState.selectedDate, calState.monthMap[calState.selectedDate] || []);
         }
 
         function initCalendar() {
@@ -1233,7 +1485,7 @@
             }
 
             if (!currentFeedEvents.length) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-gray-500 bg-brand-cream/40 rounded-3xl border border-brand-sand">当前暂无实时图文数据</div>`;
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-gray-500 bg-brand-cream/40 rounded-3xl border border-brand-sand">${escapeHtml(t('feed.empty'))}</div>`;
                 return;
             }
 
@@ -1275,6 +1527,7 @@
         }
 
         function renderDocuments(docs, errorMsg = '') {
+            lastDocs = docs;
             const container = document.getElementById('factory-documents-list');
             if (!container) return;
 
@@ -1283,7 +1536,7 @@
                 return;
             }
             if (!docs.length) {
-                container.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-gray-500">当前暂无公开质检报告或档案</div>`;
+                container.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-gray-500">${escapeHtml(t('docs.empty'))}</div>`;
                 return;
             }
 
@@ -1306,7 +1559,7 @@
                                 <div class="text-xs text-gray-400 mt-0.5">${escapeHtml(doc.size)}</div>
                             </div>
                         </div>
-                        <span class="shrink-0 text-xs font-medium text-brand-green group-hover:text-brand-amber">下载</span>
+                        <span class="shrink-0 text-xs font-medium text-brand-green group-hover:text-brand-amber">${t('docs.download')}</span>
                     </a>
                 `;
             }).join('');
@@ -1347,12 +1600,12 @@
                     const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/events`);
                     const rawList = Array.isArray(data) ? data : (data.events || data.items || []);
                     currentFeedEvents = rawList.map(normalizeEvent);
-                    setStatusBadge('feed-api-status', 'live', '实时 API 已同步');
+                    setStatusBadge('feed-api-status', 'live');
                     renderFactoryFeed();
                 } catch {
                     currentFeedEvents = [];
-                    setStatusBadge('feed-api-status', 'error', '图文接口连接失败');
-                    renderFactoryFeed('无法连接到厂区实时图文接口，请检查网络或接口权限设置');
+                    setStatusBadge('feed-api-status', 'error');
+                    renderFactoryFeed(t('feed.error'));
                 }
             })();
 
@@ -1363,13 +1616,15 @@
                     const rawDocs = Array.isArray(docData) ? docData : (docData.documents || docData.items || []);
                     const docs = rawDocs.map(d => ({
                         id: d.id,
-                        name: d.title || d.originalName || d.fileName || d.name || `公开质检档案 #${d.id}`,
-                        size: d.description || (d.fileSize ? `${(d.fileSize / 1024).toFixed(0)} KB` : (d.mimeType || '点击下载原件')),
+                        name: d.title || d.originalName || d.fileName || d.name || `#${d.id}`,
+                        size: d.description || (d.fileSize ? `${(d.fileSize / 1024).toFixed(0)} KB` : (d.mimeType || 'PDF')),
                         fileUrl: d.fileUrl || null
                     }));
+                    lastDocsError = false;
                     renderDocuments(docs);
                 } catch {
-                    renderDocuments([], '公开文档接口连接失败，请稍后重试');
+                    lastDocsError = true;
+                    renderDocuments([], t('docs.error'));
                 }
             })();
 

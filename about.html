@@ -54,44 +54,52 @@
                         <span class="font-serif font-bold text-white text-lg md:text-xl">岁</span>
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none">岁丰酸菜</span>
+                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none" data-i18n="brand.name">岁丰酸菜</span>
                         <span class="text-[10px] tracking-widest opacity-80 mt-0.5">SINCE 1996</span>
                     </div>
                 </a>
 
-                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
-                    <a href="index.html" class="hover:text-brand-amber transition-colors">首页</a>
-                    <a href="about.html" class="text-brand-amber font-bold">公司简介</a>
-                    <a href="index.html#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm">
-                        合作咨询
-                    </a>
-                </nav>
+                <div class="flex items-center gap-3 md:gap-6">
+                    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                        <a href="index.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.home">首页</a>
+                        <a href="about.html" class="text-brand-amber font-bold" data-i18n="nav.about">公司简介</a>
+                        <a href="index.html#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm" data-i18n="nav.contact">
+                            合作咨询
+                        </a>
+                    </nav>
 
-                <button id="mobile-menu-btn" aria-label="打开菜单" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
+                    <div class="inline-flex items-center rounded-full bg-white/10 border border-white/20 p-0.5 text-[11px] sm:text-xs" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="zh" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white">中文</button>
+                        <button type="button" data-lang="ja" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">日本語</button>
+                        <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">EN</button>
+                    </div>
+
+                    <button id="mobile-menu-btn" aria-label="打开菜单" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
 
         <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-t border-white/10 px-4 py-4 space-y-2 shadow-xl">
-            <a href="index.html" class="block px-4 py-3 rounded-xl hover:bg-white/10 text-base">首页</a>
-            <a href="about.html" class="block px-4 py-3 rounded-xl bg-white/10 text-brand-amber font-medium text-base">公司简介</a>
-            <a href="index.html#contact" class="block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2">免费获取试样</a>
+            <a href="index.html" class="block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.home">首页</a>
+            <a href="about.html" class="block px-4 py-3 rounded-xl bg-white/10 text-brand-amber font-medium text-base" data-i18n="nav.about">公司简介</a>
+            <a href="index.html#contact" class="block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2" data-i18n="nav.sample">免费获取试样</a>
         </div>
     </header>
 
     <!-- 顶部横幅 -->
     <section class="hero-pattern text-white pt-28 pb-16 md:pt-36 md:pb-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm text-brand-amber mb-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm text-brand-amber mb-5" data-i18n="about.badge">
                 关于岁丰食品 · ABOUT SUIFENG
             </span>
-            <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight" data-i18n="about.heroTitle">
                 三十年专注一坛好酸菜
             </h1>
-            <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto font-light leading-relaxed">
+            <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto font-light leading-relaxed" data-i18n="about.heroDesc">
                 岁丰食品有限公司创立于 1996 年，是一家集高山生态种植、古法陶坛发酵、无菌自动化加工与全国冷链配送于一体的现代化发酵食品企业。
             </p>
         </div>
@@ -103,19 +111,19 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
                 <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand">
                     <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-amber">1996</div>
-                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5">始创年份 · 30年匠心</div>
+                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5" data-i18n="about.s1Label">始创年份 · 30年匠心</div>
                 </div>
                 <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand">
-                    <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">8,000亩</div>
-                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5">自有高山生态芥菜基地</div>
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark" data-i18n="about.s2Val">8,000亩</div>
+                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5" data-i18n="about.s2Label">自有高山生态芥菜基地</div>
                 </div>
                 <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand">
-                    <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">12万m²</div>
-                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5">标准化智慧发酵园区</div>
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark" data-i18n="about.s3Val">12万m²</div>
+                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5" data-i18n="about.s3Label">标准化智慧发酵园区</div>
                 </div>
                 <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand">
                     <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-amber">3,000+</div>
-                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5">合作连锁餐饮与商超</div>
+                    <div class="text-xs sm:text-sm text-gray-600 mt-1.5" data-i18n="about.s4Label">合作连锁餐饮与商超</div>
                 </div>
             </div>
         </div>
@@ -126,35 +134,35 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 space-y-5">
                 <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Company Profile</span>
-                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark">让每一口酸菜都经得起时间检验</h2>
-                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark" data-i18n="about.profileTitle">让每一口酸菜都经得起时间检验</h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed" data-i18n="about.p1">
                     岁丰食品总部位于生态食品工业园，现拥有 1.2 万余口传统土陶发酵大坛与 6 条全自动巴氏杀菌及真空锁鲜生产线，年产能达 4.5 万吨。公司坚持“源头可控、过程透明、零防腐剂添加”的品质方针，从选种育苗到 180 天自然厌氧发酵，全程可追溯。
                 </p>
-                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed" data-i18n="about.p2">
                     目前公司已全面通过 ISO22000 食品安全管理体系、HACCP 体系及 SC 食品生产许可认证，并建立独立品控实验室，每批次产品出厂前均执行酸度、盐度及亚硝酸盐严格检测，为全国酸菜鱼连锁品牌、大型商超及食品加工企业提供稳定可靠的供应链支持。
                 </p>
             </div>
 
             <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="p-6 rounded-2xl bg-white border border-brand-sand shadow-sm">
-                    <div class="text-brand-amber font-bold text-sm mb-2">企业愿景</div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">做中国发酵蔬菜标杆品牌</h3>
-                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">以现代食品工程守护传统老坛风味，让健康自然的发酵美食走进千万厨房。</p>
+                    <div class="text-brand-amber font-bold text-sm mb-2" data-i18n="about.k1Tag">企业愿景</div>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="about.k1Title">做中国发酵蔬菜标杆品牌</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed" data-i18n="about.k1Desc">以现代食品工程守护传统老坛风味，让健康自然的发酵美食走进千万厨房。</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-white border border-brand-sand shadow-sm">
-                    <div class="text-brand-amber font-bold text-sm mb-2">品控标准</div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">批次质检 · 全程留档</h3>
-                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">坚持 180 天足期发酵，严控亚硝酸盐指标，出厂附带第三方及厂内双检报告。</p>
+                    <div class="text-brand-amber font-bold text-sm mb-2" data-i18n="about.k2Tag">品控标准</div>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="about.k2Title">批次质检 · 全程留档</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed" data-i18n="about.k2Desc">坚持 180 天足期发酵，严控亚硝酸盐指标，出厂附带第三方及厂内双检报告。</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-white border border-brand-sand shadow-sm">
-                    <div class="text-brand-amber font-bold text-sm mb-2">研发实力</div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">餐饮风味定制中心</h3>
-                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">针对酸菜鱼、水饺、快餐等不同业态，提供酸度、脆度及切配规格定制。</p>
+                    <div class="text-brand-amber font-bold text-sm mb-2" data-i18n="about.k3Tag">研发实力</div>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="about.k3Title">餐饮风味定制中心</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed" data-i18n="about.k3Desc">针对酸菜鱼、水饺、快餐等不同业态，提供酸度、脆度及切配规格定制。</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-white border border-brand-sand shadow-sm">
-                    <div class="text-brand-amber font-bold text-sm mb-2">冷链物流</div>
-                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2">全国 7 大区域冷链仓</h3>
-                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">覆盖华东、华北、华南、西南核心城市群，最快次日达，保障门店不断供。</p>
+                    <div class="text-brand-amber font-bold text-sm mb-2" data-i18n="about.k4Tag">冷链物流</div>
+                    <h3 class="font-serif text-lg font-bold text-brand-dark mb-2" data-i18n="about.k4Title">全国 7 大区域冷链仓</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed" data-i18n="about.k4Desc">覆盖华东、华北、华南、西南核心城市群，最快次日达，保障门店不断供。</p>
                 </div>
             </div>
         </div>
@@ -165,35 +173,35 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Milestones</span>
-                <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-2">三十年发展历程</h2>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-2" data-i18n="about.msTitle">三十年发展历程</h2>
             </div>
             <div class="space-y-6">
                 <div class="flex flex-col sm:flex-row gap-4 p-6 rounded-2xl bg-white/5 border border-white/10">
-                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">1996 年</div>
+                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">1996</div>
                     <div>
-                        <h3 class="font-bold text-lg">创立岁丰老坛作坊</h3>
-                        <p class="text-sm text-gray-300 mt-1">在高山生态产区建起首批 200 口土陶发酵坛，传承古法自然乳酸菌腌制手艺。</p>
+                        <h3 class="font-bold text-lg" data-i18n="about.m1Title">创立岁丰老坛作坊</h3>
+                        <p class="text-sm text-gray-300 mt-1" data-i18n="about.m1Desc">在高山生态产区建起首批 200 口土陶发酵坛，传承古法自然乳酸菌腌制手艺。</p>
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4 p-6 rounded-2xl bg-white/5 border border-white/10">
-                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">2008 年</div>
+                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">2008</div>
                     <div>
-                        <h3 class="font-bold text-lg">建成现代化无菌食品工业园</h3>
-                        <p class="text-sm text-gray-300 mt-1">引入自动化山泉清洗线与巴氏杀菌真空包装设备，通过 ISO22000 国际食品安全认证。</p>
+                        <h3 class="font-bold text-lg" data-i18n="about.m2Title">建成现代化无菌食品工业园</h3>
+                        <p class="text-sm text-gray-300 mt-1" data-i18n="about.m2Desc">引入自动化山泉清洗线与巴氏杀菌真空包装设备，通过 ISO22000 国际食品安全认证。</p>
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4 p-6 rounded-2xl bg-white/5 border border-white/10">
-                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">2018 年</div>
+                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">2018</div>
                     <div>
-                        <h3 class="font-bold text-lg">切入连锁餐饮供应链赛道</h3>
-                        <p class="text-sm text-gray-300 mt-1">专为酸菜鱼及中式快餐研发标准化商用装，全国合作品牌门店突破 1,500 家。</p>
+                        <h3 class="font-bold text-lg" data-i18n="about.m3Title">切入连锁餐饮供应链赛道</h3>
+                        <p class="text-sm text-gray-300 mt-1" data-i18n="about.m3Desc">专为酸菜鱼及中式快餐研发标准化商用装，全国合作品牌门店突破 1,500 家。</p>
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4 p-6 rounded-2xl bg-white/5 border border-white/10">
-                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">2026 年</div>
+                    <div class="font-serif text-2xl font-bold text-brand-amber shrink-0 sm:w-28">2026</div>
                     <div>
-                        <h3 class="font-bold text-lg">全流程数字化透明工厂上线</h3>
-                        <p class="text-sm text-gray-300 mt-1">官网全面接入发酵日历、实时质检图文与公告系统，让每一批开坛与品质全程公开可查。</p>
+                        <h3 class="font-bold text-lg" data-i18n="about.m4Title">全流程数字化透明工厂上线</h3>
+                        <p class="text-sm text-gray-300 mt-1" data-i18n="about.m4Desc">官网全面接入发酵日历、实时质检图文与公告系统，让每一批开坛与品质全程公开可查。</p>
                     </div>
                 </div>
             </div>
@@ -203,15 +211,15 @@
     <!-- 底部 CTA -->
     <section class="py-16 bg-brand-cream border-t border-brand-sand text-center">
         <div class="max-w-3xl mx-auto px-4">
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark">欢迎预约实地考察工厂或申请免费试样</h2>
-            <p class="text-sm sm:text-base text-gray-600 mt-3 mb-7">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark" data-i18n="about.ctaTitle">欢迎预约实地考察工厂或申请免费试样</h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-3 mb-7" data-i18n="about.ctaSub">
                 地址：中国 · 生态食品工业园岁丰路 88 号 ｜ 热线：400-888-1996
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="index.html#calendar" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-dark text-white text-sm font-medium hover:bg-brand-green transition-colors">
+                <a href="index.html#calendar" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-dark text-white text-sm font-medium hover:bg-brand-green transition-colors" data-i18n="about.ctaBtn1">
                     查看工厂开放日历
                 </a>
-                <a href="index.html#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-amber text-white text-sm font-medium hover:bg-amber-600 transition-colors shadow-md">
+                <a href="index.html#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-amber text-white text-sm font-medium hover:bg-amber-600 transition-colors shadow-md" data-i18n="about.ctaBtn2">
                     立即申请餐饮试样
                 </a>
             </div>
@@ -222,13 +230,13 @@
     <footer class="bg-brand-dark text-gray-400 py-10 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div class="flex items-center space-x-2">
-                <span class="font-serif font-bold text-white text-base">岁丰酸菜</span>
-                <span>© 2026 岁丰食品有限公司 版权所有</span>
+                <span class="font-serif font-bold text-white text-base" data-i18n="brand.name">岁丰酸菜</span>
+                <span data-i18n="footer.copy">© 2026 岁丰食品有限公司 版权所有</span>
             </div>
             <div class="flex space-x-6">
-                <a href="index.html" class="hover:text-brand-amber transition-colors">返回首页</a>
-                <a href="about.html" class="text-brand-amber">公司简介</a>
-                <a href="index.html#contact" class="hover:text-brand-amber transition-colors">联系我们</a>
+                <a href="index.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.home">首页</a>
+                <a href="about.html" class="text-brand-amber" data-i18n="nav.about">公司简介</a>
+                <a href="index.html#contact" class="hover:text-brand-amber transition-colors" data-i18n="nav.contact">联系我们</a>
             </div>
         </div>
     </footer>
@@ -239,6 +247,118 @@
         mobileMenuBtn?.addEventListener('click', () => {
             mobileMenu?.classList.toggle('hidden');
         });
+
+        const ABOUT_I18N = {
+            zh: {
+                'page.title': '公司简介 - 岁丰酸菜 · 生态自然发酵30年',
+                'brand.name': '岁丰酸菜',
+                'nav.home': '首页', 'nav.about': '公司简介', 'nav.contact': '合作咨询', 'nav.sample': '免费获取试样',
+                'about.badge': '关于岁丰食品 · ABOUT SUIFENG',
+                'about.heroTitle': '三十年专注一坛好酸菜',
+                'about.heroDesc': '岁丰食品有限公司创立于 1996 年，是一家集高山生态种植、古法陶坛发酵、无菌自动化加工与全国冷链配送于一体的现代化发酵食品企业。',
+                'about.s1Label': '始创年份 · 30年匠心',
+                'about.s2Val': '8,000亩', 'about.s2Label': '自有高山生态芥菜基地',
+                'about.s3Val': '12万m²', 'about.s3Label': '标准化智慧发酵园区',
+                'about.s4Label': '合作连锁餐饮与商超',
+                'about.profileTitle': '让每一口酸菜都经得起时间检验',
+                'about.p1': '岁丰食品总部位于生态食品工业园，现拥有 1.2 万余口传统土陶发酵大坛与 6 条全自动巴氏杀菌及真空锁鲜生产线，年产能达 4.5 万吨。公司坚持“源头可控、过程透明、零防腐剂添加”的品质方针，从选种育苗到 180 天自然厌氧发酵，全程可追溯。',
+                'about.p2': '目前公司已全面通过 ISO22000 食品安全管理体系、HACCP 体系及 SC 食品生产许可认证，并建立独立品控实验室，每批次产品出厂前均执行酸度、盐度及亚硝酸盐严格检测，为全国酸菜鱼连锁品牌、大型商超及食品加工企业提供稳定可靠的供应链支持。',
+                'about.k1Tag': '企业愿景', 'about.k1Title': '做中国发酵蔬菜标杆品牌', 'about.k1Desc': '以现代食品工程守护传统老坛风味，让健康自然的发酵美食走进千万厨房。',
+                'about.k2Tag': '品控标准', 'about.k2Title': '批次质检 · 全程留档', 'about.k2Desc': '坚持 180 天足期发酵，严控亚硝酸盐指标，出厂附带第三方及厂内双检报告。',
+                'about.k3Tag': '研发实力', 'about.k3Title': '餐饮风味定制中心', 'about.k3Desc': '针对酸菜鱼、水饺、快餐等不同业态，提供酸度、脆度及切配规格定制。',
+                'about.k4Tag': '冷链物流', 'about.k4Title': '全国 7 大区域冷链仓', 'about.k4Desc': '覆盖华东、华北、华南、西南核心城市群，最快次日达，保障门店不断供。',
+                'about.msTitle': '三十年发展历程',
+                'about.m1Title': '创立岁丰老坛作坊', 'about.m1Desc': '在高山生态产区建起首批 200 口土陶发酵坛，传承古法自然乳酸菌腌制手艺。',
+                'about.m2Title': '建成现代化无菌食品工业园', 'about.m2Desc': '引入自动化山泉清洗线与巴氏杀菌真空包装设备，通过 ISO22000 国际食品安全认证。',
+                'about.m3Title': '切入连锁餐饮供应链赛道', 'about.m3Desc': '专为酸菜鱼及中式快餐研发标准化商用装，全国合作品牌门店突破 1,500 家。',
+                'about.m4Title': '全流程数字化透明工厂上线', 'about.m4Desc': '官网全面接入发酵日历、实时质检图文与公告系统，让每一批开坛与品质全程公开可查。',
+                'about.ctaTitle': '欢迎预约实地考察工厂或申请免费试样',
+                'about.ctaSub': '地址：中国 · 生态食品工业园岁丰路 88 号 ｜ 热线：400-888-1996',
+                'about.ctaBtn1': '查看工厂开放日历', 'about.ctaBtn2': '立即申请餐饮试样',
+                'footer.copy': '© 2026 岁丰食品有限公司 版权所有'
+            },
+            ja: {
+                'page.title': '会社概要 - 歳豊酸菜 · 自然発酵30年',
+                'brand.name': '歳豊酸菜',
+                'nav.home': 'ホーム', 'nav.about': '会社概要', 'nav.contact': 'お問い合わせ', 'nav.sample': '無料サンプル請求',
+                'about.badge': '歳豊食品について · ABOUT SUIFENG',
+                'about.heroTitle': '30年、一途に甕仕込みの酸菜を',
+                'about.heroDesc': '歳豊食品有限公司は1996年創業。契約高原農場、伝統的な陶甕発酵、無菌自動化ライン、全国冷蔵物流網を一体化した近代的発酵食品メーカーです。',
+                'about.s1Label': '創業年 · 30年の匠',
+                'about.s2Val': '8,000ムー', 'about.s2Label': '自社高原からし菜農場',
+                'about.s3Val': '12万m²', 'about.s3Label': 'スマート発酵工場',
+                'about.s4Label': '導入外食チェーン・小売店',
+                'about.profileTitle': '時間に耐える確かな品質をすべての食卓へ',
+                'about.p1': '歳豊食品は12,000基以上の伝統陶甕と6本の自動殺菌・真空包装ラインを備え、年間45,000トンの生産能力を誇ります。種苗選定から180日間の自然嫌気発酵まで完全トレーサビリティを実現しています。',
+                'about.p2': 'ISO22000・HACCP・SC認証を取得し、独自の品質管理室で全ロットの酸度・塩分・亜硝酸塩検査を実施。外食チェーンやスーパーマーケットに安定した供給体制を提供しています。',
+                'about.k1Tag': '企業ビジョン', 'about.k1Title': '発酵野菜のリーディングブランドへ', 'about.k1Desc': '近代食品工学で伝統の味を守り、健やかな発酵食をご家庭と飲食店へ届けます。',
+                'about.k2Tag': '品質基準', 'about.k2Title': '全ロット検査・アーカイブ公開', 'about.k2Desc': '180日間の完全発酵を徹底し、亜硝酸塩未検出を厳格に管理しています。',
+                'about.k3Tag': '研究開発', 'about.k3Title': '外食向けカスタマイズ対応', 'about.k3Desc': '酸菜魚、餃子、ファストフードなど業態に応じた酸味・食感・カット仕様に対応。',
+                'about.k4Tag': '冷蔵物流', 'about.k4Title': '全国7拠点のコールドチェーン', 'about.k4Desc': '主要都市圏をカバーし最短翌日配送で店舗の欠品を防ぎます。',
+                'about.msTitle': '30年の歩み',
+                'about.m1Title': '歳豊古甕工房を創業', 'about.m1Desc': '高原産地に最初の200基の陶甕を設置し、自然乳酸発酵の伝統製法を確立。',
+                'about.m2Title': '無菌スマート食品工場を稼働', 'about.m2Desc': '湧水自動洗浄と低温殺菌ラインを導入し、ISO22000国際認証を取得。',
+                'about.m3Title': '外食チェーン向けサプライ事業拡大', 'about.m3Desc': '酸菜魚・中華業態向け規格品を開発し、導入店舗が1,500店を突破。',
+                'about.m4Title': '透明性の高いデジタル工場を公開', 'about.m4Desc': '発酵カレンダー、現場レポート、品質書類をWeb上でリアルタイム公開。',
+                'about.ctaTitle': '工場見学・無料サンプルのご相談はこちら',
+                'about.ctaSub': '所在地：中国 · エコ食品工業園 歳豊路 88号 ｜ 電話：400-888-1996',
+                'about.ctaBtn1': '工場カレンダーを見る', 'about.ctaBtn2': 'サンプルを請求する',
+                'footer.copy': '© 2026 歳豊食品有限公司 All Rights Reserved.'
+            },
+            en: {
+                'page.title': 'About Us - Suifeng Foods · 30 Years of Natural Fermentation',
+                'brand.name': 'Suifeng Foods',
+                'nav.home': 'Home', 'nav.about': 'About Us', 'nav.contact': 'Contact', 'nav.sample': 'Free Sample',
+                'about.badge': 'ABOUT SUIFENG FOODS',
+                'about.heroTitle': '30 Years Dedicated to Clay-Jar Pickling',
+                'about.heroDesc': 'Founded in 1996, Suifeng Foods integrates highland eco-farming, traditional clay-jar fermentation, sterile automated processing, and nationwide cold-chain logistics.',
+                'about.s1Label': 'Founded · 30 Years of Craft',
+                'about.s2Val': '8,000 Mu', 'about.s2Label': 'Highland Mustard Eco-Farms',
+                'about.s3Val': '120k m²', 'about.s3Label': 'Smart Fermentation Park',
+                'about.s4Label': 'Partner Restaurants & Retailers',
+                'about.profileTitle': 'Quality That Stands the Test of Time',
+                'about.p1': 'Headquartered in the Eco Food Industrial Park, Suifeng operates over 12,000 traditional clay fermentation jars and 6 automated pasteurization and vacuum-sealing lines with an annual capacity of 45,000 tons.',
+                'about.p2': 'Certified under ISO22000, HACCP, and SC standards, our in-house QC lab tests every batch for acidity, salinity, and nitrite levels before dispatch—ensuring reliable supply for restaurant chains and supermarkets.',
+                'about.k1Tag': 'Vision', 'about.k1Title': 'Benchmark in Fermented Vegetables', 'about.k1Desc': 'Preserving heritage clay-jar flavors with modern food engineering.',
+                'about.k2Tag': 'Quality', 'about.k2Title': 'Batch Testing & Full Traceability', 'about.k2Desc': 'Strict 180-day fermentation with documented QC reports for every batch.',
+                'about.k3Tag': 'R&D', 'about.k3Title': 'B2B Culinary Customization', 'about.k3Desc': 'Tailored acidity, crunchiness, and cuts for fish soup, dumplings, and fast-casual chains.',
+                'about.k4Tag': 'Logistics', 'about.k4Title': '7 Regional Cold-Chain Hubs', 'about.k4Desc': 'Next-day delivery across major regions to keep partner kitchens stocked.',
+                'about.msTitle': '30-Year Milestones',
+                'about.m1Title': 'Founded Suifeng Clay-Jar Workshop', 'about.m1Desc': 'Built our first 200 clay fermentation jars in the highland growing region.',
+                'about.m2Title': 'Opened Modern Sterile Food Park', 'about.m2Desc': 'Introduced automated spring-water washing and vacuum packaging, earning ISO22000 certification.',
+                'about.m3Title': 'Expanded into Restaurant Supply Chain', 'about.m3Desc': 'Launched standardized commercial packs, reaching over 1,500 partner restaurant locations.',
+                'about.m4Title': 'Launched Transparent Digital Factory', 'about.m4Desc': 'Connected live fermentation calendars, QC photo feeds, and public archives online.',
+                'about.ctaTitle': 'Schedule a Factory Visit or Request a Free Sample',
+                'about.ctaSub': 'Address: No. 88 Suifeng Rd, Eco Food Industrial Park, China | Tel: 400-888-1996',
+                'about.ctaBtn1': 'View Factory Calendar', 'about.ctaBtn2': 'Request Free Sample',
+                'footer.copy': '© 2026 Suifeng Foods Co., Ltd. All rights reserved.'
+            }
+        };
+
+        let currentLang = localStorage.getItem('suifeng_lang') || 'zh';
+        if (!ABOUT_I18N[currentLang]) currentLang = 'zh';
+
+        function applyAboutLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('suifeng_lang', lang);
+            document.documentElement.lang = lang === 'ja' ? 'ja' : (lang === 'en' ? 'en' : 'zh-CN');
+            document.title = ABOUT_I18N[lang]['page.title'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (ABOUT_I18N[lang][k]) el.textContent = ABOUT_I18N[lang][k];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const active = btn.getAttribute('data-lang') === lang;
+                btn.className = active
+                    ? 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white'
+                    : 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white';
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyAboutLang(btn.getAttribute('data-lang')));
+        });
+        applyAboutLang(currentLang);
     </script>
 </body>
 </html>
