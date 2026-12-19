@@ -356,7 +356,7 @@
             </div>
 
             <!-- 选中日期的预约卡片（显示在日历下方） -->
-            <div id="upcoming-unseal-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6 fade-in-up">
+            <div id="upcoming-unseal-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
                 <!-- 点击日历日期后在此显示当日卡片 -->
             </div>
         </div>
@@ -1117,37 +1117,7 @@
             return `${API_CONFIG.baseUrl}${path.startsWith('/') ? '' : '/'}${path}`;
         }
 
-        const API_CACHE_TTL_MS = 120000;
-
-        function getCachedApi(path) {
-            try {
-                const raw = sessionStorage.getItem(`cf_api_${API_CONFIG.baseUrl}_${path}`);
-                if (!raw) return null;
-                const parsed = JSON.parse(raw);
-                if (Date.now() - parsed.ts > API_CACHE_TTL_MS) return null;
-                return parsed.data;
-            } catch {
-                return null;
-            }
-        }
-
-        function setCachedApi(path, data) {
-            try {
-                sessionStorage.setItem(`cf_api_${API_CONFIG.baseUrl}_${path}`, JSON.stringify({ ts: Date.now(), data }));
-            } catch {
-                // ignore storage quota errors
-            }
-        }
-
-        async function fetchApiJson(path, { useCache = true } = {}) {
-            if (useCache) {
-                const cached = getCachedApi(path);
-                if (cached !== null) {
-                    // 后台静默刷新缓存，当前立即返回
-                    fetchApiJson(path, { useCache: false }).catch(() => {});
-                    return cached;
-                }
-            }
+        async function fetchApiJson(path) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs);
             try {
@@ -1158,14 +1128,11 @@
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const text = await res.text();
-                let parsed;
                 try {
-                    parsed = JSON.parse(text);
+                    return JSON.parse(text);
                 } catch {
-                    parsed = text;
+                    return text;
                 }
-                setCachedApi(path, parsed);
-                return parsed;
             } finally {
                 clearTimeout(timer);
             }
@@ -1174,11 +1141,13 @@
         function bindImageReveal(container) {
             if (!container) return;
             container.querySelectorAll('img.img-reveal').forEach(img => {
-                if (img.complete && img.naturalWidth > 0) {
-                    img.classList.add('is-loaded');
+                const reveal = () => img.classList.add('is-loaded');
+                if (img.complete) {
+                    reveal();
                 } else {
-                    img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
-                    img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
+                    img.addEventListener('load', reveal, { once: true });
+                    img.addEventListener('error', reveal, { once: true });
+                    setTimeout(reveal, 1800);
                 }
             });
         }
@@ -1666,7 +1635,7 @@
                 <article data-event-idx="${idx}" style="animation-delay: ${idx * 80}ms" class="feed-card card-enter group bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
                     <div class="relative aspect-[16/11] shimmer-dark overflow-hidden flex items-center justify-center">
                         ${ev.imageUrl
-                            ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(title)}" decoding="async" ${idx < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} class="img-reveal w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                            ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(title)}" decoding="async" ${idx < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')" class="img-reveal w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
                             : `<span class="text-xs text-gray-400">${escapeHtml(t('feed.noImage'))}</span>`}
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-dark/85 backdrop-blur-sm text-brand-amber text-xs font-bold">
                             ${escapeHtml(catLabel)}
@@ -1757,7 +1726,7 @@
                 const label = `${t('gallery.title')} #${idx + 1}`;
                 return `
                 <div data-gallery-idx="${idx}" style="animation-delay: ${idx * 65}ms" class="gallery-item card-enter group relative aspect-[4/3] rounded-2xl overflow-hidden shimmer-dark border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
-                    <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(label)}" decoding="async" ${idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"'}
+                    <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(label)}" decoding="async" ${idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')"
                         class="img-reveal w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                         <div class="text-xs text-white font-medium truncate">${escapeHtml(label)}</div>
