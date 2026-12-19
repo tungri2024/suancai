@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频展示 - 岁丰酸菜 · 车间实拍与产品展示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#14261E',
+                            green: '#1F3F31',
+                            amber: '#D49A3A',
+                            cream: '#FAF8F4',
+                            sand: '#EAE3D2',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F4;
+            color: #1A2E25;
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+        }
+        .hero-pattern {
+            background-color: #14261E;
+            background-image: radial-gradient(rgba(212, 154, 58, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-amber selection:text-white">
+
+    <!-- 顶部导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="index.html" class="flex items-center space-x-2.5 group">
+                    <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-brand-amber flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <span class="font-serif font-bold text-white text-lg md:text-xl">岁</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none" data-i18n="brand.name">岁丰酸菜</span>
+                        <span class="text-[10px] tracking-widest opacity-80 mt-0.5">SINCE 1996</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-3 md:gap-6">
+                    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                        <a href="index.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.home">首页</a>
+                        <a href="videos.html" class="text-brand-amber font-bold" data-i18n="nav.videos">视频展示</a>
+                        <a href="about.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.about">公司简介</a>
+                        <a href="index.html#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm" data-i18n="nav.contact">
+                            合作咨询
+                        </a>
+                    </nav>
+
+                    <div class="inline-flex items-center rounded-full bg-white/10 border border-white/20 p-0.5 text-[11px] sm:text-xs" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="zh" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white">中文</button>
+                        <button type="button" data-lang="ja" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">日本語</button>
+                        <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">EN</button>
+                    </div>
+
+                    <button id="mobile-menu-btn" aria-label="打开菜单" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-t border-white/10 px-4 py-4 space-y-2 shadow-xl">
+            <a href="index.html" class="block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.home">首页</a>
+            <a href="videos.html" class="block px-4 py-3 rounded-xl bg-white/10 text-brand-amber font-medium text-base" data-i18n="nav.videos">视频展示</a>
+            <a href="about.html" class="block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.about">公司简介</a>
+            <a href="index.html#contact" class="block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2" data-i18n="nav.sample">免费获取试样</a>
+        </div>
+    </header>
+
+    <!-- 顶部横幅 -->
+    <section class="hero-pattern text-white pt-28 pb-14 md:pt-36 md:pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm text-brand-amber mb-5" data-i18n="vid.badge">
+                真实镜头直击 · VIDEO SHOWCASE
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight" data-i18n="vid.heroTitle">
+                车间实拍与产品视频展示
+            </h1>
+            <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto font-light leading-relaxed" data-i18n="vid.heroDesc">
+                走进岁丰无菌自动化生产车间与古法发酵库区，直观感受每一坛好酸菜的真实生产过程与产品成色。
+            </p>
+        </div>
+    </section>
+
+    <!-- 视频展示区 -->
+    <section class="py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 分类切换 -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 md:mb-10">
+            <div class="flex flex-wrap gap-2" id="video-filters">
+                <button type="button" data-filter="all" class="v-filter-btn px-5 py-2 rounded-full text-sm font-medium bg-brand-dark text-white transition-colors" data-i18n="vid.filterAll">全部视频</button>
+                <button type="button" data-filter="workshop" class="v-filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors" data-i18n="vid.filterWorkshop">车间实拍</button>
+                <button type="button" data-filter="product" class="v-filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors" data-i18n="vid.filterProduct">产品展示</button>
+            </div>
+            <span class="text-xs text-gray-500" data-i18n="vid.hint">点击播放按钮即可观看工厂原声实拍</span>
+        </div>
+
+        <!-- 视频卡片网格 -->
+        <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <!-- 视频 1：车间实拍 -->
+            <article class="video-card bg-white rounded-3xl overflow-hidden border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="workshop">
+                <div class="relative bg-black aspect-video">
+                    <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                        <source src="video/WeChat_20261219233549.mp4" type="video/mp4">
+                    </video>
+                    <span class="pointer-events-none absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-dark/85 text-brand-amber text-xs font-bold" data-i18n="vid.tagWorkshop">
+                        车间实拍
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-brand-dark" data-i18n="vid.v1Title">现代化清洗与加工车间实况</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed" data-i18n="vid.v1Desc">
+                            实拍鲜菜进入自动化流水线进行多道山泉水清洗与标准化作业现场，全程洁净透明。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs text-gray-500">
+                        <span>WeChat_20261219233549.mp4</span>
+                        <span class="text-brand-green font-medium" data-i18n="vid.tagWorkshop">车间实拍</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 视频 2：车间实拍 -->
+            <article class="video-card bg-white rounded-3xl overflow-hidden border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="workshop">
+                <div class="relative bg-black aspect-video">
+                    <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                        <source src="video/WeChat_20261219233647.mp4" type="video/mp4">
+                    </video>
+                    <span class="pointer-events-none absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-dark/85 text-brand-amber text-xs font-bold" data-i18n="vid.tagWorkshop">
+                        车间实拍
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-brand-dark" data-i18n="vid.v2Title">古法陶坛发酵与分装作业区</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed" data-i18n="vid.v2Desc">
+                            展示恒温发酵区与规范化包装工段，严格落实无菌操作标准，锁住老坛鲜香。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs text-gray-500">
+                        <span>WeChat_20261219233647.mp4</span>
+                        <span class="text-brand-green font-medium" data-i18n="vid.tagWorkshop">车间实拍</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 视频 3：产品展示 -->
+            <article class="video-card bg-white rounded-3xl overflow-hidden border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="product">
+                <div class="relative bg-black aspect-video">
+                    <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                        <source src="video/WeChat_20261219233704.mp4" type="video/mp4">
+                    </video>
+                    <span class="pointer-events-none absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-amber text-white text-xs font-bold" data-i18n="vid.tagProduct">
+                        产品展示
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-brand-dark" data-i18n="vid.v3Title">岁丰老坛酸菜成品及色泽展示</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed" data-i18n="vid.v3Desc">
+                            近距离呈现发酵满 180 天的金黄酸菜菜帮、清亮汤色与包装规格，适合餐饮连锁及商超直采。
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs text-gray-500">
+                        <span>WeChat_20261219233704.mp4</span>
+                        <span class="text-brand-amber font-medium" data-i18n="vid.tagProduct">产品展示</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 底部 CTA -->
+    <section class="py-14 bg-white border-t border-brand-sand text-center">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark" data-i18n="vid.ctaTitle">想实地考察或申请产品试样？</h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-3 mb-7" data-i18n="vid.ctaSub">
+                欢迎预约工厂开放日参观，或在线留言免费获取餐饮专用试样装。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="index.html#calendar" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-dark text-white text-sm font-medium hover:bg-brand-green transition-colors" data-i18n="vid.ctaBtn1">
+                    查看工厂开放日历
+                </a>
+                <a href="index.html#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-amber text-white text-sm font-medium hover:bg-amber-600 transition-colors shadow-md" data-i18n="vid.ctaBtn2">
+                    立即申请餐饮试样
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-brand-dark text-gray-400 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center space-x-2">
+                <span class="font-serif font-bold text-white text-base" data-i18n="brand.name">岁丰酸菜</span>
+                <span data-i18n="footer.copy">© 2026 岁丰食品有限公司 版权所有</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="index.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.home">首页</a>
+                <a href="videos.html" class="text-brand-amber" data-i18n="nav.videos">视频展示</a>
+                <a href="about.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.about">公司简介</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu?.classList.toggle('hidden');
+        });
+
+        // 分类筛选
+        const filterBtns = document.querySelectorAll('.v-filter-btn');
+        const videoCards = document.querySelectorAll('.video-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-dark', 'text-white');
+                    b.classList.add('bg-white', 'border', 'border-brand-sand', 'text-gray-700');
+                });
+                btn.classList.remove('bg-white', 'border', 'border-brand-sand', 'text-gray-700');
+                btn.classList.add('bg-brand-dark', 'text-white');
+
+                videoCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'flex' : 'none';
+                });
+            });
+        });
+
+        // 多语言支持
+        const VID_I18N = {
+            zh: {
+                'page.title': '视频展示 - 岁丰酸菜 · 车间实拍与产品展示',
+                'brand.name': '岁丰酸菜',
+                'nav.home': '首页', 'nav.videos': '视频展示', 'nav.about': '公司简介', 'nav.contact': '合作咨询', 'nav.sample': '免费获取试样',
+                'vid.badge': '真实镜头直击 · VIDEO SHOWCASE',
+                'vid.heroTitle': '车间实拍与产品视频展示',
+                'vid.heroDesc': '走进岁丰无菌自动化生产车间与古法发酵库区，直观感受每一坛好酸菜的真实生产过程与产品成色。',
+                'vid.filterAll': '全部视频', 'vid.filterWorkshop': '车间实拍', 'vid.filterProduct': '产品展示',
+                'vid.hint': '点击播放按钮即可观看工厂原声实拍',
+                'vid.tagWorkshop': '车间实拍', 'vid.tagProduct': '产品展示',
+                'vid.v1Title': '现代化清洗与加工车间实况',
+                'vid.v1Desc': '实拍鲜菜进入自动化流水线进行多道山泉水清洗与标准化作业现场，全程洁净透明。',
+                'vid.v2Title': '古法陶坛发酵与分装作业区',
+                'vid.v2Desc': '展示恒温发酵区与规范化包装工段，严格落实无菌操作标准，锁住老坛鲜香。',
+                'vid.v3Title': '岁丰老坛酸菜成品及色泽展示',
+                'vid.v3Desc': '近距离呈现发酵满 180 天的金黄酸菜菜帮、清亮汤色与包装规格，适合餐饮连锁及商超直采。',
+                'vid.ctaTitle': '想实地考察或申请产品试样？',
+                'vid.ctaSub': '欢迎预约工厂开放日参观，或在线留言免费获取餐饮专用试样装。',
+                'vid.ctaBtn1': '查看工厂开放日历', 'vid.ctaBtn2': '立即申请餐饮试样',
+                'footer.copy': '© 2026 岁丰食品有限公司 版权所有'
+            },
+            ja: {
+                'page.title': '動画展示 - 歳豊酸菜 · 工場・製品紹介',
+                'brand.name': '歳豊酸菜',
+                'nav.home': 'ホーム', 'nav.videos': '動画展示', 'nav.about': '会社概要', 'nav.contact': 'お問い合わせ', 'nav.sample': '無料サンプル請求',
+                'vid.badge': '工場ライブ映像 · VIDEO SHOWCASE',
+                'vid.heroTitle': '工場現場・製品紹介動画',
+                'vid.heroDesc': '歳豊の無菌自動化ラインと伝統陶甕発酵エリアの様子をリアルな映像でご覧いただけます。',
+                'vid.filterAll': 'すべて', 'vid.filterWorkshop': '工場現場', 'vid.filterProduct': '製品紹介',
+                'vid.hint': '再生ボタンを押して工場のリアル映像をご覧ください',
+                'vid.tagWorkshop': '工場現場', 'vid.tagProduct': '製品紹介',
+                'vid.v1Title': '自動洗浄・加工ラインの様子',
+                'vid.v1Desc': '新鮮なからし菜を湧水で多段階洗浄し、標準化された清潔なラインで加工する様子です。',
+                'vid.v2Title': '伝統陶甕発酵・無菌充填エリア',
+                'vid.v2Desc': '定温発酵エリアと衛生的な包装ラインで、伝統の香りと鮮度をしっかり閉じ込めます。',
+                'vid.v3Title': '歳豊酸菜の仕上がり・品質紹介',
+                'vid.v3Desc': '180日間自然発酵させた黄金色の肉厚な酸菜と澄んだ漬け汁をクローズアップで紹介します。',
+                'vid.ctaTitle': '工場見学・サンプル請求をご希望ですか？',
+                'vid.ctaSub': '工場見学日のご予約や業務用サンプルの無料請求はこちらから承ります。',
+                'vid.ctaBtn1': '工場カレンダーを見る', 'vid.ctaBtn2': '無料サンプルを請求',
+                'footer.copy': '© 2026 歳豊食品有限公司 All Rights Reserved.'
+            },
+            en: {
+                'page.title': 'Videos - Suifeng Foods · Workshop & Product Showcase',
+                'brand.name': 'Suifeng Foods',
+                'nav.home': 'Home', 'nav.videos': 'Videos', 'nav.about': 'About Us', 'nav.contact': 'Contact', 'nav.sample': 'Free Sample',
+                'vid.badge': 'REAL FOOTAGE · VIDEO SHOWCASE',
+                'vid.heroTitle': 'Workshop & Product Videos',
+                'vid.heroDesc': 'Step inside Suifeng’s sterile automated lines and clay-jar fermentation halls to see our real production quality.',
+                'vid.filterAll': 'All Videos', 'vid.filterWorkshop': 'Workshop', 'vid.filterProduct': 'Products',
+                'vid.hint': 'Click play to watch raw factory footage',
+                'vid.tagWorkshop': 'Workshop', 'vid.tagProduct': 'Product',
+                'vid.v1Title': 'Automated Washing & Processing Line',
+                'vid.v1Desc': 'Live footage of fresh mustard greens undergoing multi-stage spring water washing on our clean production line.',
+                'vid.v2Title': 'Clay-Jar Fermentation & Packing Zone',
+                'vid.v2Desc': 'Temperature-controlled fermentation hall and sterile packaging line locking in authentic aged flavor.',
+                'vid.v3Title': 'Finished 180-Day Pickled Mustard Showcase',
+                'vid.v3Desc': 'Close-up of golden crisp stems, clear brine, and commercial packs tailored for restaurant chains and retail.',
+                'vid.ctaTitle': 'Interested in a Factory Tour or Free Sample?',
+                'vid.ctaSub': 'Book a factory open-day visit or leave a message to receive a free commercial sample pack.',
+                'vid.ctaBtn1': 'View Factory Calendar', 'vid.ctaBtn2': 'Request Free Sample',
+                'footer.copy': '© 2026 Suifeng Foods Co., Ltd. All rights reserved.'
+            }
+        };
+
+        let currentLang = localStorage.getItem('suifeng_lang') || 'zh';
+        if (!VID_I18N[currentLang]) currentLang = 'zh';
+
+        function applyVidLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('suifeng_lang', lang);
+            document.documentElement.lang = lang === 'ja' ? 'ja' : (lang === 'en' ? 'en' : 'zh-CN');
+            document.title = VID_I18N[lang]['page.title'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (VID_I18N[lang][k]) el.textContent = VID_I18N[lang][k];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const active = btn.getAttribute('data-lang') === lang;
+                btn.className = active
+                    ? 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white'
+                    : 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white';
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyVidLang(btn.getAttribute('data-lang')));
+        });
+        applyVidLang(currentLang);
+    </script>
+</body>
+</html>
