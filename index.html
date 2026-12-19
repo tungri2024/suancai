@@ -81,8 +81,37 @@
 </head>
 <body class="antialiased selection:bg-brand-amber selection:text-white pb-16 md:pb-0">
 
-    <!-- 顶部导航栏 -->
+    <!-- 顶部导航栏 (含固定实时通知广播条) -->
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white">
+        <!-- 顶部实时广播条 (固定在 Header 最上方，对接：通知 API) -->
+        <div id="live-notice-bar" aria-label="工厂实时动态广播" class="bg-[#0E1D16]/95 backdrop-blur-md text-white border-b border-brand-amber/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3 sm:gap-4">
+                <!-- 实时动态徽章 -->
+                <div class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-amber/15 border border-brand-amber/40 text-brand-amber text-[11px] font-bold tracking-wide">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-amber opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-amber"></span>
+                    </span>
+                    <span>实时动态</span>
+                </div>
+
+                <!-- 滚动播报内容区 -->
+                <div class="flex-1 overflow-hidden relative cursor-pointer" id="notice-ticker-wrapper" title="点击查看全部实时通知">
+                    <div id="notice-ticker-track" class="ticker-track items-center gap-10 text-xs sm:text-sm text-gray-100 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-2">正在从工厂 API 同步最新公告...</span>
+                    </div>
+                </div>
+
+                <!-- 查看全部按钮 -->
+                <button id="open-notice-modal-btn" type="button" class="shrink-0 text-xs text-brand-amber hover:text-amber-300 font-medium flex items-center gap-1 px-2 py-0.5 rounded-lg hover:bg-white/5 transition-colors">
+                    <span class="hidden sm:inline">全部快讯</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
                 <!-- 品牌 Logo -->
@@ -131,7 +160,7 @@
     </header>
 
     <!-- 主视觉区域 (Hero Section) -->
-    <section id="home" class="relative hero-pattern text-white pt-24 pb-14 md:pt-32 md:pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+    <section id="home" class="relative hero-pattern text-white pt-32 pb-14 md:pt-40 md:pb-20 lg:pt-52 lg:pb-32 overflow-hidden">
         <!-- 装饰光晕 -->
         <div class="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 rounded-full bg-brand-amber/20 blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
@@ -204,36 +233,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- 顶部实时广播条 (对接：通知 API) -->
-    <section id="live-notice-bar" aria-label="工厂实时动态广播" class="relative z-20 bg-[#0E1D16] text-white border-y border-brand-amber/30 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3 sm:gap-4">
-            <!-- 实时动态徽章 -->
-            <div class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-amber/15 border border-brand-amber/40 text-brand-amber text-xs font-bold tracking-wide">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-amber opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-amber"></span>
-                </span>
-                <span>实时动态</span>
-            </div>
-
-            <!-- 滚动播报内容区 -->
-            <div class="flex-1 overflow-hidden relative cursor-pointer" id="notice-ticker-wrapper" title="点击查看全部实时通知">
-                <div id="notice-ticker-track" class="ticker-track items-center gap-10 text-xs sm:text-sm text-gray-100 whitespace-nowrap">
-                    <!-- 由 JS 动态注入通知 API 数据 -->
-                    <span class="inline-flex items-center gap-2">正在同步工厂最新动态...</span>
-                </div>
-            </div>
-
-            <!-- 查看全部按钮 -->
-            <button id="open-notice-modal-btn" type="button" class="shrink-0 text-xs text-brand-amber hover:text-amber-300 font-medium flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-white/5 transition-colors">
-                <span class="hidden sm:inline">全部快讯</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </button>
         </div>
     </section>
 
@@ -842,14 +841,13 @@
         document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
 
         // =========================================================================
-        // 6. 信任武器 API 集成模块（通知 API + 日历/预约枠 API + 图文/图片/文档 API）
+        // 6. 信任武器实时 API 集成模块（通知 API + 日历/预约枠 API + 图文/图片/文档 API）
         // =========================================================================
         const urlParams = new URLSearchParams(window.location.search);
         const API_CONFIG = {
-            // 可通过 ?apiBase=https://your-domain.com&activityId=38 动态覆盖，默认对接本地 8080
-            baseUrl: (urlParams.get('apiBase') || (window.location.protocol.startsWith('http') && window.location.port === '8080' ? window.location.origin : 'http://localhost:8080')).replace(/\/$/, ''),
-            activityId: urlParams.get('activityId') || '38',
-            timeoutMs: 3500
+            baseUrl: (urlParams.get('apiBase') || 'https://fujimirv.jptungri.shop').replace(/\/$/, ''),
+            activityId: urlParams.get('activityId') || '43',
+            timeoutMs: 8000
         };
 
         function resolveApiUrl(path) {
@@ -888,15 +886,18 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function setStatusBadge(elId, isLive) {
+        function setStatusBadge(elId, state, label) {
             const el = document.getElementById(elId);
             if (!el) return;
-            if (isLive) {
-                el.textContent = '实时 API 已连接';
+            if (state === 'live') {
+                el.textContent = label || '实时 API 已同步';
                 el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium';
+            } else if (state === 'error') {
+                el.textContent = label || '接口请求失败';
+                el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 font-medium';
             } else {
-                el.textContent = '演示数据 · 待连后端';
-                el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-medium';
+                el.textContent = label || '同步中...';
+                el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500';
             }
         }
 
@@ -913,40 +914,48 @@
         // -------------------------------------------------------------------------
         // 6.1 顶部实时广播条（对接：GET /api/public/group-activities/{id}/notice）
         // -------------------------------------------------------------------------
-        const DEMO_NOTICES = [
-            { tag: '出坛快讯', text: '2026年秋收第3批高山芥菜已发酵满180天，今日正式开坛发货！', time: '今日 08:30' },
-            { tag: '物流通知', text: '受华北降雪影响，北方冷链专线时效预计顺延1天，请餐饮客户提前备货。', time: '今日 09:15' },
-            { tag: '试样活动', text: '本月申请酸菜鱼专用装试样，免顺丰冷链运费。', time: '本月有效' }
-        ];
+        function parseNoticeLine(line, defaultTag = '实时公告', time = '实时更新') {
+            const trimmed = String(line || '').trim();
+            if (!trimmed) return null;
+            const match = trimmed.match(/^【([^】]+)】\s*(.+)$/);
+            if (match) {
+                return { tag: match[1].trim(), text: match[2].trim(), time };
+            }
+            return { tag: defaultTag, text: trimmed, time };
+        }
 
         function normalizeNotices(data) {
             if (!data) return [];
             if (typeof data === 'string') {
-                return data.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(line => ({ tag: '工厂公告', text: line, time: '最新' }));
+                return data.split(/\r?\n/).map(l => parseNoticeLine(l)).filter(Boolean);
             }
             if (Array.isArray(data)) {
-                return data.map(item => typeof item === 'string'
-                    ? { tag: '工厂公告', text: item, time: '最新' }
-                    : { tag: item.tag || item.type || '工厂公告', text: item.content || item.notice || item.message || item.title || '', time: item.updatedAt || item.date || '最新' }
-                ).filter(n => n.text);
+                return data.flatMap(item => typeof item === 'string'
+                    ? [parseNoticeLine(item)].filter(Boolean)
+                    : [parseNoticeLine(item.content || item.notice || item.message || item.title, item.tag || item.type || '实时公告', item.updatedAt || item.date || '实时更新')].filter(Boolean)
+                );
             }
             const raw = data.notices || data.items;
             if (Array.isArray(raw)) return normalizeNotices(raw);
             const singleText = data.notice || data.content || data.message || data.title;
             if (singleText) {
-                return String(singleText).split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(line => ({
-                    tag: data.tag || '工厂公告',
-                    text: line,
-                    time: data.updatedAt ? String(data.updatedAt).slice(0, 16).replace('T', ' ') : '实时更新'
-                }));
+                const time = data.updatedAt ? String(data.updatedAt).slice(0, 16).replace('T', ' ') : '实时更新';
+                return String(singleText).split(/\r?\n/).map(l => parseNoticeLine(l, data.tag || '实时公告', time)).filter(Boolean);
             }
             return [];
         }
 
-        function renderNotices(notices) {
+        function renderNotices(notices, emptyMessage) {
             const track = document.getElementById('notice-ticker-track');
             const modalBody = document.getElementById('notice-modal-body');
             if (!track || !modalBody) return;
+
+            if (!notices.length) {
+                const msg = emptyMessage || '当前暂无工厂公告';
+                track.innerHTML = `<span class="text-gray-300">${escapeHtml(msg)}</span>`;
+                modalBody.innerHTML = `<div class="p-6 text-center text-sm text-gray-500">${escapeHtml(msg)}</div>`;
+                return;
+            }
 
             const itemsHtml = notices.map(n => `
                 <span class="inline-flex items-center gap-2">
@@ -979,47 +988,29 @@
             try {
                 const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/notice`);
                 const parsed = normalizeNotices(data);
-                renderNotices(parsed.length ? parsed : DEMO_NOTICES);
-            } catch {
-                renderNotices(DEMO_NOTICES);
+                renderNotices(parsed, '当前暂无公开公告');
+            } catch (err) {
+                renderNotices([], '实时公告接口连接失败，请稍后刷新重试');
             }
         }
 
         // -------------------------------------------------------------------------
         // 6.2 岁丰节气 · 发酵日历（对接：/calendar & /daily-slots API）
         // -------------------------------------------------------------------------
-        const DEMO_CALENDAR_SLOTS = {
-            '2026-12-19': [
-                { type: 'open', title: '工厂开放日 · 冬至前老坛品鉴专场', time: '14:00 - 16:30', location: '3号恒温陶坛库区', capacity: '余 6 席', notes: '现场开坛试吃180天老坛酸菜，免费领取餐饮试样礼盒。', bookable: true },
-                { type: 'schedule', title: '华东冷链专车排产装车', time: '09:00 - 12:00', location: '自动化真空包装车间', capacity: '12吨', notes: '老坛酸菜鱼专用装 2.5kg/袋 批次出库。', bookable: false }
-            ],
-            '2026-12-22': [
-                { type: 'unseal', title: '冬至大吉 · 10吨装特级老坛正式开坛', time: '08:30 - 11:30', location: '1号古法发酵区', capacity: '可锁定 3.2 吨', notes: '2026年夏收首批高山厚帮芥菜发酵满180天，酸香醇厚、脆度达标。', bookable: true }
-            ],
-            '2026-12-24': [
-                { type: 'injar', title: '高山晚秋芥菜第4批入坛封存', time: '08:00 - 17:00', location: '2号陶坛发酵车间', capacity: '预计入坛 18 吨', notes: '山泉三重清洗 + 日晒萎凋完成，搭配海盐与老母水封坛。', bookable: false }
-            ],
-            '2026-12-26': [
-                { type: 'unseal', title: '餐饮连锁专供批次开坛质检发货', time: '09:30 - 15:00', location: '无菌锁鲜灌装线', capacity: '可锁定 5 吨', notes: '酸度 1.4g/100g，亚硝酸盐未检出，支持切丝/整棵定制。', bookable: true },
-                { type: 'open', title: '周末采购商考察预约日', time: '10:00 - 12:00', location: '岁丰生态食品工业园', capacity: '余 4 组', notes: '一对一参观清洗、发酵、巴氏杀菌全流程。', bookable: true }
-            ],
-            '2026-12-29': [
-                { type: 'schedule', title: '元旦前商超零售装集中排产', time: '08:30 - 18:00', location: '智能包装车间', capacity: '3万袋', notes: '500g 家用古法整棵酸菜 & 280g 香辣酸菜丁。', bookable: false }
-            ]
-        };
-
+        const now = new Date();
         const calState = {
-            year: 2026,
-            month: 12,
-            selectedDate: '2026-12-19',
+            year: now.getFullYear(),
+            month: now.getMonth() + 1,
+            selectedDate: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
             monthMap: {},
+            calendarDaysMeta: {},
             isLive: false
         };
 
         const TYPE_META = {
             unseal: { label: '开坛发货', dot: 'bg-brand-amber', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
             injar: { label: '入坛封坛', dot: 'bg-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-            open: { label: '开放日/展会', dot: 'bg-sky-600', badge: 'bg-sky-50 text-sky-800 border-sky-200' },
+            open: { label: '开放日/参观', dot: 'bg-sky-600', badge: 'bg-sky-50 text-sky-800 border-sky-200' },
             schedule: { label: '排产计划', dot: 'bg-stone-500', badge: 'bg-stone-100 text-stone-700 border-stone-200' }
         };
 
@@ -1028,29 +1019,44 @@
             if (/开坛|出坛|unseal/i.test(text)) return 'unseal';
             if (/入坛|封坛|腌/i.test(text)) return 'injar';
             if (/开放|参观|展会|品鉴|open|visit/i.test(text)) return 'open';
-            return 'schedule';
+            return 'open';
         }
 
         function normalizeSlot(raw) {
             const type = TYPE_META[raw.type] ? raw.type : inferSlotType(raw);
-            const time = raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || '全天');
-            const remaining = raw.remainingSpots ?? raw.availableCount ?? raw.capacity;
+            const time = raw.timeRange || raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || '全天');
+            let capacityText = '开放预约';
+            if (raw.isUnlimited) {
+                capacityText = '名额充足';
+            } else if (raw.isFull) {
+                capacityText = '已约满';
+            } else if (raw.remainingPeople !== undefined && raw.remainingPeople !== null) {
+                capacityText = `余 ${raw.remainingPeople} 名额`;
+            } else if (raw.remainingSpots !== undefined && raw.remainingSpots !== null) {
+                capacityText = `余 ${raw.remainingSpots} 名额`;
+            } else if (raw.capacity !== undefined && raw.capacity !== null) {
+                capacityText = `名额 ${raw.capacity}`;
+            }
+
             return {
+                slotId: raw.slotId ?? raw.id ?? null,
                 type,
-                title: raw.title || raw.name || raw.activityName || '发酵排产预约枠',
+                title: raw.title || raw.name || raw.activityName || '预约枠',
                 time,
-                location: raw.location || raw.place || '岁丰生态发酵园区',
-                capacity: remaining !== undefined && remaining !== null ? String(remaining) : '开放预约',
-                notes: raw.notes || raw.description || raw.remark || '全程可追溯，欢迎餐饮及商超采购客户预约对接。',
-                bookable: raw.bookable !== undefined ? raw.bookable : (type === 'open' || type === 'unseal')
+                location: raw.location || raw.place || '待定',
+                capacity: capacityText,
+                notes: raw.notes || raw.description || raw.remark || '',
+                bookingUrl: raw.bookingUrl ? resolveApiUrl(raw.bookingUrl) : '',
+                bookable: !raw.isFull && !raw.isPast
             };
         }
 
         function normalizeCalendarResponse(data, fallbackMonthStr) {
             const map = {};
-            if (!data || typeof data !== 'object') return map;
+            const daysMeta = {};
+            if (!data || typeof data !== 'object') return { map, daysMeta };
 
-            const directMap = data.dateMap || data.slotsByDate || data.calendarMap || data.dailyMap;
+            const directMap = data.dailySlots || data.dateMap || data.slotsByDate || data.calendarMap || data.dailyMap;
             if (directMap && typeof directMap === 'object' && !Array.isArray(directMap)) {
                 Object.entries(directMap).forEach(([dateKey, list]) => {
                     if (Array.isArray(list) && list.length) {
@@ -1059,34 +1065,35 @@
                 });
             }
 
-            const daysArr = data.days || data.calendarDays || (Array.isArray(data) ? data : null);
+            const daysArr = data.calendar || data.days || data.calendarDays || (Array.isArray(data) ? data : null);
             if (Array.isArray(daysArr)) {
                 daysArr.forEach(d => {
                     const dateKey = d.date || d.dayDate || (d.day ? `${fallbackMonthStr}-${String(d.day).padStart(2, '0')}` : null);
+                    if (!dateKey) return;
+                    daysMeta[dateKey] = d;
                     const slots = d.slots || d.items || d.events || (d.title ? [d] : []);
-                    if (dateKey && Array.isArray(slots) && slots.length) {
+                    if (Array.isArray(slots) && slots.length && !map[dateKey]) {
                         map[dateKey] = slots.map(normalizeSlot);
                     }
                 });
             }
 
-            if (Array.isArray(data.dailySlots) && data.selectedDate) {
-                map[data.selectedDate] = data.dailySlots.map(normalizeSlot);
+            if (Array.isArray(data.selectedDateSlots) && data.selectedDate && data.selectedDateSlots.length) {
+                map[data.selectedDate] = data.selectedDateSlots.map(normalizeSlot);
             }
-            return map;
+            return { map, daysMeta };
         }
 
         function renderUpcomingUnsealCards(monthMap) {
             const container = document.getElementById('upcoming-unseal-cards');
             if (!container) return;
 
-            const today = new Date('2026-12-19T00:00:00');
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
             const upcoming = [];
             Object.entries(monthMap).sort(([a], [b]) => a.localeCompare(b)).forEach(([dateStr, slots]) => {
                 slots.forEach(s => {
-                    if (s.type === 'unseal' || s.type === 'open') {
-                        upcoming.push({ dateStr, ...s });
-                    }
+                    upcoming.push({ dateStr, ...s });
                 });
             });
 
@@ -1099,8 +1106,8 @@
             container.innerHTML = cards.map(item => {
                 const target = new Date(`${item.dateStr}T00:00:00`);
                 const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-                const countdownText = diffDays > 0 ? `距今 ${diffDays} 天` : (diffDays === 0 ? '今日进行中' : '近期批次');
-                const meta = TYPE_META[item.type] || TYPE_META.unseal;
+                const countdownText = diffDays > 0 ? `距今 ${diffDays} 天` : (diffDays === 0 ? '今日开放' : '已过日期');
+                const meta = TYPE_META[item.type] || TYPE_META.open;
                 const [, m, d] = item.dateStr.split('-');
 
                 return `
@@ -1112,16 +1119,19 @@
                             </div>
                             <div class="flex items-baseline gap-2 mb-1.5">
                                 <span class="font-serif text-2xl font-bold text-brand-dark">${Number(m)}月${Number(d)}日</span>
-                                <span class="text-xs text-gray-400">${item.time}</span>
+                                <span class="text-xs text-gray-400">${escapeHtml(item.time)}</span>
                             </div>
                             <h4 class="font-bold text-brand-dark text-base leading-snug">${escapeHtml(item.title)}</h4>
-                            <p class="text-xs text-gray-600 mt-1.5 line-clamp-2">${escapeHtml(item.notes)}</p>
+                            <p class="text-xs text-gray-500 mt-1.5">地点：${escapeHtml(item.location)}</p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs">
+                        <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs gap-2">
                             <span class="text-brand-green font-medium">${escapeHtml(item.capacity)}</span>
-                            <button type="button" onclick="bookToContact('预约 ${escapeHtml(item.dateStr)} · ${escapeHtml(item.title)}')" class="text-brand-amber font-bold hover:underline">
-                                立即预约/锁定 &rarr;
-                            </button>
+                            <div class="flex items-center gap-3">
+                                ${item.bookingUrl ? `<a href="${escapeHtml(item.bookingUrl)}" target="_blank" rel="noopener" class="text-brand-amber font-bold hover:underline">在线预约 &rarr;</a>` : ''}
+                                <button type="button" onclick="bookToContact('预约 ${escapeHtml(item.dateStr)} ${escapeHtml(item.time)} · ${escapeHtml(item.title)}')" class="text-brand-green font-medium hover:underline">
+                                    留言咨询
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1136,13 +1146,13 @@
 
             const [y, m, d] = dateStr.split('-');
             label.textContent = `${y}年${Number(m)}月${Number(d)}日`;
-            badge.textContent = slots.length ? `共 ${slots.length} 项安排` : '常规发酵养护';
+            badge.textContent = slots.length ? `共 ${slots.length} 个预约枠` : '当日无预约枠';
 
             if (!slots.length) {
                 container.innerHTML = `
                     <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand text-center">
-                        <div class="text-sm font-bold text-brand-dark mb-1">当日陶坛静置恒温发酵中</div>
-                        <p class="text-xs text-gray-500 leading-relaxed mb-4">当日暂无公开预约枠或大宗开坛计划，您仍可预约其他开放日实地考察。</p>
+                        <div class="text-sm font-bold text-brand-dark mb-1">当日暂无开放预约枠</div>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4">请选择日历上带有标记的日期查看可预约时段，或直接留言咨询定制排产。</p>
                         <button type="button" onclick="bookToContact('咨询 ${escapeHtml(dateStr)} 工厂参观或定制排产')" class="px-4 py-2 rounded-xl bg-brand-green text-white text-xs font-medium hover:bg-brand-dark transition-colors">
                             咨询当日排产/参观
                         </button>
@@ -1152,7 +1162,7 @@
             }
 
             container.innerHTML = slots.map(slot => {
-                const meta = TYPE_META[slot.type] || TYPE_META.schedule;
+                const meta = TYPE_META[slot.type] || TYPE_META.open;
                 return `
                     <div class="p-4 rounded-2xl bg-brand-cream/70 border border-brand-sand hover:border-brand-amber/60 transition-colors">
                         <div class="flex items-center justify-between gap-2 mb-2">
@@ -1164,11 +1174,16 @@
                             <span>时间：${escapeHtml(slot.time)}</span>
                             <span>地点：${escapeHtml(slot.location)}</span>
                         </div>
-                        <p class="text-xs text-gray-600 mt-2 leading-relaxed">${escapeHtml(slot.notes)}</p>
+                        ${slot.notes ? `<p class="text-xs text-gray-600 mt-2 leading-relaxed">${escapeHtml(slot.notes)}</p>` : ''}
                         ${slot.bookable ? `
-                            <div class="mt-3 pt-2.5 border-t border-brand-sand/80 flex justify-end">
-                                <button type="button" onclick="bookToContact('预约 ${escapeHtml(dateStr)} ${escapeHtml(slot.time)} · ${escapeHtml(slot.title)}')" class="px-3.5 py-1.5 rounded-lg bg-brand-amber text-white text-xs font-medium hover:bg-amber-600 transition-colors">
-                                    预约参观 / 锁定批次
+                            <div class="mt-3 pt-2.5 border-t border-brand-sand/80 flex flex-wrap items-center justify-end gap-2">
+                                ${slot.bookingUrl ? `
+                                    <a href="${escapeHtml(slot.bookingUrl)}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-brand-amber text-white text-xs font-medium hover:bg-amber-600 transition-colors">
+                                        前往在线预约
+                                    </a>
+                                ` : ''}
+                                <button type="button" onclick="bookToContact('预约 ${escapeHtml(dateStr)} ${escapeHtml(slot.time)} · ${escapeHtml(slot.title)}')" class="px-3.5 py-1.5 rounded-lg bg-brand-green text-white text-xs font-medium hover:bg-brand-dark transition-colors">
+                                    站内快速登记
                                 </button>
                             </div>
                         ` : ''}
@@ -1182,7 +1197,7 @@
             const grid = document.getElementById('cal-days-grid');
             if (!monthLabel || !grid) return;
 
-            const { year, month, selectedDate, monthMap } = calState;
+            const { year, month, selectedDate, monthMap, calendarDaysMeta } = calState;
             monthLabel.textContent = `${year}年${month}月`;
 
             const firstDayOfWeek = new Date(year, month - 1, 1).getDay();
@@ -1196,18 +1211,22 @@
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 const slots = monthMap[dateStr] || [];
+                const dayMeta = calendarDaysMeta[dateStr];
+                const hasActivity = slots.length > 0 || (dayMeta && dayMeta.slotsCount > 0);
                 const isSelected = dateStr === selectedDate;
-                const dotsHtml = slots.slice(0, 3).map(s => {
-                    const dotClass = (TYPE_META[s.type] || TYPE_META.schedule).dot;
-                    return `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>`;
-                }).join('');
+                const dotsHtml = slots.length
+                    ? slots.slice(0, 3).map(s => {
+                        const dotClass = (TYPE_META[s.type] || TYPE_META.open).dot;
+                        return `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>`;
+                    }).join('')
+                    : (dayMeta && dayMeta.available ? `<span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span>` : '');
 
                 html += `
                     <button type="button" data-date="${dateStr}"
                         class="cal-day-btn h-12 sm:h-14 rounded-xl border text-sm flex flex-col items-center justify-center gap-1 transition-all ${
                             isSelected
                                 ? 'bg-brand-dark text-white border-brand-dark shadow-md font-bold'
-                                : slots.length
+                                : hasActivity
                                     ? 'bg-brand-cream/80 border-brand-sand text-brand-dark hover:border-brand-amber font-medium'
                                     : 'bg-white border-transparent text-gray-600 hover:bg-brand-cream/60'
                         }">
@@ -1247,23 +1266,33 @@
             }
         }
 
-        async function loadCalendarMonth(year, month) {
+        async function loadCalendarMonth(year, month, useSelectedDateParam = false) {
             calState.year = year;
             calState.month = month;
             const monthStr = `${year}-${String(month).padStart(2, '0')}`;
-            if (!calState.selectedDate.startsWith(monthStr)) {
-                calState.selectedDate = `${monthStr}-01`;
-            }
+            setStatusBadge('calendar-api-status', 'loading', '同步中...');
 
             try {
-                const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/calendar?month=${encodeURIComponent(monthStr)}&date=${encodeURIComponent(calState.selectedDate)}`);
+                const query = useSelectedDateParam && calState.selectedDate
+                    ? `month=${encodeURIComponent(monthStr)}&date=${encodeURIComponent(calState.selectedDate)}`
+                    : `month=${encodeURIComponent(monthStr)}`;
+                const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/calendar?${query}`);
                 calState.isLive = true;
-                calState.monthMap = normalizeCalendarResponse(data, monthStr);
-                setStatusBadge('calendar-api-status', true);
+                const parsed = normalizeCalendarResponse(data, monthStr);
+                calState.monthMap = parsed.map;
+                calState.calendarDaysMeta = parsed.daysMeta;
+                if (data.selectedDate) {
+                    calState.selectedDate = data.selectedDate;
+                } else if (!calState.selectedDate.startsWith(monthStr)) {
+                    const firstActive = Object.keys(calState.monthMap).sort()[0];
+                    calState.selectedDate = firstActive || `${monthStr}-01`;
+                }
+                setStatusBadge('calendar-api-status', 'live', '实时 API 已同步');
             } catch {
                 calState.isLive = false;
-                calState.monthMap = year === 2026 && month === 12 ? { ...DEMO_CALENDAR_SLOTS } : {};
-                setStatusBadge('calendar-api-status', false);
+                calState.monthMap = {};
+                calState.calendarDaysMeta = {};
+                setStatusBadge('calendar-api-status', 'error', '日历接口连接失败');
             }
 
             renderUpcomingUnsealCards(calState.monthMap);
@@ -1275,105 +1304,27 @@
             document.getElementById('cal-prev-month')?.addEventListener('click', () => {
                 let y = calState.year, m = calState.month - 1;
                 if (m < 1) { m = 12; y -= 1; }
-                loadCalendarMonth(y, m);
+                calState.selectedDate = '';
+                loadCalendarMonth(y, m, false);
             });
             document.getElementById('cal-next-month')?.addEventListener('click', () => {
                 let y = calState.year, m = calState.month + 1;
                 if (m > 12) { m = 1; y += 1; }
-                loadCalendarMonth(y, m);
+                calState.selectedDate = '';
+                loadCalendarMonth(y, m, false);
             });
             document.getElementById('cal-today-btn')?.addEventListener('click', () => {
-                calState.selectedDate = '2026-12-19';
-                loadCalendarMonth(2026, 12);
+                const today = new Date();
+                calState.selectedDate = '';
+                loadCalendarMonth(today.getFullYear(), today.getMonth() + 1, false);
             });
 
-            loadCalendarMonth(2026, 12);
+            loadCalendarMonth(calState.year, calState.month, false);
         }
 
         // -------------------------------------------------------------------------
         // 6.3 工厂实况 · 鲜酿图文志（对接：/events, /images/{id}, /documents）
         // -------------------------------------------------------------------------
-        const DEMO_EVENTS = [
-            {
-                id: 101,
-                category: 'workshop',
-                categoryLabel: '车间实拍',
-                title: '180天老坛出坛抽检：亚硝酸盐未检出',
-                date: '2026-12-19',
-                time: '08:30 - 09:40',
-                location: '3号无菌质检实验室',
-                person: '质检主管 · 林工',
-                notes: '今日开坛第3批特级老坛酸菜，实测总酸 1.42g/100g，亚硝酸盐未检出（<0.5mg/kg），乳酸菌活性饱满，可直接装袋冷链直发。',
-                imageUrl: 'https://placehold.co/800x560/14261E/D49A3A?text=%E8%BD%A6%E9%97%B4%E5%AE%9E%E6%8B%8D+%C2%B7+%E8%B4%A8%E6%A3%80%E6%8A%A5%E5%91%8A%E5%8D%95'
-            },
-            {
-                id: 102,
-                category: 'base',
-                categoryLabel: '基地长势',
-                title: '北纬35°高山芥菜今晨初霜 · 菜帮厚实脆嫩',
-                date: '2026-12-18',
-                time: '06:50 - 08:15',
-                location: '1号高山生态种植基地',
-                person: '基地农艺师 · 陈师傅',
-                notes: '海拔900米种植区今晨迎来轻霜，经霜打后的大芥菜淀粉转化为天然糖分，实测菜帮厚度达 1.8cm，即将分批采收入坛。',
-                imageUrl: 'https://placehold.co/800x560/1F3F31/FAF8F4?text=%E5%9F%BA%E5%9C%B0%E9%95%BF%E5%8A%BF+%C2%B7+%E9%AB%98%E5%B1%B1%E9%9C%9C%E6%89%93%E8%8A%A5%E8%8F%9C'
-            },
-            {
-                id: 103,
-                category: 'catering',
-                categoryLabel: '餐饮应用',
-                title: '合作连锁酸菜鱼品牌“金汤老坛鱼”单店日销300份',
-                date: '2026-12-17',
-                time: '11:30 - 13:30',
-                location: '杭州合作门店后厨实拍',
-                person: '餐饮研发顾问 · 周厨',
-                notes: '采用岁丰 2.5kg 老坛酸菜鱼专用装，无需二次漂洗切配，出汤金黄透亮、久煮依然爽脆，帮助门店出餐效率提升 20%。',
-                imageUrl: 'https://placehold.co/800x560/EFE5CE/14261E?text=%E9%A4%90%E9%A5%AE%E5%BA%94%E7%94%A8+%C2%B7+%E7%88%86%E6%AC%BE%E9%87%91%E6%B1%A4%E9%85%B8%E8%8F%9C%E9%B1%BC'
-            },
-            {
-                id: 104,
-                category: 'workshop',
-                categoryLabel: '车间实拍',
-                title: '山泉三重气泡涡流清洗 · 泥沙零残留',
-                date: '2026-12-16',
-                time: '14:00 - 16:00',
-                location: '预处理自动化清洗线',
-                person: '车间班长 · 王师傅',
-                notes: '每棵鲜芥菜经过山泉水三重高压气泡翻滚清洗，再经自然晾晒萎凋去水，随后人工层层压实入坛。',
-                imageUrl: 'https://placehold.co/800x560/E6EFE9/1F3F31?text=%E8%BD%A6%E9%97%B4%E5%AE%9E%E6%8B%8D+%C2%B7+%E5%B1%B1%E6%B3%89%E6%B8%85%E6%B4%97%E5%85%A5%E5%9D%9B'
-            },
-            {
-                id: 105,
-                category: 'catering',
-                categoryLabel: '餐饮应用',
-                title: '北方饺子连锁试菜：手切酸菜丝拌馅出汁率测试',
-                date: '2026-12-15',
-                time: '15:00 - 17:00',
-                location: '岁丰餐饮应用品鉴厨房',
-                person: '产品经理 · 赵经理',
-                notes: '针对北方水饺连锁客户定制低盐脆口酸菜丝，脱水率稳定可控，包馅不破皮、口感脆爽鲜香。',
-                imageUrl: 'https://placehold.co/800x560/F5ECD7/8B5E12?text=%E9%A4%90%E9%A5%AE%E5%BA%94%E7%94%A8+%C2%B7+%E9%85%B8%E8%8F%9C%E6%B0%B4%E9%A5%BA%E5%AE%9E%E6%B5%8B'
-            },
-            {
-                id: 106,
-                category: 'base',
-                categoryLabel: '基地长势',
-                title: '土壤与灌溉水源季度农残重金属检测合格',
-                date: '2026-12-12',
-                time: '10:00 - 11:20',
-                location: '高山基地蓄水山泉站',
-                person: '第三方检测专员',
-                notes: '第三方机构现场取样检测，灌溉山泉水及土壤各项指标均符合绿色食品种植标准。',
-                imageUrl: 'https://placehold.co/800x560/EAE6DF/14261E?text=%E5%9F%BA%E5%9C%B0%E9%95%BF%E5%8A%BF+%C2%B7+%E6%B0%B4%E6%BA%90%E5%9C%9F%E5%A3%A4%E6%A3%80%E6%B5%8B'
-            }
-        ];
-
-        const DEMO_DOCUMENTS = [
-            { id: 'demo-1', name: '2026年12月第3批老坛酸菜出厂质检报告（含亚硝酸盐检测）.pdf', size: '1.2 MB', isDemo: true },
-            { id: 'demo-2', name: 'ISO22000 & HACCP 食品安全管理体系认证证书.pdf', size: '860 KB', isDemo: true },
-            { id: 'demo-3', name: '餐饮连锁大客户冷链供货及定制规格手册.pdf', size: '2.4 MB', isDemo: true }
-        ];
-
         let currentFeedEvents = [];
         let activeFeedFilter = 'all';
 
@@ -1387,69 +1338,81 @@
         function normalizeEvent(raw, idx) {
             const inferred = inferEventCategory(raw);
             const imgPath = raw.imageUrl || (raw.imageId ? `/api/public/group-activities/${API_CONFIG.activityId}/images/${raw.imageId}` : '');
+            const start = raw.eventTime || raw.startTime || '';
+            const end = raw.endTime || '';
+            const time = raw.time || (start && end ? `${start} - ${end}` : start);
             return {
                 id: raw.id ?? idx,
                 category: raw.category || inferred.category,
                 categoryLabel: raw.categoryLabel || inferred.categoryLabel,
-                title: raw.title || raw.name || '厂区实时动态记录',
-                date: raw.date || raw.eventDate || '近期',
-                time: raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || ''),
-                location: raw.location || '岁丰生态工厂',
-                person: raw.person || raw.organizer || '厂区品控团队',
-                notes: raw.notes || raw.description || '带时间戳真实记录，全程可追溯。',
-                imageUrl: imgPath ? resolveApiUrl(imgPath) : 'https://placehold.co/800x560/14261E/D49A3A?text=%E5%B2%81%E4%B8%B0%E5%B7%A5%E5%8E%82%E5%AE%9E%E6%8B%8D'
+                title: raw.title || raw.name || '厂区实时动态',
+                date: raw.eventDate || raw.date || '',
+                time,
+                location: raw.location || '',
+                person: raw.people || raw.person || raw.organizer || '',
+                notes: raw.notes || raw.description || '',
+                imageUrl: imgPath ? resolveApiUrl(imgPath) : ''
             };
         }
 
         function openLightbox(ev) {
             const modal = document.getElementById('lightbox-modal');
             if (!modal) return;
-            document.getElementById('lightbox-img').src = ev.imageUrl;
-            document.getElementById('lightbox-img').alt = ev.title;
+            const imgEl = document.getElementById('lightbox-img');
+            imgEl.src = ev.imageUrl || '';
+            imgEl.alt = ev.title;
             document.getElementById('lightbox-category').textContent = ev.categoryLabel;
-            document.getElementById('lightbox-date').textContent = `${ev.date} ${ev.time}`.trim();
-            document.getElementById('lightbox-location').textContent = `· ${ev.location}`;
+            document.getElementById('lightbox-date').textContent = [ev.date, ev.time].filter(Boolean).join(' ') || '实时同步';
+            document.getElementById('lightbox-location').textContent = ev.location ? `· ${ev.location}` : '';
             document.getElementById('lightbox-title').textContent = ev.title;
-            document.getElementById('lightbox-desc').textContent = ev.notes;
-            document.getElementById('lightbox-person').textContent = `记录/负责人：${ev.person}`;
+            document.getElementById('lightbox-desc').textContent = ev.notes || '来自厂区公开图文接口的实时记录。';
+            document.getElementById('lightbox-person').textContent = ev.person ? `记录/负责人：${ev.person}` : '岁丰工厂实时直传';
             modal.classList.remove('hidden');
         }
 
-        function renderFactoryFeed(filter = 'all') {
+        function renderFactoryFeed(filter = 'all', errorMsg = '') {
             const grid = document.getElementById('factory-feed-grid');
             if (!grid) return;
 
+            if (errorMsg) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-red-600 bg-brand-cream/40 rounded-3xl border border-brand-sand">${escapeHtml(errorMsg)}</div>`;
+                return;
+            }
+
             const filtered = filter === 'all' ? currentFeedEvents : currentFeedEvents.filter(e => e.category === filter);
             if (!filtered.length) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-gray-500">该分类暂无实况图文记录</div>`;
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-gray-500 bg-brand-cream/40 rounded-3xl border border-brand-sand">当前暂无该分类的实时图文数据</div>`;
                 return;
             }
 
             grid.innerHTML = filtered.map((ev, idx) => `
                 <article data-event-idx="${idx}" class="feed-card group bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
-                    <div class="relative aspect-[16/11] bg-brand-dark overflow-hidden">
-                        <img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(ev.title)}" loading="lazy"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="relative aspect-[16/11] bg-brand-dark overflow-hidden flex items-center justify-center">
+                        ${ev.imageUrl
+                            ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(ev.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                            : `<span class="text-xs text-gray-400">暂无图片</span>`}
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-dark/85 backdrop-blur-sm text-brand-amber text-xs font-bold">
                             ${escapeHtml(ev.categoryLabel)}
                         </span>
-                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-sm text-white text-[11px] font-mono">
-                            ${escapeHtml(ev.date)}${ev.time ? ' ' + escapeHtml(ev.time.split('-')[0].trim()) : ''}
-                        </span>
+                        ${(ev.date || ev.time) ? `
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-sm text-white text-[11px] font-mono">
+                                ${escapeHtml(ev.date)}${ev.time ? ' ' + escapeHtml(ev.time.split('-')[0].trim()) : ''}
+                            </span>
+                        ` : ''}
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="font-serif text-lg font-bold text-brand-dark leading-snug group-hover:text-brand-green transition-colors">
                                 ${escapeHtml(ev.title)}
                             </h3>
-                            <p class="text-xs sm:text-sm text-gray-600 mt-2.5 leading-relaxed line-clamp-3">
-                                ${escapeHtml(ev.notes)}
-                            </p>
+                            ${ev.notes ? `<p class="text-xs sm:text-sm text-gray-600 mt-2.5 leading-relaxed line-clamp-3">${escapeHtml(ev.notes)}</p>` : ''}
                         </div>
-                        <div class="mt-4 pt-3.5 border-t border-brand-sand flex items-center justify-between text-xs text-gray-500">
-                            <span class="truncate max-w-[60%]">地点：${escapeHtml(ev.location)}</span>
-                            <span class="text-brand-amber font-medium shrink-0">${escapeHtml(ev.person)}</span>
-                        </div>
+                        ${(ev.location || ev.person) ? `
+                            <div class="mt-4 pt-3.5 border-t border-brand-sand flex items-center justify-between text-xs text-gray-500">
+                                <span class="truncate max-w-[60%]">${ev.location ? '地点：' + escapeHtml(ev.location) : ''}</span>
+                                <span class="text-brand-amber font-medium shrink-0">${escapeHtml(ev.person)}</span>
+                            </div>
+                        ` : ''}
                     </div>
                 </article>
             `).join('');
@@ -1459,18 +1422,26 @@
             });
         }
 
-        function renderDocuments(docs) {
+        function renderDocuments(docs, errorMsg = '') {
             const container = document.getElementById('factory-documents-list');
             if (!container) return;
 
+            if (errorMsg) {
+                container.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-red-600">${escapeHtml(errorMsg)}</div>`;
+                return;
+            }
+            if (!docs.length) {
+                container.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-gray-500">当前暂无公开质检报告或档案</div>`;
+                return;
+            }
+
             container.innerHTML = docs.map(doc => {
-                const fileUrl = doc.isDemo ? '#contact' : resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${doc.id}/file`);
-                const attrs = doc.isDemo
-                    ? `onclick="event.preventDefault(); bookToContact('申请获取文件：${escapeHtml(doc.name)}');"`
-                    : `target="_blank" rel="noopener" download`;
+                const fileUrl = doc.fileUrl
+                    ? resolveApiUrl(doc.fileUrl)
+                    : resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${doc.id}/file`);
 
                 return `
-                    <a href="${escapeHtml(fileUrl)}" ${attrs}
+                    <a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" download
                         class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-brand-sand hover:border-brand-amber hover:shadow-sm transition-all group">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-10 h-10 rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center shrink-0">
@@ -1480,12 +1451,10 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="text-sm font-medium text-brand-dark truncate group-hover:text-brand-amber transition-colors">${escapeHtml(doc.name)}</div>
-                                <div class="text-xs text-gray-400 mt-0.5">${escapeHtml(doc.size || 'PDF 公开档案')}</div>
+                                <div class="text-xs text-gray-400 mt-0.5">${escapeHtml(doc.size)}</div>
                             </div>
                         </div>
-                        <span class="shrink-0 text-xs font-medium text-brand-green group-hover:text-brand-amber">
-                            ${doc.isDemo ? '索取原件' : '下载'}
-                        </span>
+                        <span class="shrink-0 text-xs font-medium text-brand-green group-hover:text-brand-amber">下载</span>
                     </a>
                 `;
             }).join('');
@@ -1513,13 +1482,14 @@
             try {
                 const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/events`);
                 const rawList = Array.isArray(data) ? data : (data.events || data.items || []);
-                currentFeedEvents = rawList.length ? rawList.map(normalizeEvent) : DEMO_EVENTS;
-                setStatusBadge('feed-api-status', rawList.length > 0);
+                currentFeedEvents = rawList.map(normalizeEvent);
+                setStatusBadge('feed-api-status', 'live', '实时 API 已同步');
+                renderFactoryFeed(activeFeedFilter);
             } catch {
-                currentFeedEvents = DEMO_EVENTS;
-                setStatusBadge('feed-api-status', false);
+                currentFeedEvents = [];
+                setStatusBadge('feed-api-status', 'error', '图文接口连接失败');
+                renderFactoryFeed(activeFeedFilter, '无法连接到厂区实时图文接口，请检查网络或接口权限设置');
             }
-            renderFactoryFeed(activeFeedFilter);
 
             // 2) 加载公开文档 API (/documents)
             try {
@@ -1527,13 +1497,13 @@
                 const rawDocs = Array.isArray(docData) ? docData : (docData.documents || docData.items || []);
                 const docs = rawDocs.map(d => ({
                     id: d.id,
-                    name: d.originalName || d.fileName || d.name || d.title || `质检档案 #${d.id}`,
-                    size: d.fileSize ? `${(d.fileSize / 1024).toFixed(0)} KB` : '点击下载原件',
-                    isDemo: false
+                    name: d.title || d.originalName || d.fileName || d.name || `公开质检档案 #${d.id}`,
+                    size: d.description || (d.fileSize ? `${(d.fileSize / 1024).toFixed(0)} KB` : (d.mimeType || '点击下载原件')),
+                    fileUrl: d.fileUrl || null
                 }));
-                renderDocuments(docs.length ? docs : DEMO_DOCUMENTS);
+                renderDocuments(docs);
             } catch {
-                renderDocuments(DEMO_DOCUMENTS);
+                renderDocuments([], '公开文档接口连接失败，请稍后重试');
             }
         }
 
