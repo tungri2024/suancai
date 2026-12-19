@@ -247,7 +247,7 @@
                 <div>
                     <div class="inline-flex items-center gap-2">
                         <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Fermentation Calendar</span>
-                        <span id="calendar-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-brand-sand text-gray-500">同步中...</span>
+                        <span id="calendar-api-status" data-state="loading" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-brand-sand text-gray-500" data-i18n="api.loading">同步中...</span>
                     </div>
                     <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2" data-i18n="cal.title">岁丰节气 · 发酵日历</h2>
                     <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="cal.desc">
@@ -369,7 +369,7 @@
             <div class="mb-8 md:mb-12 fade-in-up">
                 <div class="inline-flex items-center gap-2">
                     <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Factory Live</span>
-                    <span id="feed-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500">同步中...</span>
+                    <span id="feed-api-status" data-state="loading" class="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500" data-i18n="api.loading">同步中...</span>
                 </div>
                 <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2" data-i18n="feed.title">工厂实况 · 鲜酿图文志</h2>
                 <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="feed.desc">
@@ -655,6 +655,13 @@
                 'cal.statusBookable': '可预约',
                 'cal.statusFull': '已约满',
                 'cal.statusPast': '已结束',
+                'cal.capUnlimited': '名额充足',
+                'cal.capOpen': '开放预约',
+                'cal.capLeft': '剩余 {n} 名额',
+                'cal.capTotal': '名额 {n}',
+                'cal.allDay': '全天',
+                'cal.tbd': '待定',
+                'cal.defaultSlot': '预约时段',
                 'cal.bookOnline': '在线预约 →',
                 'cal.bookContact': '留言咨询',
                 'cal.daysLater': '距今 {n} 天',
@@ -670,11 +677,20 @@
                 'feed.desc': '拒绝“小作坊勾兑”，直连厂区质检日报、高山基地长势与合作餐厅真实应用，每一帧都带时间戳可追溯。',
                 'feed.empty': '当前暂无实时图文数据',
                 'feed.error': '无法连接到厂区实时图文接口，请检查网络或接口权限设置',
+                'feed.defaultCat': '鲜酿实况',
+                'feed.defaultTitle': '厂区实时动态',
+                'feed.noImage': '暂无图片',
+                'feed.locPrefix': '地点：',
+                'feed.lbSync': '实时同步',
+                'feed.lbDesc': '来自厂区公开图文接口的实时记录。',
+                'feed.lbPerson': '记录/负责人：',
+                'feed.lbDirect': '岁丰工厂实时直传',
                 'gallery.title': '工厂实景图集',
                 'gallery.hint': '点击图片可放大查看',
                 'docs.title': '档案',
                 'docs.hint': '点击即可下载原件留档',
                 'docs.download': '下载',
+                'docs.itemDefault': '公开档案 #{id}',
                 'docs.empty': '当前暂无公开档案',
                 'docs.error': '公开文档接口连接失败，请稍后重试',
                 'proc.title': '六道古法工序 · 慢酿自然之味',
@@ -743,6 +759,13 @@
                 'cal.statusBookable': '予約可',
                 'cal.statusFull': '満員',
                 'cal.statusPast': '終了',
+                'cal.capUnlimited': '定員なし',
+                'cal.capOpen': '予約受付中',
+                'cal.capLeft': '残り {n} 名',
+                'cal.capTotal': '定員 {n}',
+                'cal.allDay': '終日',
+                'cal.tbd': '未定',
+                'cal.defaultSlot': '予約枠',
                 'cal.bookOnline': 'オンライン予約 →',
                 'cal.bookContact': 'お問い合わせ',
                 'cal.daysLater': 'あと {n} 日',
@@ -758,11 +781,20 @@
                 'feed.desc': '品質検査日報、高原農場の生育状況、導入飲食店の活用事例までタイムスタンプ付きで毎日公開。',
                 'feed.empty': '現在、現場レポートはありません',
                 'feed.error': '現場レポートAPIに接続できませんでした',
+                'feed.defaultCat': '工場ライブ',
+                'feed.defaultTitle': '工場最新レポート',
+                'feed.noImage': '画像なし',
+                'feed.locPrefix': '場所：',
+                'feed.lbSync': 'リアルタイム同期',
+                'feed.lbDesc': '工場公開APIからの最新レポートです。',
+                'feed.lbPerson': '担当：',
+                'feed.lbDirect': '歳豊工場直送レポート',
                 'gallery.title': '工場写真ギャラリー',
                 'gallery.hint': 'クリックで拡大表示',
                 'docs.title': 'アーカイブ',
                 'docs.hint': 'クリックして原本をダウンロード',
                 'docs.download': 'ダウンロード',
+                'docs.itemDefault': '公開アーカイブ #{id}',
                 'docs.empty': '現在公開中のアーカイブはありません',
                 'docs.error': 'アーカイブAPIに接続できませんでした',
                 'proc.title': '伝統の6工程 · 自然の恵みを醸す',
@@ -831,6 +863,13 @@
                 'cal.statusBookable': 'Available',
                 'cal.statusFull': 'Full',
                 'cal.statusPast': 'Ended',
+                'cal.capUnlimited': 'Unlimited',
+                'cal.capOpen': 'Open for Booking',
+                'cal.capLeft': '{n} spots left',
+                'cal.capTotal': 'Capacity {n}',
+                'cal.allDay': 'All Day',
+                'cal.tbd': 'TBD',
+                'cal.defaultSlot': 'Booking Slot',
                 'cal.bookOnline': 'Book Online →',
                 'cal.bookContact': 'Inquire',
                 'cal.daysLater': 'In {n} days',
@@ -846,11 +885,20 @@
                 'feed.desc': 'Direct from our QC lab, highland farms, and partner restaurants—every update is timestamped and traceable.',
                 'feed.empty': 'No live feed items available',
                 'feed.error': 'Unable to connect to live feed API',
+                'feed.defaultCat': 'Factory Live',
+                'feed.defaultTitle': 'Factory Live Update',
+                'feed.noImage': 'No Image',
+                'feed.locPrefix': 'Location: ',
+                'feed.lbSync': 'Live Synced',
+                'feed.lbDesc': 'Real-time update from the factory public API.',
+                'feed.lbPerson': 'Contact: ',
+                'feed.lbDirect': 'Direct from Suifeng Factory',
                 'gallery.title': 'Factory Photo Gallery',
                 'gallery.hint': 'Click any photo to enlarge',
                 'docs.title': 'Archives',
                 'docs.hint': 'Click to download original files',
                 'docs.download': 'Download',
+                'docs.itemDefault': 'Public Archive #{id}',
                 'docs.empty': 'No public archives available',
                 'docs.error': 'Failed to connect to archives API',
                 'proc.title': 'Six Traditional Steps',
@@ -936,6 +984,13 @@
                     ? 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white'
                     : 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white';
             });
+
+            ['calendar-api-status', 'feed-api-status'].forEach(id => {
+                const badgeEl = document.getElementById(id);
+                if (badgeEl && badgeEl.dataset.state && typeof setStatusBadge === 'function') {
+                    setStatusBadge(id, badgeEl.dataset.state);
+                }
+            });
         }
 
         function setLanguage(lang) {
@@ -948,6 +1003,7 @@
                 renderCalendarGrid();
             }
             if (typeof renderFactoryFeed === 'function') renderFactoryFeed();
+            if (typeof renderFactoryGallery === 'function') renderFactoryGallery();
             if (typeof lastNotices !== 'undefined') renderNotices(lastNotices, lastNoticesError ? t('notice.error') : t('notice.empty'));
             if (typeof lastDocs !== 'undefined') renderDocuments(lastDocs, lastDocsError ? t('docs.error') : '');
         }
@@ -997,7 +1053,7 @@
         const API_CONFIG = {
             baseUrl: (urlParams.get('apiBase') || 'https://fujimirv.jptungri.shop').replace(/\/$/, ''),
             activityId: urlParams.get('activityId') || '43',
-            timeoutMs: 2500
+            timeoutMs: 4500
         };
 
         function resolveApiUrl(path) {
@@ -1039,6 +1095,7 @@
         function setStatusBadge(elId, state) {
             const el = document.getElementById(elId);
             if (!el) return;
+            el.dataset.state = state;
             if (state === 'live') {
                 el.textContent = t('api.live');
                 el.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium';
@@ -1177,37 +1234,35 @@
         };
 
         function normalizeSlot(raw) {
-            const time = raw.timeRange || raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || '全天');
-            let capacityText = '开放预约';
-            if (raw.isUnlimited) {
-                capacityText = '名额充足';
-            } else if (raw.isFull) {
-                capacityText = '已约满';
-            } else if (raw.remainingPeople !== undefined && raw.remainingPeople !== null) {
-                capacityText = `余 ${raw.remainingPeople} 名额`;
-            } else if (raw.remainingSpots !== undefined && raw.remainingSpots !== null) {
-                capacityText = `余 ${raw.remainingSpots} 名额`;
-            } else if (raw.capacity !== undefined && raw.capacity !== null) {
-                capacityText = `名额 ${raw.capacity}`;
-            }
-
-            const statusLabel = raw.isPast ? '已结束' : (raw.isFull ? '已约满' : '可预约');
+            const time = raw.timeRange || raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || '');
+            const statusKey = raw.isPast ? 'cal.statusPast' : (raw.isFull ? 'cal.statusFull' : 'cal.statusBookable');
             const badgeClass = raw.isPast
                 ? 'bg-stone-100 text-stone-600 border-stone-200'
                 : (raw.isFull ? 'bg-red-50 text-red-700 border-red-200' : 'bg-amber-50 text-amber-800 border-amber-200');
 
             return {
                 slotId: raw.slotId ?? raw.id ?? null,
-                statusLabel,
+                statusKey,
                 badgeClass,
-                title: raw.title || raw.name || raw.activityName || '预约枠',
+                isUnlimited: !!raw.isUnlimited,
+                isFull: !!raw.isFull,
+                remainingPeople: raw.remainingPeople ?? raw.remainingSpots ?? null,
+                rawCapacity: raw.capacity ?? null,
+                title: raw.title || raw.name || raw.activityName || '',
                 time,
-                location: raw.location || raw.place || '待定',
-                capacity: capacityText,
+                location: raw.location || raw.place || '',
                 notes: raw.notes || raw.description || raw.remark || '',
                 bookingUrl: raw.bookingUrl ? resolveApiUrl(raw.bookingUrl) : '',
                 bookable: !raw.isFull && !raw.isPast
             };
+        }
+
+        function getSlotCapacityText(slot) {
+            if (slot.isUnlimited) return t('cal.capUnlimited');
+            if (slot.isFull) return t('cal.statusFull');
+            if (slot.remainingPeople !== null && slot.remainingPeople !== undefined) return t('cal.capLeft', { n: slot.remainingPeople });
+            if (slot.rawCapacity !== null && slot.rawCapacity !== undefined) return t('cal.capTotal', { n: slot.rawCapacity });
+            return t('cal.capOpen');
         }
 
         function normalizeCalendarResponse(data, fallbackMonthStr) {
@@ -1262,39 +1317,52 @@
                 return;
             }
 
-            container.innerHTML = cards.map(item => {
+            container.innerHTML = cards.map((item, idx) => {
                 const target = new Date(`${item.dateStr}T00:00:00`);
                 const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
                 const countdownText = diffDays > 0 ? t('cal.daysLater', { n: diffDays }) : (diffDays === 0 ? t('cal.todayOpen') : t('cal.pastDate'));
                 const [, m, d] = item.dateStr.split('-');
-                const statusText = item.statusLabel === '已结束' ? t('cal.statusPast') : (item.statusLabel === '已约满' ? t('cal.statusFull') : t('cal.statusBookable'));
+                const statusText = t(item.statusKey || 'cal.statusBookable');
+                const displayTime = item.time || t('cal.allDay');
+                const displayTitle = item.title || t('cal.defaultSlot');
+                const displayLoc = item.location || t('cal.tbd');
+                const capacityText = getSlotCapacityText(item);
 
                 return `
                     <div class="bg-white rounded-2xl border border-brand-sand p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${item.badgeClass}">${statusText}</span>
-                                <span class="text-xs font-bold text-brand-amber bg-brand-amber/10 px-2.5 py-1 rounded-full">${countdownText}</span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${item.badgeClass}">${escapeHtml(statusText)}</span>
+                                <span class="text-xs font-bold text-brand-amber bg-brand-amber/10 px-2.5 py-1 rounded-full">${escapeHtml(countdownText)}</span>
                             </div>
                             <div class="flex items-baseline gap-2 mb-1.5">
                                 <span class="font-serif text-2xl font-bold text-brand-dark">${formatShortDate(m, d)}</span>
-                                <span class="text-xs text-gray-400">${escapeHtml(item.time)}</span>
+                                <span class="text-xs text-gray-400">${escapeHtml(displayTime)}</span>
                             </div>
-                            <h4 class="font-bold text-brand-dark text-base leading-snug">${escapeHtml(item.title)}</h4>
-                            <p class="text-xs text-gray-500 mt-1.5">${escapeHtml(item.location)}</p>
+                            <h4 class="font-bold text-brand-dark text-base leading-snug">${escapeHtml(displayTitle)}</h4>
+                            <p class="text-xs text-gray-500 mt-1.5">${escapeHtml(displayLoc)}</p>
                         </div>
                         <div class="mt-4 pt-3 border-t border-brand-sand flex items-center justify-between text-xs gap-2">
-                            <span class="text-brand-green font-medium">${escapeHtml(item.capacity)}</span>
+                            <span class="text-brand-green font-medium">${escapeHtml(capacityText)}</span>
                             <div class="flex items-center gap-3">
-                                ${item.bookingUrl ? `<a href="${escapeHtml(item.bookingUrl)}" target="_blank" rel="noopener" class="text-brand-amber font-bold hover:underline">${t('cal.bookOnline')}</a>` : ''}
-                                <button type="button" onclick="bookToContact('${escapeHtml(item.dateStr)} ${escapeHtml(item.time)} · ${escapeHtml(item.title)}')" class="text-brand-green font-medium hover:underline">
-                                    ${t('cal.bookContact')}
+                                ${item.bookingUrl ? `<a href="${escapeHtml(item.bookingUrl)}" target="_blank" rel="noopener" class="text-brand-amber font-bold hover:underline">${escapeHtml(t('cal.bookOnline'))}</a>` : ''}
+                                <button type="button" data-card-idx="${idx}" class="upcoming-book-btn text-brand-green font-medium hover:underline">
+                                    ${escapeHtml(t('cal.bookContact'))}
                                 </button>
                             </div>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            container.querySelectorAll('.upcoming-book-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = cards[Number(btn.getAttribute('data-card-idx'))];
+                    if (item) {
+                        bookToContact(`${item.dateStr} ${item.time || t('cal.allDay')} · ${item.title || t('cal.defaultSlot')}`);
+                    }
+                });
+            });
         }
 
         function renderCalendarGrid() {
@@ -1448,8 +1516,8 @@
             const time = raw.time || (start && end ? `${start} - ${end}` : start);
             return {
                 id: raw.id ?? idx,
-                categoryLabel: raw.categoryLabel || raw.category || '鲜酿实况',
-                title: raw.title || raw.name || '厂区实时动态',
+                rawCategory: raw.categoryLabel || raw.category || '',
+                rawTitle: raw.title || raw.name || '',
                 date: raw.eventDate || raw.date || '',
                 time,
                 location: raw.location || '',
@@ -1463,14 +1531,16 @@
             const modal = document.getElementById('lightbox-modal');
             if (!modal) return;
             const imgEl = document.getElementById('lightbox-img');
+            const title = ev.isGallery ? `${t('gallery.title')} #${ev.galleryIdx + 1}` : (ev.rawTitle || t('feed.defaultTitle'));
+            const categoryLabel = ev.isGallery ? t('gallery.title') : (ev.rawCategory || t('feed.defaultCat'));
             imgEl.src = ev.imageUrl || '';
-            imgEl.alt = ev.title;
-            document.getElementById('lightbox-category').textContent = ev.categoryLabel;
-            document.getElementById('lightbox-date').textContent = [ev.date, ev.time].filter(Boolean).join(' ') || '实时同步';
+            imgEl.alt = title;
+            document.getElementById('lightbox-category').textContent = categoryLabel;
+            document.getElementById('lightbox-date').textContent = [ev.date, ev.time].filter(Boolean).join(' ') || t('feed.lbSync');
             document.getElementById('lightbox-location').textContent = ev.location ? `· ${ev.location}` : '';
-            document.getElementById('lightbox-title').textContent = ev.title;
-            document.getElementById('lightbox-desc').textContent = ev.notes || '来自厂区公开图文接口的实时记录。';
-            document.getElementById('lightbox-person').textContent = ev.person ? `记录/负责人：${ev.person}` : '岁丰工厂实时直传';
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-desc').textContent = ev.notes || t('feed.lbDesc');
+            document.getElementById('lightbox-person').textContent = ev.person ? `${t('feed.lbPerson')}${ev.person}` : t('feed.lbDirect');
             modal.classList.remove('hidden');
         }
 
@@ -1488,14 +1558,17 @@
                 return;
             }
 
-            grid.innerHTML = currentFeedEvents.map((ev, idx) => `
+            grid.innerHTML = currentFeedEvents.map((ev, idx) => {
+                const catLabel = ev.rawCategory || t('feed.defaultCat');
+                const title = ev.rawTitle || t('feed.defaultTitle');
+                return `
                 <article data-event-idx="${idx}" class="feed-card group bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
                     <div class="relative aspect-[16/11] bg-brand-dark overflow-hidden flex items-center justify-center">
                         ${ev.imageUrl
-                            ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(ev.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
-                            : `<span class="text-xs text-gray-400">暂无图片</span>`}
+                            ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                            : `<span class="text-xs text-gray-400">${escapeHtml(t('feed.noImage'))}</span>`}
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-dark/85 backdrop-blur-sm text-brand-amber text-xs font-bold">
-                            ${escapeHtml(ev.categoryLabel)}
+                            ${escapeHtml(catLabel)}
                         </span>
                         ${(ev.date || ev.time) ? `
                             <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-sm text-white text-[11px] font-mono">
@@ -1506,19 +1579,20 @@
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="font-serif text-lg font-bold text-brand-dark leading-snug group-hover:text-brand-green transition-colors">
-                                ${escapeHtml(ev.title)}
+                                ${escapeHtml(title)}
                             </h3>
                             ${ev.notes ? `<p class="text-xs sm:text-sm text-gray-600 mt-2.5 leading-relaxed line-clamp-3">${escapeHtml(ev.notes)}</p>` : ''}
                         </div>
                         ${(ev.location || ev.person) ? `
                             <div class="mt-4 pt-3.5 border-t border-brand-sand flex items-center justify-between text-xs text-gray-500">
-                                <span class="truncate max-w-[60%]">${ev.location ? '地点：' + escapeHtml(ev.location) : ''}</span>
+                                <span class="truncate max-w-[60%]">${ev.location ? escapeHtml(t('feed.locPrefix') + ev.location) : ''}</span>
                                 <span class="text-brand-amber font-medium shrink-0">${escapeHtml(ev.person)}</span>
                             </div>
                         ` : ''}
                     </div>
                 </article>
-            `).join('');
+            `;
+            }).join('');
 
             grid.querySelectorAll('.feed-card').forEach((card, i) => {
                 card.addEventListener('click', () => openLightbox(currentFeedEvents[i]));
@@ -1577,15 +1651,18 @@
             }
             card.classList.remove('hidden');
 
-            grid.innerHTML = currentGalleryImages.map((img, idx) => `
+            grid.innerHTML = currentGalleryImages.map((img, idx) => {
+                const label = `${t('gallery.title')} #${idx + 1}`;
+                return `
                 <div data-gallery-idx="${idx}" class="gallery-item group relative aspect-[4/3] rounded-2xl overflow-hidden bg-brand-dark border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
-                    <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(img.title)}" loading="lazy"
+                    <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(label)}" loading="lazy"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-                        <div class="text-xs text-white font-medium truncate">${escapeHtml(img.title)}</div>
+                        <div class="text-xs text-white font-medium truncate">${escapeHtml(label)}</div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
 
             grid.querySelectorAll('.gallery-item').forEach((item, i) => {
                 item.addEventListener('click', () => openLightbox(currentGalleryImages[i]));
@@ -1658,8 +1735,8 @@
                         const path = item.imageUrl || item.publicUrl || item.url || (imgId ? `/api/public/group-activities/${API_CONFIG.activityId}/images/${imgId}` : '');
                         return {
                             id: imgId ?? idx,
-                            categoryLabel: t('gallery.title'),
-                            title: item.title || `${t('gallery.title')} #${idx + 1}`,
+                            isGallery: true,
+                            galleryIdx: idx,
                             date: '',
                             time: '',
                             location: '',
@@ -1687,7 +1764,7 @@
                     const rawDocs = Array.isArray(docData) ? docData : (docData.documents || docData.items || []);
                     const docs = rawDocs.map(d => ({
                         id: d.id,
-                        name: d.title || d.originalName || d.fileName || d.name || `#${d.id}`,
+                        name: d.title || d.originalName || d.fileName || d.name || t('docs.itemDefault', { id: d.id }),
                         size: d.description || (d.fileSize ? `${(d.fileSize / 1024).toFixed(0)} KB` : (d.mimeType || 'PDF')),
                         fileUrl: d.fileUrl || null
                     }));
