@@ -6,7 +6,9 @@
     <title>中山市创发食品加工厂 - 酸菜、咸菜、酸萝卜、酸笋、芽菜专业生产加工</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts 中文字体 -->
+    <!-- 预连接字体与工厂 API 域名，加速首屏 TLS 握手 -->
+    <link rel="preconnect" href="https://fujimirv.jptungri.shop" crossorigin>
+    <link rel="dns-prefetch" href="https://fujimirv.jptungri.shop">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -72,10 +74,44 @@
         .ticker-track {
             display: flex;
             width: max-content;
-            animation: ticker-scroll 36s linear infinite;
+            animation: ticker-scroll 18s linear infinite;
         }
         .ticker-track:hover {
             animation-play-state: paused;
+        }
+        /* 骨架屏扫光动画 (Shimmer) */
+        @keyframes shimmer-sweep {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer {
+            background: linear-gradient(110deg, #EAE3D2 25%, #FAF8F4 45%, #EAE3D2 65%);
+            background-size: 200% 100%;
+            animation: shimmer-sweep 1.4s ease-in-out infinite;
+        }
+        .shimmer-dark {
+            background: linear-gradient(110deg, #14261E 25%, #1F3F31 45%, #14261E 65%);
+            background-size: 200% 100%;
+            animation: shimmer-sweep 1.4s ease-in-out infinite;
+        }
+        /* API 卡片交错入场动画 */
+        @keyframes card-enter {
+            0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .card-enter {
+            opacity: 0;
+            animation: card-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        /* 图片加载平滑淡入 */
+        .img-reveal {
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.45s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .img-reveal.is-loaded {
+            opacity: 1;
+            transform: scale(1);
         }
     </style>
 </head>
@@ -114,13 +150,10 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- 品牌 Logo -->
-                <a href="#home" class="flex items-center space-x-2.5 group">
-                    <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-brand-amber flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                        <span class="font-serif font-bold text-white text-lg md:text-xl">创</span>
-                    </div>
+                <!-- 品牌名称 -->
+                <a href="#home" class="flex items-center group">
                     <div class="flex flex-col">
-                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none" data-i18n="brand.name">中山市创发食品加工厂</span>
+                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none group-hover:text-brand-amber transition-colors" data-i18n="brand.name">中山市创发食品加工厂</span>
                         <span class="text-[10px] tracking-widest opacity-80 mt-0.5">EST. 2023.10.07</span>
                     </div>
                 </a>
@@ -136,11 +169,34 @@
                         </a>
                     </nav>
 
-                    <!-- Header 语言切换器 -->
-                    <div class="inline-flex items-center rounded-full bg-white/10 border border-white/20 p-0.5 text-[11px] sm:text-xs" role="group" aria-label="Language switcher">
-                        <button type="button" data-lang="zh" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white">中文</button>
-                        <button type="button" data-lang="ja" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">日本語</button>
-                        <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">EN</button>
+                    <!-- Header 语言切换器 (国旗图标) -->
+                    <div class="inline-flex items-center gap-0.5 rounded-full bg-white/10 border border-white/20 p-1" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="zh" title="中文" aria-label="中文" class="lang-btn p-1.5 rounded-full transition-all bg-brand-amber text-white">
+                            <svg class="w-5 h-3.5 rounded-[2px] shadow-xs" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="30" height="20" fill="#DE2910"/>
+                                <polygon points="5,2.5 5.9,5.3 8.8,5.3 6.5,7 7.4,9.8 5,8.1 2.6,9.8 3.5,7 1.2,5.3 4.1,5.3" fill="#FFDE00"/>
+                                <circle cx="10.5" cy="2.5" r="0.7" fill="#FFDE00"/>
+                                <circle cx="12" cy="4.2" r="0.7" fill="#FFDE00"/>
+                                <circle cx="12" cy="6.6" r="0.7" fill="#FFDE00"/>
+                                <circle cx="10.5" cy="8.3" r="0.7" fill="#FFDE00"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-lang="ja" title="日本語" aria-label="日本語" class="lang-btn p-1.5 rounded-full transition-all opacity-75 hover:opacity-100">
+                            <svg class="w-5 h-3.5 rounded-[2px] shadow-xs" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="30" height="20" fill="#FFFFFF"/>
+                                <circle cx="15" cy="10" r="5.5" fill="#BC002D"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-lang="en" title="English" aria-label="English" class="lang-btn p-1.5 rounded-full transition-all opacity-75 hover:opacity-100">
+                            <svg class="w-5 h-3.5 rounded-[2px] shadow-xs" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="30" height="20" fill="#B22234"/>
+                                <path d="M0 3.1h30M0 6.2h30M0 9.3h30M0 12.4h30M0 15.5h30M0 18.6h30" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <rect width="13" height="10.8" fill="#3C3B6E"/>
+                                <circle cx="3" cy="2.7" r="0.6" fill="#FFFFFF"/><circle cx="6.5" cy="2.7" r="0.6" fill="#FFFFFF"/><circle cx="10" cy="2.7" r="0.6" fill="#FFFFFF"/>
+                                <circle cx="4.7" cy="5.4" r="0.6" fill="#FFFFFF"/><circle cx="8.3" cy="5.4" r="0.6" fill="#FFFFFF"/>
+                                <circle cx="3" cy="8.1" r="0.6" fill="#FFFFFF"/><circle cx="6.5" cy="8.1" r="0.6" fill="#FFFFFF"/><circle cx="10" cy="8.1" r="0.6" fill="#FFFFFF"/>
+                            </svg>
+                        </button>
                     </div>
 
                     <!-- 手机端汉堡菜单按钮 -->
@@ -980,8 +1036,8 @@
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 const active = btn.getAttribute('data-lang') === currentLang;
                 btn.className = active
-                    ? 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white'
-                    : 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white';
+                    ? 'lang-btn p-1.5 rounded-full transition-all bg-brand-amber ring-2 ring-brand-amber/60'
+                    : 'lang-btn p-1.5 rounded-full transition-all opacity-70 hover:opacity-100';
             });
 
             ['calendar-api-status', 'feed-api-status'].forEach(id => {
@@ -1061,7 +1117,37 @@
             return `${API_CONFIG.baseUrl}${path.startsWith('/') ? '' : '/'}${path}`;
         }
 
-        async function fetchApiJson(path) {
+        const API_CACHE_TTL_MS = 120000;
+
+        function getCachedApi(path) {
+            try {
+                const raw = sessionStorage.getItem(`cf_api_${API_CONFIG.baseUrl}_${path}`);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (Date.now() - parsed.ts > API_CACHE_TTL_MS) return null;
+                return parsed.data;
+            } catch {
+                return null;
+            }
+        }
+
+        function setCachedApi(path, data) {
+            try {
+                sessionStorage.setItem(`cf_api_${API_CONFIG.baseUrl}_${path}`, JSON.stringify({ ts: Date.now(), data }));
+            } catch {
+                // ignore storage quota errors
+            }
+        }
+
+        async function fetchApiJson(path, { useCache = true } = {}) {
+            if (useCache) {
+                const cached = getCachedApi(path);
+                if (cached !== null) {
+                    // 后台静默刷新缓存，当前立即返回
+                    fetchApiJson(path, { useCache: false }).catch(() => {});
+                    return cached;
+                }
+            }
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs);
             try {
@@ -1072,14 +1158,29 @@
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const text = await res.text();
+                let parsed;
                 try {
-                    return JSON.parse(text);
+                    parsed = JSON.parse(text);
                 } catch {
-                    return text;
+                    parsed = text;
                 }
+                setCachedApi(path, parsed);
+                return parsed;
             } finally {
                 clearTimeout(timer);
             }
+        }
+
+        function bindImageReveal(container) {
+            if (!container) return;
+            container.querySelectorAll('img.img-reveal').forEach(img => {
+                if (img.complete && img.naturalWidth > 0) {
+                    img.classList.add('is-loaded');
+                } else {
+                    img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+                    img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
+                }
+            });
         }
 
         function escapeHtml(str) {
@@ -1125,7 +1226,7 @@
         // -------------------------------------------------------------------------
         // 6.1 顶部实时广播条（对接：GET /api/public/group-activities/{id}/notice）
         // -------------------------------------------------------------------------
-        function parseNoticeLine(line, defaultTag = '实时公告', time = '实时更新') {
+        function parseNoticeLine(line, defaultTag = '', time = '实时更新') {
             const trimmed = String(line || '').trim();
             if (!trimmed) return null;
             const match = trimmed.match(/^【([^】]+)】\s*(.+)$/);
@@ -1143,7 +1244,7 @@
             if (Array.isArray(data)) {
                 return data.flatMap(item => typeof item === 'string'
                     ? [parseNoticeLine(item)].filter(Boolean)
-                    : [parseNoticeLine(item.content || item.notice || item.message || item.title, item.tag || item.type || '实时公告', item.updatedAt || item.date || '实时更新')].filter(Boolean)
+                    : [parseNoticeLine(item.content || item.notice || item.message || item.title, item.tag || item.type || '', item.updatedAt || item.date || '实时更新')].filter(Boolean)
                 );
             }
             const raw = data.notices || data.items;
@@ -1151,7 +1252,7 @@
             const singleText = data.notice || data.content || data.message || data.title;
             if (singleText) {
                 const time = data.updatedAt ? String(data.updatedAt).slice(0, 16).replace('T', ' ') : '实时更新';
-                return String(singleText).split(/\r?\n/).map(l => parseNoticeLine(l, data.tag || '实时公告', time)).filter(Boolean);
+                return String(singleText).split(/\r?\n/).map(l => parseNoticeLine(l, data.tag || '', time)).filter(Boolean);
             }
             return [];
         }
@@ -1171,7 +1272,7 @@
 
             const itemsHtml = notices.map(n => `
                 <span class="inline-flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-brand-amber/20 text-brand-amber font-bold text-[11px]">【${escapeHtml(n.tag)}】</span>
+                    ${n.tag ? `<span class="px-2 py-0.5 rounded bg-brand-amber/20 text-brand-amber font-bold text-[11px]">【${escapeHtml(n.tag)}】</span>` : ''}
                     <span>${escapeHtml(n.text)}</span>
                 </span>
             `).join('<span class="text-white/25">•</span>');
@@ -1182,7 +1283,7 @@
             modalBody.innerHTML = notices.map(n => `
                 <div class="p-4 rounded-2xl bg-brand-cream border border-brand-sand">
                     <div class="flex items-center justify-between text-xs mb-1.5">
-                        <span class="px-2.5 py-0.5 rounded-full bg-brand-amber/15 text-brand-amber font-bold">【${escapeHtml(n.tag)}】</span>
+                        ${n.tag ? `<span class="px-2.5 py-0.5 rounded-full bg-brand-amber/15 text-brand-amber font-bold">【${escapeHtml(n.tag)}】</span>` : `<span></span>`}
                         <span class="text-gray-400">${escapeHtml(n.time)}</span>
                     </div>
                     <p class="text-sm text-brand-dark leading-relaxed">${escapeHtml(n.text)}</p>
@@ -1326,7 +1427,7 @@
                 const capacityText = getSlotCapacityText(item);
 
                 return `
-                    <div class="bg-white rounded-2xl border border-brand-sand p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div class="card-enter bg-white rounded-2xl border border-brand-sand p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" style="animation-delay: ${idx * 70}ms">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${item.badgeClass}">${escapeHtml(statusText)}</span>
@@ -1442,7 +1543,7 @@
                 upcoming.classList.add('hidden');
             }
             if (grid) {
-                grid.innerHTML = Array.from({ length: 35 }, () => `<div class="h-16 sm:h-20 rounded-xl bg-brand-cream/70 animate-pulse"></div>`).join('');
+                grid.innerHTML = Array.from({ length: 35 }, () => `<div class="h-16 sm:h-20 rounded-xl shimmer opacity-60"></div>`).join('');
             }
         }
 
@@ -1562,10 +1663,10 @@
                 const catLabel = ev.rawCategory || t('feed.defaultCat');
                 const title = ev.rawTitle || t('feed.defaultTitle');
                 return `
-                <article data-event-idx="${idx}" class="feed-card group bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
-                    <div class="relative aspect-[16/11] bg-brand-dark overflow-hidden flex items-center justify-center">
+                <article data-event-idx="${idx}" style="animation-delay: ${idx * 80}ms" class="feed-card card-enter group bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+                    <div class="relative aspect-[16/11] shimmer-dark overflow-hidden flex items-center justify-center">
                         ${ev.imageUrl
-                            ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                            ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(title)}" decoding="async" ${idx < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} class="img-reveal w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
                             : `<span class="text-xs text-gray-400">${escapeHtml(t('feed.noImage'))}</span>`}
                         <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-dark/85 backdrop-blur-sm text-brand-amber text-xs font-bold">
                             ${escapeHtml(catLabel)}
@@ -1597,6 +1698,7 @@
             grid.querySelectorAll('.feed-card').forEach((card, i) => {
                 card.addEventListener('click', () => openLightbox(currentFeedEvents[i]));
             });
+            bindImageReveal(grid);
         }
 
         function renderDocuments(docs, errorMsg = '') {
@@ -1654,9 +1756,9 @@
             grid.innerHTML = currentGalleryImages.map((img, idx) => {
                 const label = `${t('gallery.title')} #${idx + 1}`;
                 return `
-                <div data-gallery-idx="${idx}" class="gallery-item group relative aspect-[4/3] rounded-2xl overflow-hidden bg-brand-dark border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
-                    <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(label)}" loading="lazy"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div data-gallery-idx="${idx}" style="animation-delay: ${idx * 65}ms" class="gallery-item card-enter group relative aspect-[4/3] rounded-2xl overflow-hidden shimmer-dark border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(label)}" decoding="async" ${idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"'}
+                        class="img-reveal w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                         <div class="text-xs text-white font-medium truncate">${escapeHtml(label)}</div>
                     </div>
@@ -1667,6 +1769,7 @@
             grid.querySelectorAll('.gallery-item').forEach((item, i) => {
                 item.addEventListener('click', () => openLightbox(currentGalleryImages[i]));
             });
+            bindImageReveal(grid);
         }
 
         function renderFeedLoading() {
@@ -1675,24 +1778,24 @@
             const docs = document.getElementById('factory-documents-list');
             if (grid) {
                 grid.innerHTML = [1, 2, 3].map(() => `
-                    <div class="bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand animate-pulse">
-                        <div class="aspect-[16/11] bg-brand-sand/70"></div>
+                    <div class="bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand">
+                        <div class="aspect-[16/11] shimmer"></div>
                         <div class="p-6 space-y-3">
-                            <div class="h-5 w-3/4 bg-brand-sand/80 rounded"></div>
-                            <div class="h-3.5 w-full bg-brand-sand/60 rounded"></div>
-                            <div class="h-3.5 w-2/3 bg-brand-sand/50 rounded"></div>
+                            <div class="h-5 w-3/4 shimmer rounded-lg"></div>
+                            <div class="h-3.5 w-full shimmer rounded"></div>
+                            <div class="h-3.5 w-2/3 shimmer rounded"></div>
                         </div>
                     </div>
                 `).join('');
             }
             if (gallery) {
                 gallery.innerHTML = [1, 2, 3, 4].map(() => `
-                    <div class="aspect-[4/3] rounded-2xl bg-brand-sand/60 animate-pulse"></div>
+                    <div class="aspect-[4/3] rounded-2xl shimmer"></div>
                 `).join('');
             }
             if (docs) {
                 docs.innerHTML = [1, 2, 3].map(() => `
-                    <div class="h-16 rounded-2xl bg-white border border-brand-sand animate-pulse"></div>
+                    <div class="h-16 rounded-2xl shimmer border border-brand-sand"></div>
                 `).join('');
             }
         }

@@ -49,12 +49,9 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md text-white shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
-                <a href="index.html" class="flex items-center space-x-2.5 group">
-                    <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-brand-amber flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                        <span class="font-serif font-bold text-white text-lg md:text-xl">创</span>
-                    </div>
+                <a href="index.html" class="flex items-center group">
                     <div class="flex flex-col">
-                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none" data-i18n="brand.name">中山市创发食品加工厂</span>
+                        <span class="font-serif font-bold text-lg md:text-xl tracking-wider leading-none group-hover:text-brand-amber transition-colors" data-i18n="brand.name">中山市创发食品加工厂</span>
                         <span class="text-[10px] tracking-widest opacity-80 mt-0.5">EST. 2023.10.07</span>
                     </div>
                 </a>
@@ -69,10 +66,30 @@
                         </a>
                     </nav>
 
-                    <div class="inline-flex items-center rounded-full bg-white/10 border border-white/20 p-0.5 text-[11px] sm:text-xs" role="group" aria-label="Language switcher">
-                        <button type="button" data-lang="zh" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white">中文</button>
-                        <button type="button" data-lang="ja" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">日本語</button>
-                        <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white">EN</button>
+                    <div class="inline-flex items-center gap-0.5 rounded-full bg-white/10 border border-white/20 p-1" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="zh" title="中文" aria-label="中文" class="lang-btn p-1.5 rounded-full transition-all bg-brand-amber">
+                            <svg class="w-5 h-3.5 rounded-[2px]" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="30" height="20" fill="#DE2910"/>
+                                <polygon points="5,2.5 5.9,5.3 8.8,5.3 6.5,7 7.4,9.8 5,8.1 2.6,9.8 3.5,7 1.2,5.3 4.1,5.3" fill="#FFDE00"/>
+                                <circle cx="10.5" cy="2.5" r="0.7" fill="#FFDE00"/><circle cx="12" cy="4.2" r="0.7" fill="#FFDE00"/><circle cx="12" cy="6.6" r="0.7" fill="#FFDE00"/><circle cx="10.5" cy="8.3" r="0.7" fill="#FFDE00"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-lang="ja" title="日本語" aria-label="日本語" class="lang-btn p-1.5 rounded-full transition-all opacity-70 hover:opacity-100">
+                            <svg class="w-5 h-3.5 rounded-[2px]" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="30" height="20" fill="#FFFFFF"/>
+                                <circle cx="15" cy="10" r="5.5" fill="#BC002D"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-lang="en" title="English" aria-label="English" class="lang-btn p-1.5 rounded-full transition-all opacity-70 hover:opacity-100">
+                            <svg class="w-5 h-3.5 rounded-[2px]" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="30" height="20" fill="#B22234"/>
+                                <path d="M0 3.1h30M0 6.2h30M0 9.3h30M0 12.4h30M0 15.5h30M0 18.6h30" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <rect width="13" height="10.8" fill="#3C3B6E"/>
+                                <circle cx="3" cy="2.7" r="0.6" fill="#FFFFFF"/><circle cx="6.5" cy="2.7" r="0.6" fill="#FFFFFF"/><circle cx="10" cy="2.7" r="0.6" fill="#FFFFFF"/>
+                                <circle cx="4.7" cy="5.4" r="0.6" fill="#FFFFFF"/><circle cx="8.3" cy="5.4" r="0.6" fill="#FFFFFF"/>
+                                <circle cx="3" cy="8.1" r="0.6" fill="#FFFFFF"/><circle cx="6.5" cy="8.1" r="0.6" fill="#FFFFFF"/><circle cx="10" cy="8.1" r="0.6" fill="#FFFFFF"/>
+                            </svg>
+                        </button>
                     </div>
 
                     <button id="mobile-menu-btn" aria-label="打开菜单" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
@@ -340,8 +357,8 @@
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 const active = btn.getAttribute('data-lang') === lang;
                 btn.className = active
-                    ? 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors bg-brand-amber text-white'
-                    : 'lang-btn px-2 sm:px-2.5 py-1 rounded-full font-medium transition-colors text-white/80 hover:text-white';
+                    ? 'lang-btn p-1.5 rounded-full transition-all bg-brand-amber ring-2 ring-brand-amber/60'
+                    : 'lang-btn p-1.5 rounded-full transition-all opacity-70 hover:opacity-100';
             });
         }
 
