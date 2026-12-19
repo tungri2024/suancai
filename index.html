@@ -144,10 +144,7 @@
                 <!-- 桌面端导航链接 -->
                 <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
                     <a href="#home" class="hover:text-brand-amber transition-colors">首页</a>
-                    <a href="#calendar" class="hover:text-brand-amber transition-colors">发酵日历</a>
-                    <a href="#features" class="hover:text-brand-amber transition-colors">品牌实力</a>
-                    <a href="#factory-feed" class="hover:text-brand-amber transition-colors">鲜酿图文</a>
-                    <a href="#process" class="hover:text-brand-amber transition-colors">酿造工艺</a>
+                    <a href="about.html" class="hover:text-brand-amber transition-colors">公司简介</a>
                     <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm">
                         合作咨询
                     </a>
@@ -165,10 +162,7 @@
         <!-- 手机端下拉菜单 -->
         <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-t border-white/10 px-4 py-4 space-y-2 shadow-xl">
             <a href="#home" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">首页</a>
-            <a href="#calendar" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">发酵日历</a>
-            <a href="#features" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">品牌实力</a>
-            <a href="#factory-feed" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">鲜酿图文</a>
-            <a href="#process" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">酿造工艺</a>
+            <a href="about.html" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base">公司简介</a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2">免费获取试样</a>
         </div>
     </header>
@@ -302,10 +296,8 @@
 
                     <!-- 图例 -->
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 py-3.5 text-xs text-gray-600">
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>开坛发货</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>入坛封坛</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>工厂开放日 / 展会</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-stone-500"></span>排产计划</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-brand-amber/15 text-brand-amber font-bold text-[10px]">今日</span>当天日期</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>有预约安排</span>
                     </div>
 
                     <!-- 星期表头 -->
@@ -397,25 +389,15 @@
     <!-- 工厂实况 · 鲜酿图文志 (对接：事件/图文 API & 图片/文档 API) -->
     <section id="factory-feed" class="py-16 md:py-20 lg:py-28 bg-white border-t border-brand-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-12 gap-5 fade-in-up">
-                <div>
-                    <div class="inline-flex items-center gap-2">
-                        <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Factory Live</span>
-                        <span id="feed-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500">同步中...</span>
-                    </div>
-                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2">工厂实况 · 鲜酿图文志</h2>
-                    <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl">
-                        拒绝“小作坊勾兑”，直连厂区质检日报、高山基地长势与合作餐厅真实应用，每一帧都带时间戳可追溯。
-                    </p>
+            <div class="mb-8 md:mb-12 fade-in-up">
+                <div class="inline-flex items-center gap-2">
+                    <span class="text-brand-amber font-medium text-sm tracking-widest uppercase">Factory Live</span>
+                    <span id="feed-api-status" class="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-sand text-gray-500">同步中...</span>
                 </div>
-
-                <!-- 图文分类筛选 -->
-                <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" id="feed-filters">
-                    <button data-feed-filter="all" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-dark text-white transition-colors">全部实况</button>
-                    <button data-feed-filter="workshop" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-cream border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors">车间实拍</button>
-                    <button data-feed-filter="base" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-cream border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors">基地长势</button>
-                    <button data-feed-filter="catering" class="feed-filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand-cream border border-brand-sand text-gray-700 hover:border-brand-dark transition-colors">餐饮应用</button>
-                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark mt-2">工厂实况 · 鲜酿图文志</h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl">
+                    拒绝“小作坊勾兑”，直连厂区质检日报、高山基地长势与合作餐厅真实应用，每一帧都带时间戳可追溯。
+                </p>
             </div>
 
             <!-- 瀑布流 / 图文卡片网格 -->
@@ -423,14 +405,11 @@
                 <!-- 由 JS 对接 /events 与 /images API 动态渲染 -->
             </div>
 
-            <!-- 公开质检报告与文档下载条 (对接：文档 API) -->
+            <!-- 档案下载条 (对接：文档 API) -->
             <div class="mt-10 md:mt-12 p-6 sm:p-8 rounded-3xl bg-brand-cream border border-brand-sand fade-in-up">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-                    <div>
-                        <span class="text-xs font-bold tracking-widest uppercase text-brand-amber">Quality &amp; Compliance</span>
-                        <h3 class="font-serif text-xl font-bold text-brand-dark mt-1">厂区公开质检报告与资质档案</h3>
-                    </div>
-                    <span class="text-xs text-gray-500">点击即可下载原件 PDF / 检测报告留档</span>
+                    <h3 class="font-serif text-xl font-bold text-brand-dark">档案</h3>
+                    <span class="text-xs text-gray-500">点击即可下载原件留档</span>
                 </div>
                 <div id="factory-documents-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <!-- 由 JS 对接 /documents API 动态渲染 -->
@@ -856,32 +835,18 @@
         // 6.2 岁丰节气 · 发酵日历（对接：/calendar & /daily-slots API）
         // -------------------------------------------------------------------------
         const now = new Date();
+        const now = new Date();
+        const TODAY_STR = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         const calState = {
             year: now.getFullYear(),
             month: now.getMonth() + 1,
-            selectedDate: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
+            selectedDate: TODAY_STR,
             monthMap: {},
             calendarDaysMeta: {},
             isLive: false
         };
 
-        const TYPE_META = {
-            unseal: { label: '开坛发货', dot: 'bg-brand-amber', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-            injar: { label: '入坛封坛', dot: 'bg-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-            open: { label: '开放日/参观', dot: 'bg-sky-600', badge: 'bg-sky-50 text-sky-800 border-sky-200' },
-            schedule: { label: '排产计划', dot: 'bg-stone-500', badge: 'bg-stone-100 text-stone-700 border-stone-200' }
-        };
-
-        function inferSlotType(slot) {
-            const text = `${slot.type || ''} ${slot.title || ''} ${slot.name || ''} ${slot.notes || ''}`;
-            if (/开坛|出坛|unseal/i.test(text)) return 'unseal';
-            if (/入坛|封坛|腌/i.test(text)) return 'injar';
-            if (/开放|参观|展会|品鉴|open|visit/i.test(text)) return 'open';
-            return 'open';
-        }
-
         function normalizeSlot(raw) {
-            const type = TYPE_META[raw.type] ? raw.type : inferSlotType(raw);
             const time = raw.timeRange || raw.time || (raw.startTime && raw.endTime ? `${raw.startTime} - ${raw.endTime}` : raw.startTime || '全天');
             let capacityText = '开放预约';
             if (raw.isUnlimited) {
@@ -896,9 +861,15 @@
                 capacityText = `名额 ${raw.capacity}`;
             }
 
+            const statusLabel = raw.isPast ? '已结束' : (raw.isFull ? '已约满' : '可预约');
+            const badgeClass = raw.isPast
+                ? 'bg-stone-100 text-stone-600 border-stone-200'
+                : (raw.isFull ? 'bg-red-50 text-red-700 border-red-200' : 'bg-amber-50 text-amber-800 border-amber-200');
+
             return {
                 slotId: raw.slotId ?? raw.id ?? null,
-                type,
+                statusLabel,
+                badgeClass,
                 title: raw.title || raw.name || raw.activityName || '预约枠',
                 time,
                 location: raw.location || raw.place || '待定',
@@ -965,14 +936,13 @@
                 const target = new Date(`${item.dateStr}T00:00:00`);
                 const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
                 const countdownText = diffDays > 0 ? `距今 ${diffDays} 天` : (diffDays === 0 ? '今日开放' : '已过日期');
-                const meta = TYPE_META[item.type] || TYPE_META.open;
                 const [, m, d] = item.dateStr.split('-');
 
                 return `
                     <div class="bg-white rounded-2xl border border-brand-sand p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${meta.badge}">${meta.label}</span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${item.badgeClass}">${item.statusLabel}</span>
                                 <span class="text-xs font-bold text-brand-amber bg-brand-amber/10 px-2.5 py-1 rounded-full">${countdownText}</span>
                             </div>
                             <div class="flex items-baseline gap-2 mb-1.5">
@@ -1002,8 +972,11 @@
             const container = document.getElementById('cal-daily-slots');
             if (!label || !container) return;
 
+            if (!dateStr || !dateStr.includes('-')) {
+                dateStr = TODAY_STR;
+            }
             const [y, m, d] = dateStr.split('-');
-            label.textContent = `${y}年${Number(m)}月${Number(d)}日`;
+            label.textContent = `${y}年${Number(m)}月${Number(d)}日${dateStr === TODAY_STR ? '（今日）' : ''}`;
             badge.textContent = slots.length ? `共 ${slots.length} 个预约枠` : '当日无预约枠';
 
             if (!slots.length) {
@@ -1020,11 +993,10 @@
             }
 
             container.innerHTML = slots.map(slot => {
-                const meta = TYPE_META[slot.type] || TYPE_META.open;
                 return `
                     <div class="p-4 rounded-2xl bg-brand-cream/70 border border-brand-sand hover:border-brand-amber/60 transition-colors">
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${meta.badge}">${meta.label}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${slot.badgeClass}">${slot.statusLabel}</span>
                             <span class="text-xs font-medium text-brand-green">${escapeHtml(slot.capacity)}</span>
                         </div>
                         <h4 class="font-bold text-brand-dark text-base">${escapeHtml(slot.title)}</h4>
@@ -1063,7 +1035,7 @@
             let html = '';
 
             for (let i = 0; i < firstDayOfWeek; i++) {
-                html += `<div class="h-12 sm:h-14 rounded-xl bg-brand-cream/40"></div>`;
+                html += `<div class="h-14 sm:h-16 rounded-xl bg-brand-cream/40"></div>`;
             }
 
             for (let day = 1; day <= daysInMonth; day++) {
@@ -1072,24 +1044,25 @@
                 const dayMeta = calendarDaysMeta[dateStr];
                 const hasActivity = slots.length > 0 || (dayMeta && dayMeta.slotsCount > 0);
                 const isSelected = dateStr === selectedDate;
-                const dotsHtml = slots.length
-                    ? slots.slice(0, 3).map(s => {
-                        const dotClass = (TYPE_META[s.type] || TYPE_META.open).dot;
-                        return `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>`;
-                    }).join('')
-                    : (dayMeta && dayMeta.available ? `<span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span>` : '');
+                const isToday = dateStr === TODAY_STR;
+                const dotsHtml = hasActivity
+                    ? `<span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span>`
+                    : '';
 
                 html += `
                     <button type="button" data-date="${dateStr}"
-                        class="cal-day-btn h-12 sm:h-14 rounded-xl border text-sm flex flex-col items-center justify-center gap-1 transition-all ${
+                        class="cal-day-btn relative h-14 sm:h-16 rounded-xl border text-sm flex flex-col items-center justify-center pt-1 transition-all ${
                             isSelected
                                 ? 'bg-brand-dark text-white border-brand-dark shadow-md font-bold'
-                                : hasActivity
-                                    ? 'bg-brand-cream/80 border-brand-sand text-brand-dark hover:border-brand-amber font-medium'
-                                    : 'bg-white border-transparent text-gray-600 hover:bg-brand-cream/60'
+                                : isToday
+                                    ? 'bg-brand-amber/10 border-brand-amber text-brand-dark font-bold'
+                                    : hasActivity
+                                        ? 'bg-brand-cream/80 border-brand-sand text-brand-dark hover:border-brand-amber font-medium'
+                                        : 'bg-white border-transparent text-gray-600 hover:bg-brand-cream/60'
                         }">
-                        <span>${day}</span>
-                        <span class="flex items-center gap-1 h-2">${dotsHtml}</span>
+                        ${isToday ? `<span class="absolute top-1 left-1/2 -translate-x-1/2 text-[9px] leading-none font-bold text-brand-amber whitespace-nowrap">今日</span>` : ''}
+                        <span class="leading-none">${day}</span>
+                        <span class="flex items-center justify-center gap-1 h-2 mt-1">${dotsHtml}</span>
                     </button>
                 `;
             }
@@ -1179,6 +1152,9 @@
                 calState.isLive = false;
                 calState.monthMap = {};
                 calState.calendarDaysMeta = {};
+                if (!calState.selectedDate || !calState.selectedDate.startsWith(monthStr)) {
+                    calState.selectedDate = monthStr === TODAY_STR.slice(0, 7) ? TODAY_STR : `${monthStr}-01`;
+                }
                 setStatusBadge('calendar-api-status', 'error', '日历接口连接失败');
             }
 
@@ -1202,8 +1178,8 @@
             });
             document.getElementById('cal-today-btn')?.addEventListener('click', () => {
                 const today = new Date();
-                calState.selectedDate = '';
-                loadCalendarMonth(today.getFullYear(), today.getMonth() + 1, false);
+                calState.selectedDate = TODAY_STR;
+                loadCalendarMonth(today.getFullYear(), today.getMonth() + 1, true);
             });
 
             return loadCalendarMonth(calState.year, calState.month, false);
@@ -1213,25 +1189,15 @@
         // 6.3 工厂实况 · 鲜酿图文志（对接：/events, /images/{id}, /documents）
         // -------------------------------------------------------------------------
         let currentFeedEvents = [];
-        let activeFeedFilter = 'all';
-
-        function inferEventCategory(ev) {
-            const text = `${ev.category || ''} ${ev.title || ''} ${ev.location || ''} ${ev.notes || ''}`;
-            if (/基地|高山|芥菜|下霜|采收|土壤|水源/i.test(text)) return { category: 'base', categoryLabel: '基地长势' };
-            if (/餐厅|餐饮|酸菜鱼|水饺|门店|菜品|后厨/i.test(text)) return { category: 'catering', categoryLabel: '餐饮应用' };
-            return { category: 'workshop', categoryLabel: '车间实拍' };
-        }
 
         function normalizeEvent(raw, idx) {
-            const inferred = inferEventCategory(raw);
             const imgPath = raw.imageUrl || (raw.imageId ? `/api/public/group-activities/${API_CONFIG.activityId}/images/${raw.imageId}` : '');
             const start = raw.eventTime || raw.startTime || '';
             const end = raw.endTime || '';
             const time = raw.time || (start && end ? `${start} - ${end}` : start);
             return {
                 id: raw.id ?? idx,
-                category: raw.category || inferred.category,
-                categoryLabel: raw.categoryLabel || inferred.categoryLabel,
+                categoryLabel: raw.categoryLabel || raw.category || '鲜酿实况',
                 title: raw.title || raw.name || '厂区实时动态',
                 date: raw.eventDate || raw.date || '',
                 time,
@@ -1257,7 +1223,7 @@
             modal.classList.remove('hidden');
         }
 
-        function renderFactoryFeed(filter = 'all', errorMsg = '') {
+        function renderFactoryFeed(errorMsg = '') {
             const grid = document.getElementById('factory-feed-grid');
             if (!grid) return;
 
@@ -1266,13 +1232,12 @@
                 return;
             }
 
-            const filtered = filter === 'all' ? currentFeedEvents : currentFeedEvents.filter(e => e.category === filter);
-            if (!filtered.length) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-gray-500 bg-brand-cream/40 rounded-3xl border border-brand-sand">当前暂无该分类的实时图文数据</div>`;
+            if (!currentFeedEvents.length) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-gray-500 bg-brand-cream/40 rounded-3xl border border-brand-sand">当前暂无实时图文数据</div>`;
                 return;
             }
 
-            grid.innerHTML = filtered.map((ev, idx) => `
+            grid.innerHTML = currentFeedEvents.map((ev, idx) => `
                 <article data-event-idx="${idx}" class="feed-card group bg-brand-cream/40 rounded-3xl overflow-hidden border border-brand-sand hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
                     <div class="relative aspect-[16/11] bg-brand-dark overflow-hidden flex items-center justify-center">
                         ${ev.imageUrl
@@ -1305,7 +1270,7 @@
             `).join('');
 
             grid.querySelectorAll('.feed-card').forEach((card, i) => {
-                card.addEventListener('click', () => openLightbox(filtered[i]));
+                card.addEventListener('click', () => openLightbox(currentFeedEvents[i]));
             });
         }
 
@@ -1374,19 +1339,6 @@
             document.getElementById('close-lightbox-modal')?.addEventListener('click', () => lightbox?.classList.add('hidden'));
             lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
 
-            document.querySelectorAll('.feed-filter-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    activeFeedFilter = btn.getAttribute('data-feed-filter') || 'all';
-                    document.querySelectorAll('.feed-filter-btn').forEach(b => {
-                        b.classList.remove('bg-brand-dark', 'text-white');
-                        b.classList.add('bg-brand-cream', 'border', 'border-brand-sand', 'text-gray-700');
-                    });
-                    btn.classList.remove('bg-brand-cream', 'border', 'border-brand-sand', 'text-gray-700');
-                    btn.classList.add('bg-brand-dark', 'text-white');
-                    renderFactoryFeed(activeFeedFilter);
-                });
-            });
-
             renderFeedLoading();
 
             // 1) 加载事件图文 API (/events)
@@ -1396,11 +1348,11 @@
                     const rawList = Array.isArray(data) ? data : (data.events || data.items || []);
                     currentFeedEvents = rawList.map(normalizeEvent);
                     setStatusBadge('feed-api-status', 'live', '实时 API 已同步');
-                    renderFactoryFeed(activeFeedFilter);
+                    renderFactoryFeed();
                 } catch {
                     currentFeedEvents = [];
                     setStatusBadge('feed-api-status', 'error', '图文接口连接失败');
-                    renderFactoryFeed(activeFeedFilter, '无法连接到厂区实时图文接口，请检查网络或接口权限设置');
+                    renderFactoryFeed('无法连接到厂区实时图文接口，请检查网络或接口权限设置');
                 }
             })();
 
