@@ -914,6 +914,8 @@
                 'docs.title': '档案',
                 'docs.hint': '点击即可下载原件留档',
                 'docs.download': '下载',
+                'docs.downloadErrorTitle': '文档暂时无法下载',
+                'docs.downloadErrorMsg': '文件存储权限未开放，请联系管理员更新文档权限。',
                 'docs.itemDefault': '公开档案 #{id}',
                 'docs.empty': '当前暂无公开档案',
                 'docs.error': '公开文档接口连接失败，请稍后重试',
@@ -1030,6 +1032,8 @@
                 'docs.title': 'アーカイブ',
                 'docs.hint': 'クリックして原本をダウンロード',
                 'docs.download': 'ダウンロード',
+                'docs.downloadErrorTitle': 'ドキュメントをダウンロードできません',
+                'docs.downloadErrorMsg': 'ファイルの公開権限が未設定です。管理者に権限設定を依頼してください。',
                 'docs.itemDefault': '公開アーカイブ #{id}',
                 'docs.empty': '現在公開中のアーカイブはありません',
                 'docs.error': 'アーカイブAPIに接続できませんでした',
@@ -1146,6 +1150,8 @@
                 'docs.title': 'Archives',
                 'docs.hint': 'Click to download original files',
                 'docs.download': 'Download',
+                'docs.downloadErrorTitle': 'Document unavailable',
+                'docs.downloadErrorMsg': 'The file storage permission is not public. Please ask an administrator to update it.',
                 'docs.itemDefault': 'Public Archive #{id}',
                 'docs.empty': 'No public archives available',
                 'docs.error': 'Failed to connect to archives API',
@@ -1904,12 +1910,10 @@
             }
 
             container.innerHTML = docs.map(doc => {
-                const fileUrl = doc.fileUrl
-                    ? resolveApiUrl(doc.fileUrl)
-                    : resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${doc.id}/file`);
+                const fileUrl = resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${doc.id}/file`);
 
                 return `
-                    <a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" download
+                    <a href="${escapeHtml(fileUrl)}" data-document-id="${escapeHtml(doc.id)}" data-document-name="${escapeHtml(doc.name)}"
                         class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-brand-sand hover:border-brand-amber hover:shadow-sm transition-all group">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-10 h-10 rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center shrink-0">
@@ -1926,6 +1930,36 @@
                     </a>
                 `;
             }).join('');
+
+            container.querySelectorAll('[data-document-id]').forEach(link => {
+                link.addEventListener('click', async event => {
+                    event.preventDefault();
+
+                    const docId = link.dataset.documentId;
+                    const docName = link.dataset.documentName || 'document';
+                    const proxyUrl = resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${encodeURIComponent(docId)}/file`);
+
+                    try {
+                        const response = await fetch(proxyUrl, { credentials: 'omit' });
+                        const contentType = response.headers.get('content-type') || '';
+                        if (!response.ok || contentType.includes('application/json') || contentType.includes('text/html')) {
+                            throw new Error(`Document download failed: ${response.status}`);
+                        }
+
+                        const blob = await response.blob();
+                        const objectUrl = URL.createObjectURL(blob);
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = objectUrl;
+                        downloadLink.download = docName;
+                        document.body.appendChild(downloadLink);
+                        downloadLink.click();
+                        downloadLink.remove();
+                        setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+                    } catch (error) {
+                        showToast(t('docs.downloadErrorTitle'), t('docs.downloadErrorMsg'));
+                    }
+                });
+            });
         }
 
         let currentGalleryImages = [];
