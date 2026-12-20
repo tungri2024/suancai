@@ -416,6 +416,9 @@
                 <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
                     <!-- 由 JS 动态生成 -->
                 </div>
+                <p id="calendar-api-error" class="hidden mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" data-i18n="cal.error">
+                    发酵日历暂时无法加载，请稍后重试
+                </p>
             </div>
 
             <!-- 选中日期的预约卡片（显示在日历下方） -->
@@ -793,6 +796,7 @@
                 'cal.daysLater': '距今 {n} 天',
                 'cal.todayOpen': '今日开放',
                 'cal.pastDate': '已过日期',
+                'cal.error': '发酵日历暂时无法加载，请稍后重试',
                 'feat.title': '四大核心优势 · 成就金字招牌',
                 'feat.desc': '从源头生态基地到无菌自动化车间，每一口酸菜都经得起严苛检验。',
                 'feat.c1Title': '高山生态基地', 'feat.c1Desc': '自建 8000 亩高山种植基地，昼夜温差大，芥菜帮厚叶嫩、纤维细腻，从源头锁定清脆口感。',
@@ -813,6 +817,8 @@
                 'feed.lbDirect': '中山市创发食品加工厂实时直传',
                 'gallery.title': '工厂实景图集',
                 'gallery.hint': '点击图片可放大查看',
+                'gallery.empty': '当前暂无工厂实景图片',
+                'gallery.error': '工厂图片接口连接失败，请稍后重试',
                 'docs.title': '档案',
                 'docs.hint': '点击即可下载原件留档',
                 'docs.download': '下载',
@@ -905,6 +911,7 @@
                 'cal.daysLater': 'あと {n} 日',
                 'cal.todayOpen': '本日開催',
                 'cal.pastDate': '過去の日付',
+                'cal.error': '発酵カレンダーを読み込めませんでした。しばらくしてから再試行してください',
                 'feat.title': '4つの強み · 選ばれる理由',
                 'feat.desc': '契約高原農場から無菌自動化ラインまで、すべての工程で厳格な品質管理を徹底しています。',
                 'feat.c1Title': '高原エコ契約農場', 'feat.c1Desc': '8,000ムーの自社高原農場で寒暖差を活かして栽培。肉厚でシャキシャキした食感を実現。',
@@ -925,6 +932,8 @@
                 'feed.lbDirect': '中山市創発食品加工場直送レポート',
                 'gallery.title': '工場写真ギャラリー',
                 'gallery.hint': 'クリックで拡大表示',
+                'gallery.empty': '現在、工場写真はありません',
+                'gallery.error': '工場写真APIに接続できませんでした',
                 'docs.title': 'アーカイブ',
                 'docs.hint': 'クリックして原本をダウンロード',
                 'docs.download': 'ダウンロード',
@@ -1017,6 +1026,7 @@
                 'cal.daysLater': 'In {n} days',
                 'cal.todayOpen': 'Open Today',
                 'cal.pastDate': 'Past Date',
+                'cal.error': 'Unable to load the fermentation calendar. Please try again later.',
                 'feat.title': 'Four Core Advantages',
                 'feat.desc': 'From highland eco-farms to sterile automated lines, every batch meets strict quality standards.',
                 'feat.c1Title': 'Highland Eco-Farms', 'feat.c1Desc': '8,000 mu of self-operated highland farms with crisp stems and tender leaves.',
@@ -1037,6 +1047,8 @@
                 'feed.lbDirect': 'Direct from Zhongshan Chuangfa Factory',
                 'gallery.title': 'Factory Photo Gallery',
                 'gallery.hint': 'Click any photo to enlarge',
+                'gallery.empty': 'No factory photos available',
+                'gallery.error': 'Unable to connect to factory photo API',
                 'docs.title': 'Archives',
                 'docs.hint': 'Click to download original files',
                 'docs.download': 'Download',
@@ -1195,7 +1207,7 @@
         const API_CONFIG = {
             baseUrl: (urlParams.get('apiBase') || 'https://fujimirv.jptungri.shop').replace(/\/$/, ''),
             activityId: urlParams.get('activityId') || '43',
-            timeoutMs: 4500
+            timeoutMs: 10000
         };
 
         function resolveApiUrl(path) {
@@ -1608,6 +1620,7 @@
             calState.month = month;
             const monthStr = `${year}-${String(month).padStart(2, '0')}`;
             setStatusBadge('calendar-api-status', 'loading', '同步中...');
+            document.getElementById('calendar-api-error')?.classList.add('hidden');
             renderCalendarLoading();
 
             try {
@@ -1625,13 +1638,15 @@
                     const firstActive = Object.keys(calState.monthMap).sort()[0];
                     calState.selectedDate = firstActive || `${monthStr}-01`;
                 }
-                document.getElementById('calendar')?.classList.remove('hidden');
+                document.getElementById('calendar-api-error')?.classList.add('hidden');
                 setStatusBadge('calendar-api-status', 'live');
             } catch {
                 calState.isLive = false;
                 calState.monthMap = {};
                 calState.calendarDaysMeta = {};
-                document.getElementById('calendar')?.classList.add('hidden');
+                setStatusBadge('calendar-api-status', 'error');
+                document.getElementById('calendar-api-error')?.classList.remove('hidden');
+                renderCalendarGrid();
                 return;
             }
 
@@ -1665,6 +1680,8 @@
         // 6.3 工厂实况 · 鲜酿图文志（对接：/events, /images/{id}, /documents）
         // -------------------------------------------------------------------------
         let currentFeedEvents = [];
+        let lastFeedError = false;
+        let lastGalleryError = false;
 
         function normalizeEvent(raw, idx) {
             if (!raw || typeof raw !== 'object') return null;
@@ -1708,9 +1725,11 @@
             modal.classList.remove('hidden');
         }
 
-        function renderFactoryFeed(errorMsg = '') {
+        function renderFactoryFeed(errorMsg = lastFeedError ? t('feed.error') : '') {
             const grid = document.getElementById('factory-feed-grid');
             if (!grid) return;
+            grid.classList.remove('hidden');
+            document.getElementById('factory-feed')?.classList.remove('hidden');
 
             if (errorMsg) {
                 grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-red-600 bg-brand-cream/40 rounded-3xl border border-brand-sand">${escapeHtml(errorMsg)}</div>`;
@@ -1768,6 +1787,7 @@
             lastDocs = docs;
             const container = document.getElementById('factory-documents-list');
             if (!container) return;
+            document.getElementById('factory-documents-card')?.classList.remove('hidden');
 
             if (errorMsg) {
                 container.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-red-600">${escapeHtml(errorMsg)}</div>`;
@@ -1805,16 +1825,17 @@
 
         let currentGalleryImages = [];
 
-        function renderFactoryGallery() {
+        function renderFactoryGallery(errorMsg = lastGalleryError ? t('gallery.error') : '') {
             const card = document.getElementById('factory-gallery-card');
             const grid = document.getElementById('factory-gallery-grid');
             if (!card || !grid) return;
 
-            if (!currentGalleryImages.length) {
-                card.classList.add('hidden');
+            card.classList.remove('hidden');
+            if (errorMsg || !currentGalleryImages.length) {
+                const message = errorMsg || t('gallery.empty');
+                grid.innerHTML = `<div class="col-span-full py-8 text-center text-sm ${errorMsg ? 'text-red-600' : 'text-gray-500'} bg-brand-cream/40 rounded-2xl border border-brand-sand">${escapeHtml(message)}</div>`;
                 return;
             }
-            card.classList.remove('hidden');
 
             grid.innerHTML = currentGalleryImages.map((img, idx) => {
                 const label = img.rawTitle || `${t('gallery.title')} #${idx + 1}`;
@@ -1871,27 +1892,22 @@
             renderFeedLoading();
 
             // 1) 加载事件图文 API (/events)
-            let hasEvents = false;
             const eventsPromise = (async () => {
                 try {
                     const data = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/events`);
                     const rawList = Array.isArray(data) ? data : (data.events || data.items || data.data || []);
                     currentFeedEvents = rawList.map(normalizeEvent).filter(Boolean);
-                    hasEvents = currentFeedEvents.length > 0;
-                    if (hasEvents) {
-                        setStatusBadge('feed-api-status', 'live');
-                        renderFactoryFeed();
-                    } else {
-                        document.getElementById('factory-feed-grid')?.classList.add('hidden');
-                    }
-                } catch {
+                    lastFeedError = false;
+                    renderFactoryFeed();
+                } catch (error) {
                     currentFeedEvents = [];
-                    document.getElementById('factory-feed-grid')?.classList.add('hidden');
+                    lastFeedError = true;
+                    renderFactoryFeed();
+                    throw error;
                 }
             })();
 
             // 2) 加载工厂图片 API (/images)
-            let hasImages = false;
             const imagesPromise = (async () => {
                 try {
                     const imgData = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/images`);
@@ -1913,19 +1929,17 @@
                             imageUrl: resolveApiUrl(path)
                         };
                     }).filter(img => img.imageUrl);
-                    hasImages = currentGalleryImages.length > 0;
-                    if (hasImages) {
-                        setStatusBadge('feed-api-status', 'live');
-                    }
+                    lastGalleryError = false;
                     renderFactoryGallery();
-                } catch {
+                } catch (error) {
                     currentGalleryImages = [];
-                    document.getElementById('factory-gallery-card')?.classList.add('hidden');
+                    lastGalleryError = true;
+                    renderFactoryGallery();
+                    throw error;
                 }
             })();
 
             // 3) 加载公开文档 API (/documents)
-            let hasDocs = false;
             const docsPromise = (async () => {
                 try {
                     const docData = await fetchApiJson(`/api/public/group-activities/${API_CONFIG.activityId}/documents`);
@@ -1937,22 +1951,16 @@
                         fileUrl: d.fileUrl || null
                     }));
                     lastDocsError = false;
-                    hasDocs = docs.length > 0;
-                    if (hasDocs) {
-                        renderDocuments(docs);
-                    } else {
-                        document.getElementById('factory-documents-card')?.classList.add('hidden');
-                    }
-                } catch {
+                    renderDocuments(docs);
+                } catch (error) {
                     lastDocsError = true;
-                    document.getElementById('factory-documents-card')?.classList.add('hidden');
+                    renderDocuments([], t('docs.error'));
+                    throw error;
                 }
             })();
 
-            await Promise.allSettled([eventsPromise, imagesPromise, docsPromise]);
-            if (!hasEvents && !hasImages && !hasDocs) {
-                document.getElementById('factory-feed')?.classList.add('hidden');
-            }
+            const results = await Promise.allSettled([eventsPromise, imagesPromise, docsPromise]);
+            setStatusBadge('feed-api-status', results.some(result => result.status === 'fulfilled') ? 'live' : 'error');
         }
 
         // 启动三大信任武器模块
