@@ -609,7 +609,7 @@
             <div id="factory-documents-card" class="mt-10 md:mt-12 p-6 sm:p-8 rounded-3xl bg-brand-cream border border-brand-sand fade-in-up">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <h3 class="font-serif text-xl font-bold text-brand-dark" data-i18n="docs.title">档案</h3>
-                    <span class="text-xs text-gray-500" data-i18n="docs.hint">点击即可下载原件留档</span>
+                    <span class="text-xs text-gray-500" data-i18n="docs.hint">可预览或下载原件留档</span>
                 </div>
                 <div id="factory-documents-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <!-- 由 JS 对接 /documents API 动态渲染 -->
@@ -799,6 +799,23 @@
         </div>
     </div>
 
+    <!-- 文档画面预览弹窗 -->
+    <div id="document-preview-modal" class="hidden fixed inset-0 z-[60] bg-brand-dark/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="document-preview-title">
+        <div class="bg-white rounded-3xl w-full max-w-6xl h-[88vh] overflow-hidden shadow-2xl border border-brand-sand flex flex-col">
+            <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-brand-sand">
+                <h3 id="document-preview-title" class="font-serif text-base sm:text-lg font-bold text-brand-dark truncate"></h3>
+                <button id="close-document-preview" type="button" aria-label="关闭文档预览" class="w-9 h-9 shrink-0 rounded-full bg-brand-cream text-brand-dark hover:bg-brand-sand flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="document-preview-body" class="flex-1 min-h-0 bg-stone-100 flex items-center justify-center overflow-hidden">
+                <div class="text-sm text-gray-500" data-i18n="docs.previewLoading">正在加载预览...</div>
+            </div>
+        </div>
+    </div>
+
     <!-- 交互脚本 -->
     <script>
         // 1. 导航栏滚动变色效果
@@ -912,8 +929,11 @@
                 'gallery.empty': '当前暂无工厂实景图片',
                 'gallery.error': '工厂图片接口连接失败，请稍后重试',
                 'docs.title': '档案',
-                'docs.hint': '点击即可下载原件留档',
+                'docs.hint': '可预览或下载原件留档',
                 'docs.download': '下载',
+                'docs.preview': '预览',
+                'docs.previewLoading': '正在加载预览...',
+                'docs.previewError': '无法预览该文档',
                 'docs.downloadErrorTitle': '文档暂时无法下载',
                 'docs.downloadErrorMsg': '文件存储权限未开放，请联系管理员更新文档权限。',
                 'docs.itemDefault': '公开档案 #{id}',
@@ -1030,8 +1050,11 @@
                 'gallery.empty': '現在、工場写真はありません',
                 'gallery.error': '工場写真APIに接続できませんでした',
                 'docs.title': 'アーカイブ',
-                'docs.hint': 'クリックして原本をダウンロード',
+                'docs.hint': 'プレビューまたは原本をダウンロード',
                 'docs.download': 'ダウンロード',
+                'docs.preview': 'プレビュー',
+                'docs.previewLoading': 'プレビューを読み込み中...',
+                'docs.previewError': 'ドキュメントをプレビューできません',
                 'docs.downloadErrorTitle': 'ドキュメントをダウンロードできません',
                 'docs.downloadErrorMsg': 'ファイルの公開権限が未設定です。管理者に権限設定を依頼してください。',
                 'docs.itemDefault': '公開アーカイブ #{id}',
@@ -1148,8 +1171,11 @@
                 'gallery.empty': 'No factory photos available',
                 'gallery.error': 'Unable to connect to factory photo API',
                 'docs.title': 'Archives',
-                'docs.hint': 'Click to download original files',
+                'docs.hint': 'Preview or download the original file',
                 'docs.download': 'Download',
+                'docs.preview': 'Preview',
+                'docs.previewLoading': 'Loading preview...',
+                'docs.previewError': 'Unable to preview this document',
                 'docs.downloadErrorTitle': 'Document unavailable',
                 'docs.downloadErrorMsg': 'The file storage permission is not public. Please ask an administrator to update it.',
                 'docs.itemDefault': 'Public Archive #{id}',
@@ -1894,6 +1920,70 @@
             bindImageReveal(grid);
         }
 
+        let activeDocumentPreviewUrl = '';
+
+        async function fetchDocumentBlob(docId) {
+            const proxyUrl = resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${encodeURIComponent(docId)}/file`);
+            const response = await fetch(proxyUrl, { credentials: 'omit' });
+            const contentType = response.headers.get('content-type') || '';
+            if (!response.ok || contentType.includes('application/json') || contentType.includes('text/html')) {
+                throw new Error(`Document request failed: ${response.status}`);
+            }
+            return { blob: await response.blob(), contentType };
+        }
+
+        async function openDocumentPreview(docId, docName) {
+            const modal = document.getElementById('document-preview-modal');
+            const body = document.getElementById('document-preview-body');
+            const title = document.getElementById('document-preview-title');
+            if (!modal || !body || !title) return;
+
+            title.textContent = docName || t('docs.itemDefault', { id: docId });
+            body.innerHTML = `<div class="text-sm text-gray-500">${escapeHtml(t('docs.previewLoading'))}</div>`;
+            modal.classList.remove('hidden');
+
+            try {
+                const { blob, contentType } = await fetchDocumentBlob(docId);
+                if (activeDocumentPreviewUrl) URL.revokeObjectURL(activeDocumentPreviewUrl);
+                activeDocumentPreviewUrl = URL.createObjectURL(blob);
+
+                if (contentType.startsWith('image/')) {
+                    body.innerHTML = `<img src="${escapeHtml(activeDocumentPreviewUrl)}" alt="${escapeHtml(docName || '')}" class="w-full h-full object-contain p-4">`;
+                } else {
+                    body.innerHTML = `<iframe src="${escapeHtml(activeDocumentPreviewUrl)}" title="${escapeHtml(docName || '')}" class="w-full h-full border-0 bg-white"></iframe>`;
+                }
+            } catch (error) {
+                body.innerHTML = `<div class="text-center px-6"><div class="text-sm font-medium text-brand-dark">${escapeHtml(t('docs.previewError'))}</div><div class="text-xs text-gray-500 mt-2">${escapeHtml(t('docs.downloadErrorMsg'))}</div></div>`;
+            }
+        }
+
+        function closeDocumentPreview() {
+            const modal = document.getElementById('document-preview-modal');
+            modal?.classList.add('hidden');
+            if (activeDocumentPreviewUrl) {
+                URL.revokeObjectURL(activeDocumentPreviewUrl);
+                activeDocumentPreviewUrl = '';
+            }
+            const body = document.getElementById('document-preview-body');
+            if (body) body.innerHTML = '';
+        }
+
+        async function downloadDocument(docId, docName) {
+            try {
+                const { blob } = await fetchDocumentBlob(docId);
+                const objectUrl = URL.createObjectURL(blob);
+                const downloadLink = document.createElement('a');
+                downloadLink.href = objectUrl;
+                downloadLink.download = docName || 'document';
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                downloadLink.remove();
+                setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+            } catch (error) {
+                showToast(t('docs.downloadErrorTitle'), t('docs.downloadErrorMsg'));
+            }
+        }
+
         function renderDocuments(docs, errorMsg = '') {
             lastDocs = docs;
             const container = document.getElementById('factory-documents-list');
@@ -1910,11 +2000,8 @@
             }
 
             container.innerHTML = docs.map(doc => {
-                const fileUrl = resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${doc.id}/file`);
-
                 return `
-                    <a href="${escapeHtml(fileUrl)}" data-document-id="${escapeHtml(doc.id)}" data-document-name="${escapeHtml(doc.name)}"
-                        class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-brand-sand hover:border-brand-amber hover:shadow-sm transition-all group">
+                    <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-brand-sand hover:border-brand-amber hover:shadow-sm transition-all group">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-10 h-10 rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1926,39 +2013,21 @@
                                 <div class="text-xs text-gray-400 mt-0.5">${escapeHtml(doc.size)}</div>
                             </div>
                         </div>
-                        <span class="shrink-0 text-xs font-medium text-brand-green group-hover:text-brand-amber">${t('docs.download')}</span>
-                    </a>
+                        <div class="flex shrink-0 items-center gap-1.5">
+                            <button type="button" data-document-preview-id="${escapeHtml(doc.id)}" data-document-name="${escapeHtml(doc.name)}"
+                                class="px-2.5 py-1.5 rounded-lg border border-brand-sand bg-brand-cream text-xs font-medium text-brand-green hover:border-brand-amber hover:text-brand-amber transition-colors">${t('docs.preview')}</button>
+                            <button type="button" data-document-download-id="${escapeHtml(doc.id)}" data-document-name="${escapeHtml(doc.name)}"
+                                class="px-2.5 py-1.5 rounded-lg bg-brand-green text-white text-xs font-medium hover:bg-brand-dark transition-colors">${t('docs.download')}</button>
+                        </div>
+                    </div>
                 `;
             }).join('');
 
-            container.querySelectorAll('[data-document-id]').forEach(link => {
-                link.addEventListener('click', async event => {
-                    event.preventDefault();
-
-                    const docId = link.dataset.documentId;
-                    const docName = link.dataset.documentName || 'document';
-                    const proxyUrl = resolveApiUrl(`/api/public/group-activities/${API_CONFIG.activityId}/documents/${encodeURIComponent(docId)}/file`);
-
-                    try {
-                        const response = await fetch(proxyUrl, { credentials: 'omit' });
-                        const contentType = response.headers.get('content-type') || '';
-                        if (!response.ok || contentType.includes('application/json') || contentType.includes('text/html')) {
-                            throw new Error(`Document download failed: ${response.status}`);
-                        }
-
-                        const blob = await response.blob();
-                        const objectUrl = URL.createObjectURL(blob);
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = objectUrl;
-                        downloadLink.download = docName;
-                        document.body.appendChild(downloadLink);
-                        downloadLink.click();
-                        downloadLink.remove();
-                        setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-                    } catch (error) {
-                        showToast(t('docs.downloadErrorTitle'), t('docs.downloadErrorMsg'));
-                    }
-                });
+            container.querySelectorAll('[data-document-preview-id]').forEach(button => {
+                button.addEventListener('click', () => openDocumentPreview(button.dataset.documentPreviewId, button.dataset.documentName));
+            });
+            container.querySelectorAll('[data-document-download-id]').forEach(button => {
+                button.addEventListener('click', () => downloadDocument(button.dataset.documentDownloadId, button.dataset.documentName));
             });
         }
 
@@ -2027,6 +2096,17 @@
             const lightbox = document.getElementById('lightbox-modal');
             document.getElementById('close-lightbox-modal')?.addEventListener('click', () => lightbox?.classList.add('hidden'));
             lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.add('hidden'); });
+
+            const documentPreview = document.getElementById('document-preview-modal');
+            document.getElementById('close-document-preview')?.addEventListener('click', closeDocumentPreview);
+            documentPreview?.addEventListener('click', (event) => {
+                if (event.target === documentPreview) closeDocumentPreview();
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && documentPreview && !documentPreview.classList.contains('hidden')) {
+                    closeDocumentPreview();
+                }
+            });
 
             renderFeedLoading();
 
