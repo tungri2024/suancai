@@ -80,6 +80,84 @@
             font-family: 'Noto Sans SC', sans-serif;
             overflow-x: hidden;
         }
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FAF8F4;
+            background-color: #14261E;
+            background-image: radial-gradient(rgba(212, 154, 58, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .page-loader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .page-loader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        .page-loader-mark {
+            display: grid;
+            width: 3.5rem;
+            height: 3.5rem;
+            place-items: center;
+            border: 1px solid rgba(212, 154, 58, 0.5);
+            border-radius: 1.1rem;
+            color: #D49A3A;
+            background: rgba(212, 154, 58, 0.12);
+            font-family: serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .page-loader-spinner {
+            width: 2.25rem;
+            height: 2.25rem;
+            border: 3px solid rgba(250, 248, 244, 0.2);
+            border-top-color: #D49A3A;
+            border-radius: 50%;
+            animation: loader-spin 0.9s linear infinite;
+        }
+        .page-loader-progress {
+            width: min(14rem, 70vw);
+            height: 2px;
+            overflow: hidden;
+            background: rgba(250, 248, 244, 0.16);
+        }
+        .page-loader-progress span {
+            display: block;
+            width: 40%;
+            height: 100%;
+            background: #D49A3A;
+            animation: loader-progress 1.5s ease-in-out infinite;
+        }
+        @keyframes loader-spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes loader-progress {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .page-loader {
+                transition: none;
+            }
+            .page-loader-spinner,
+            .page-loader-progress span {
+                animation: none;
+            }
+        }
         /* 隐藏手机端横向滚动条但保留滑动功能 */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -153,7 +231,17 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-amber selection:text-white">
+<body class="antialiased selection:bg-brand-amber selection:text-white" aria-busy="true">
+
+    <div id="page-loader" class="page-loader" role="status" aria-live="polite">
+        <div class="page-loader-content">
+            <div class="page-loader-mark" aria-hidden="true">CF</div>
+            <div class="page-loader-spinner" aria-hidden="true"></div>
+            <p class="font-serif text-lg font-bold" data-i18n="brand.name">中山市创发食品加工厂</p>
+            <p class="text-sm text-white/70" data-i18n="loader.text">正在同步工厂实时日历与鲜酿实况...</p>
+            <div class="page-loader-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
 
     <!-- 顶部导航栏 (含固定实时通知广播条) -->
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white">
@@ -1963,10 +2051,28 @@
             setStatusBadge('feed-api-status', results.some(result => result.status === 'fulfilled') ? 'live' : 'error');
         }
 
-        // 启动三大信任武器模块
-        initNoticeBar();
-        initCalendar();
-        initFactoryFeed();
+        // Keep the splash visible while the initial API requests settle, with a bounded wait.
+        const pageLoader = document.getElementById('page-loader');
+        const loaderStartedAt = performance.now();
+        const initialApiRequests = Promise.allSettled([
+            initNoticeBar(),
+            initCalendar(),
+            initFactoryFeed()
+        ]);
+        const loaderMinimumTime = new Promise(resolve => setTimeout(resolve, 650));
+        const loaderMaximumWait = new Promise(resolve => setTimeout(resolve, 6000));
+
+        Promise.all([
+            Promise.race([initialApiRequests, loaderMaximumWait]),
+            loaderMinimumTime
+        ]).then(() => {
+            const remainingMinimumTime = Math.max(0, 650 - (performance.now() - loaderStartedAt));
+            setTimeout(() => {
+                pageLoader?.classList.add('is-hidden');
+                pageLoader?.setAttribute('aria-hidden', 'true');
+                document.body.setAttribute('aria-busy', 'false');
+            }, remainingMinimumTime);
+        });
     </script>
 </body>
 </html>
