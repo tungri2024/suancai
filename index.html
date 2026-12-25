@@ -32,13 +32,17 @@
                 "addressRegion": "广东省",
                 "addressCountry": "CN"
             },
-            "contactPoint": {
+            "contactPoint": [{
                 "@type": "ContactPoint",
                 "telephone": "+86 15521216611",
                 "email": "1219151781@qq.com",
                 "contactType": "customer service",
                 "availableLanguage": ["Chinese", "Japanese", "English"]
-            },
+            }, {
+                "@type": "ContactPoint",
+                "telephone": "+86 13794164304",
+                "contactType": "sales"
+            }],
             "knowsAbout": ["酸菜", "咸菜", "酸萝卜", "酸笋", "芽菜", "发酵蔬菜加工"]
         }
     </script>
@@ -676,7 +680,11 @@
                     <div class="space-y-4 text-sm">
                         <div class="flex items-start space-x-3">
                             <span class="text-brand-amber font-bold" data-i18n="contact.phoneLabel">电话：</span>
-                            <span data-i18n="contact.phoneVal">+86 15521216611</span>
+                            <a class="hover:text-brand-amber transition-colors" href="tel:+8615521216611" data-i18n="contact.phoneVal">+86 15521216611</a>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-brand-amber font-bold" data-i18n="contact.phone2Label">备用电话：</span>
+                            <a class="hover:text-brand-amber transition-colors" href="tel:+8613794164304" data-i18n="contact.phone2Val">+86 13794164304</a>
                         </div>
                         <div class="flex items-start space-x-3">
                             <span class="text-brand-amber font-bold" data-i18n="contact.emailLabel">邮箱：</span>
@@ -948,8 +956,9 @@
                 'proc.s5Title': '恒温发酵', 'proc.s5Desc': '180天自然厌氧发酵，乳酸菌富集',
                 'proc.s6Title': '无菌锁鲜', 'proc.s6Desc': '多道质检合格后，真空灌装直发',
                 'contact.title': '开启合作 · 免费试样',
-                'contact.desc': '无论您是连锁餐饮品牌、商超采购、食品经销商还是企业团购客户，欢迎留下您的需求，我们的专属客户经理将在 2 小时内与您联系。',
-                'contact.phoneLabel': '电话：', 'contact.phoneVal': '+86 15521216611',
+                'contact.desc': '我们的产品曾远销东南亚，深受华人华侨喜爱。无论您是连锁餐饮品牌、商超采购、食品经销商还是企业团购客户，欢迎留下您的需求，我们的专属客户经理将在 2 小时内与您联系。',
+                'contact.phoneLabel': '常用电话：', 'contact.phoneVal': '+86 15521216611',
+                'contact.phone2Label': '备用电话：', 'contact.phone2Val': '+86 13794164304',
                 'contact.emailLabel': '邮箱：', 'contact.addrLabel': '地址：', 'contact.addrVal': '广东省中山市五桂山龙石村龙塘工业园114号厂房B栋一楼',
                 'contact.privacy': '* 承诺严格保密您的联系方式，绝不用于第三方商业用途。',
                 'form.nameLabel': '您的称呼 *', 'form.namePh': '例如：张经理',
@@ -1069,8 +1078,9 @@
                 'proc.s5Title': '定温発酵', 'proc.s5Desc': '180日間の自然発酵で乳酸菌をじっくり育成',
                 'proc.s6Title': '無菌充填', 'proc.s6Desc': '厳格な検査を経て真空パックで直送',
                 'contact.title': 'お取引・無料サンプル請求',
-                'contact.desc': '外食チェーン、スーパー、卸売業者、法人ギフトなど、ご要望をお送りください。2時間以内に担当者よりご連絡いたします。',
-                'contact.phoneLabel': '電話：', 'contact.phoneVal': '+86 15521216611',
+                'contact.desc': '弊社製品は東南アジアへ輸出実績があり、華僑・華人のお客様から広くご好評をいただいています。外食チェーン、スーパー、卸売業者、法人ギフトなど、ご要望をお送りください。2時間以内に担当者よりご連絡いたします。',
+                'contact.phoneLabel': '主な連絡先：', 'contact.phoneVal': '+86 15521216611',
+                'contact.phone2Label': '予備番号：', 'contact.phone2Val': '+86 13794164304',
                 'contact.emailLabel': 'メール：', 'contact.addrLabel': '所在地：', 'contact.addrVal': '広東省中山市五桂山龍石村龍塘工業園114号工場B棟1階',
                 'contact.privacy': '* お客様の連絡先は厳重に管理し、第三者への提供は一切行いません。',
                 'form.nameLabel': 'お名前 *', 'form.namePh': '例：田中様',
@@ -1190,8 +1200,9 @@
                 'proc.s5Title': 'Slow Fermentation', 'proc.s5Desc': '180-day anaerobic fermentation',
                 'proc.s6Title': 'Vacuum Lock', 'proc.s6Desc': 'Multi-stage QC and sterile vacuum packing',
                 'contact.title': 'Partner With Us · Free Sample',
-                'contact.desc': 'Whether you are a restaurant chain, supermarket buyer, or distributor, leave your request and our manager will reply within 2 hours.',
-                'contact.phoneLabel': 'Phone: ', 'contact.phoneVal': '+86 15521216611',
+                'contact.desc': 'Our products have been exported to Southeast Asia and are loved by overseas Chinese communities. Whether you are a restaurant chain, supermarket buyer, or distributor, leave your request and our manager will reply within 2 hours.',
+                'contact.phoneLabel': 'Main phone: ', 'contact.phoneVal': '+86 15521216611',
+                'contact.phone2Label': 'Alternate phone: ', 'contact.phone2Val': '+86 13794164304',
                 'contact.emailLabel': 'Email: ', 'contact.addrLabel': 'Address: ', 'contact.addrVal': '1F, Bldg B, Plant 114, Longtang Industrial Park, Longshi Village, Wuguishan, Zhongshan, Guangdong',
                 'contact.privacy': '* Your contact details are kept strictly confidential.',
                 'form.nameLabel': 'Your Name *', 'form.namePh': 'e.g. Alex Zhang',
