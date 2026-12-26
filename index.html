@@ -38,10 +38,15 @@
             "foundingDate": "2023-10-07",
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "五桂山龙石村龙塘工业园114号厂房B栋一楼",
+                "streetAddress": "五桂山龙石村龙塘工业园114号厂房",
                 "addressLocality": "中山市",
                 "addressRegion": "广东省",
                 "addressCountry": "CN"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 22.442480645261263,
+                "longitude": 113.35620462638241
             },
             "contactPoint": [{
                 "@type": "ContactPoint",
@@ -713,8 +718,25 @@
                         </div>
                         <div class="flex items-start space-x-3">
                             <span class="text-brand-amber font-bold" data-i18n="contact.addrLabel">地址：</span>
-                            <span data-i18n="contact.addrVal">广东省中山市五桂山龙石村龙塘工业园114号厂房B栋一楼</span>
+                            <span data-i18n="contact.addrVal">广东省中山市五桂山龙石村龙塘工业园114号厂房</span>
                         </div>
+                    </div>
+
+                    <!-- 工厂定位地图 -->
+                    <div class="mt-6 rounded-2xl overflow-hidden border border-white/15 bg-brand-dark/50">
+                        <iframe
+                            title="中山市创发食品加工厂定位"
+                            src="https://maps.google.com/maps?q=22.442480645261263,113.35620462638241&z=16&output=embed"
+                            class="w-full h-44 border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+                        <a href="https://www.google.com/maps?q=22.442480645261263,113.35620462638241" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-between px-4 py-2.5 text-xs text-brand-amber hover:bg-white/5 transition-colors">
+                            <span data-i18n="contact.mapNav">在 Google 地图中打开导航</span>
+                            <span>22.4425, 113.3562 &rarr;</span>
+                        </a>
                     </div>
                 </div>
                 <div class="mt-10 pt-6 border-t border-white/15 text-xs text-gray-300" data-i18n="contact.privacy">
@@ -981,7 +1003,8 @@
                 'contact.desc': '我们的产品曾远销东南亚，深受华人华侨喜爱。无论您是连锁餐饮品牌、商超采购、食品经销商还是企业团购客户，欢迎留下您的需求，我们的专属客户经理将在 2 小时内与您联系。',
                 'contact.phoneLabel': '常用电话：', 'contact.phoneVal': '+86 15521216611',
                 'contact.phone2Label': '备用电话：', 'contact.phone2Val': '+86 13794164304',
-                'contact.emailLabel': '邮箱：', 'contact.addrLabel': '地址：', 'contact.addrVal': '广东省中山市五桂山龙石村龙塘工业园114号厂房B栋一楼',
+                'contact.emailLabel': '邮箱：', 'contact.addrLabel': '地址：', 'contact.addrVal': '广东省中山市五桂山龙石村龙塘工业园114号厂房',
+                'contact.mapNav': '在 Google 地图中打开导航',
                 'contact.privacy': '* 承诺严格保密您的联系方式，绝不用于第三方商业用途。',
                 'form.nameLabel': '您的称呼 *', 'form.namePh': '例如：张经理',
                 'form.phoneLabel': '联系电话 *', 'form.phonePh': '请输入手机号或座机',
@@ -1104,7 +1127,8 @@
                 'contact.desc': '弊社製品は東南アジアへ輸出実績があり、華僑・華人のお客様から広くご好評をいただいています。外食チェーン、スーパー、卸売業者、法人ギフトなど、ご要望をお送りください。2時間以内に担当者よりご連絡いたします。',
                 'contact.phoneLabel': '主な連絡先：', 'contact.phoneVal': '+86 15521216611',
                 'contact.phone2Label': '予備番号：', 'contact.phone2Val': '+86 13794164304',
-                'contact.emailLabel': 'メール：', 'contact.addrLabel': '所在地：', 'contact.addrVal': '広東省中山市五桂山龍石村龍塘工業園114号工場B棟1階',
+                'contact.emailLabel': 'メール：', 'contact.addrLabel': '所在地：', 'contact.addrVal': '広東省中山市五桂山龍石村龍塘工業園114号工場',
+                'contact.mapNav': 'Googleマップでナビを開く',
                 'contact.privacy': '* お客様の連絡先は厳重に管理し、第三者への提供は一切行いません。',
                 'form.nameLabel': 'お名前 *', 'form.namePh': '例：田中様',
                 'form.phoneLabel': '電話番号 *', 'form.phonePh': '携帯または固定電話番号',
@@ -1227,7 +1251,8 @@
                 'contact.desc': 'Our products have been exported to Southeast Asia and are loved by overseas Chinese communities. Whether you are a restaurant chain, supermarket buyer, or distributor, leave your request and our manager will reply within 2 hours.',
                 'contact.phoneLabel': 'Main phone: ', 'contact.phoneVal': '+86 15521216611',
                 'contact.phone2Label': 'Alternate phone: ', 'contact.phone2Val': '+86 13794164304',
-                'contact.emailLabel': 'Email: ', 'contact.addrLabel': 'Address: ', 'contact.addrVal': '1F, Bldg B, Plant 114, Longtang Industrial Park, Longshi Village, Wuguishan, Zhongshan, Guangdong',
+                'contact.emailLabel': 'Email: ', 'contact.addrLabel': 'Address: ', 'contact.addrVal': 'Plant 114, Longtang Industrial Park, Longshi Village, Wuguishan, Zhongshan, Guangdong',
+                'contact.mapNav': 'Open in Google Maps',
                 'contact.privacy': '* Your contact details are kept strictly confidential.',
                 'form.nameLabel': 'Your Name *', 'form.namePh': 'e.g. Alex Zhang',
                 'form.phoneLabel': 'Phone Number *', 'form.phonePh': 'Enter mobile or landline',
