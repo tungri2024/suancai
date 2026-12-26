@@ -68,8 +68,8 @@
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 预连接字体与工厂 API 域名，加速首屏 TLS 握手 -->
-    <link rel="preconnect" href="https://fujimirv.jptungri.shop" crossorigin>
-    <link rel="dns-prefetch" href="https://fujimirv.jptungri.shop">
+    <link rel="preconnect" href="https://rv.fujimino.fyi" crossorigin>
+    <link rel="dns-prefetch" href="https://rv.fujimino.fyi">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -311,6 +311,7 @@
                     <!-- 桌面端导航链接 -->
                     <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
                         <a href="#home" class="hover:text-brand-amber transition-colors" data-i18n="nav.home">首页</a>
+                        <a href="pricing.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.pricing">价格方案</a>
                         <a href="videos.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.videos">视频展示</a>
                         <a href="about.html" class="hover:text-brand-amber transition-colors" data-i18n="nav.about">公司简介</a>
                         <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand-amber text-white hover:bg-amber-600 transition-colors shadow-sm" data-i18n="nav.contact">
@@ -361,6 +362,7 @@
         <!-- 手机端下拉菜单 -->
         <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-t border-white/10 px-4 py-4 space-y-2 shadow-xl">
             <a href="#home" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.home">首页</a>
+            <a href="pricing.html" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.pricing">价格方案</a>
             <a href="videos.html" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.videos">视频展示</a>
             <a href="about.html" class="mobile-link block px-4 py-3 rounded-xl hover:bg-white/10 text-base" data-i18n="nav.about">公司简介</a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-brand-amber text-white text-center font-medium mt-2" data-i18n="nav.sample">免费获取试样</a>
@@ -481,7 +483,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-3 mt-2">
                         <h2 class="font-serif text-2xl sm:text-4xl font-bold text-brand-dark" data-i18n="cal.title">厂区排产 · 发酵日历</h2>
-                        <a href="https://fujimirv.jptungri.shop/group-activity-booking_ja.html?activityId=43" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-brand-sand bg-white text-xs font-medium text-brand-green hover:border-brand-amber hover:text-brand-amber transition-colors" data-i18n="cal.adminEntry">预约管理</a>
+                        <a href="https://rv.fujimino.fyi/group-activity-booking_ja.html?activityId=43" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-brand-sand bg-white text-xs font-medium text-brand-green hover:border-brand-amber hover:text-brand-amber transition-colors" data-i18n="cal.adminEntry">预约管理</a>
                     </div>
                     <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="cal.desc">
                         酸菜是靠时间和节气说话的。实时查看入坛封存、180天开坛发货、排产计划及工厂开放日预约名额。
@@ -885,6 +887,7 @@
                 'notice.empty': '当前暂无公开公告',
                 'notice.error': '实时公告接口连接失败，请稍后刷新重试',
                 'nav.home': '首页',
+                'nav.pricing': '价格方案',
                 'nav.videos': '视频展示',
                 'nav.about': '公司简介',
                 'nav.contact': '合作咨询',
@@ -1007,6 +1010,7 @@
                 'notice.empty': '現在公開中のお知らせはありません',
                 'notice.error': 'お知らせAPIに接続できませんでした',
                 'nav.home': 'ホーム',
+                'nav.pricing': '価格プラン',
                 'nav.videos': '動画展示',
                 'nav.about': '会社概要',
                 'nav.contact': 'お問い合わせ',
@@ -1129,6 +1133,7 @@
                 'notice.empty': 'No public notices at the moment',
                 'notice.error': 'Failed to connect to live notice API',
                 'nav.home': 'Home',
+                'nav.pricing': 'Pricing',
                 'nav.videos': 'Videos',
                 'nav.about': 'About Us',
                 'nav.contact': 'Contact',
@@ -1325,6 +1330,14 @@
 
         // 4. 表单提交与自定义 Toast 提示
         const contactForm = document.getElementById('contact-form');
+        try {
+            const pendingPlan = sessionStorage.getItem('cf_selected_plan');
+            if (pendingPlan && contactForm) {
+                const ta = contactForm.querySelector('textarea');
+                if (ta) ta.value = pendingPlan;
+                sessionStorage.removeItem('cf_selected_plan');
+            }
+        } catch {}
         const toast = document.getElementById('toast');
 
         function showToast(title, msg) {
@@ -1372,7 +1385,7 @@
         // =========================================================================
         const urlParams = new URLSearchParams(window.location.search);
         const API_CONFIG = {
-            baseUrl: (urlParams.get('apiBase') || 'https://fujimirv.jptungri.shop').replace(/\/$/, ''),
+            baseUrl: (urlParams.get('apiBase') || 'https://rv.fujimino.fyi').replace(/\/$/, ''),
             activityId: urlParams.get('activityId') || '43',
             timeoutMs: 10000
         };
